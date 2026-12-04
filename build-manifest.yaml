@@ -1,58 +1,221 @@
-# build-manifest.yaml – GOD Build-Manifest (Phase 0: Grundgerüst)
-# Beschreibt, WIE ein GOD-Abbild erzeugt wird. Alle Komponenten werden verifiziert.
-schema_version: 1
-manifest_version: 0
-created: 2026-12-04
-origin: "GOD Bootstrap & Configurator (Phase 0 Platzhalter-Struktur)"
-
-# Basisdistribution (erste Entwicklungsplattform)
-base:
-  primary: DietPi
-  reference: Ubuntu LTS
-  also_supported_planned: [Debian Minimal, Debian Stable]
-  origin_label: DISTRIBUTION PACKAGE
-
-# Zielarchitekturen (langfristig)
-architectures:
-  - x86_64
-  - arm64
-  - armhf
-  - riscv64   # geplant/experimentell
-
-# Installationsmodi
+{
+  "components": [
+    {
+      "MODULE-ID": "CPU-detect",
+      "VERSION": "0.1.0",
+      "DESCRIPTION": "Detection of cpu on GOD hardware.",
+      "LICENSE": "MIT",
+      "SOURCECODE": "hardware_detection.py",
+      "DEPENDENCIES": [],
+      "ARCHITECTURE": "cross-platform",
+      "HARDWARE_REQUIREMENTS": "",
+      "OS_REQUIREMENTS": "",
+      "INSTALL_LOGIC": "Run hardware_detection.py to populate profile.",
+      "DEINSTALL_LOGIC": "Remove detection scripts.",
+      "UPDATE_LOGIC": "Update detection logic as needed.",
+      "TESTS": "None (prototypal).",
+      "SECURITY_INFO": "No destructive changes."
+    },
+    {
+      "MODULE-ID": "MEMORY-detect",
+      "VERSION": "0.1.0",
+      "DESCRIPTION": "Detection of memory on GOD hardware.",
+      "LICENSE": "MIT",
+      "SOURCECODE": "hardware_detection.py",
+      "DEPENDENCIES": [],
+      "ARCHITECTURE": "cross-platform",
+      "HARDWARE_REQUIREMENTS": "",
+      "OS_REQUIREMENTS": "",
+      "INSTALL_LOGIC": "Run hardware_detection.py to populate profile.",
+      "DEINSTALL_LOGIC": "Remove detection scripts.",
+      "UPDATE_LOGIC": "Update detection logic as needed.",
+      "TESTS": "None (prototypal).",
+      "SECURITY_INFO": "No destructive changes."
+    },
+    {
+      "MODULE-ID": "STORAGE-detect",
+      "VERSION": "0.1.0",
+      "DESCRIPTION": "Detection of storage on GOD hardware.",
+      "LICENSE": "MIT",
+      "SOURCECODE": "hardware_detection.py",
+      "DEPENDENCIES": [],
+      "ARCHITECTURE": "cross-platform",
+      "HARDWARE_REQUIREMENTS": "",
+      "OS_REQUIREMENTS": "",
+      "INSTALL_LOGIC": "Run hardware_detection.py to populate profile.",
+      "DEINSTALL_LOGIC": "Remove detection scripts.",
+      "UPDATE_LOGIC": "Update detection logic as needed.",
+      "TESTS": "None (prototypal).",
+      "SECURITY_INFO": "No destructive changes."
+    },
+    {
+      "MODULE-ID": "OS-detect",
+      "VERSION": "0.1.0",
+      "DESCRIPTION": "Detection of os on GOD hardware.",
+      "LICENSE": "MIT",
+      "SOURCECODE": "hardware_detection.py",
+      "DEPENDENCIES": [],
+      "ARCHITECTURE": "cross-platform",
+      "HARDWARE_REQUIREMENTS": "",
+      "OS_REQUIREMENTS": "",
+      "INSTALL_LOGIC": "Run hardware_detection.py to populate profile.",
+      "DEINSTALL_LOGIC": "Remove detection scripts.",
+      "UPDATE_LOGIC": "Update detection logic as needed.",
+      "TESTS": "None (prototypal).",
+      "SECURITY_INFO": "No destructive changes."
+    },
+    {
+      "MODULE-ID": "NETWORK-detect",
+      "VERSION": "0.1.0",
+      "DESCRIPTION": "Detection of network on GOD hardware.",
+      "LICENSE": "MIT",
+      "SOURCECODE": "hardware_detection.py",
+      "DEPENDENCIES": [],
+      "ARCHITECTURE": "cross-platform",
+      "HARDWARE_REQUIREMENTS": "",
+      "OS_REQUIREMENTS": "",
+      "INSTALL_LOGIC": "Run hardware_detection.py to populate profile.",
+      "DEINSTALL_LOGIC": "Remove detection scripts.",
+      "UPDATE_LOGIC": "Update detection logic as needed.",
+      "TESTS": "None (prototypal).",
+      "SECURITY_INFO": "No destructive changes."
+    },
+    {
+      "MODULE-ID": "GPU-detect",
+      "VERSION": "0.1.0",
+      "DESCRIPTION": "Detection of gpu on GOD hardware.",
+      "LICENSE": "MIT",
+      "SOURCECODE": "hardware_detection.py",
+      "DEPENDENCIES": [],
+      "ARCHITECTURE": "cross-platform",
+      "HARDWARE_REQUIREMENTS": "",
+      "OS_REQUIREMENTS": "",
+      "INSTALL_LOGIC": "Run hardware_detection.py to populate profile.",
+      "DEINSTALL_LOGIC": "Remove detection scripts.",
+      "UPDATE_LOGIC": "Update detection logic as needed.",
+      "TESTS": "None (prototypal).",
+      "SECURITY_INFO": "No destructive changes."
+    },
+    {
+      "MODULE-ID": "FIRMWARE-detect",
+      "VERSION": "0.1.0",
+      "DESCRIPTION": "Detection of firmware on GOD hardware.",
+      "LICENSE": "MIT",
+      "SOURCECODE": "hardware_detection.py",
+      "DEPENDENCIES": [],
+      "ARCHITECTURE": "cross-platform",
+      "HARDWARE_REQUIREMENTS": "",
+      "OS_REQUIREMENTS": "",
+      "INSTALL_LOGIC": "Run hardware_detection.py to populate profile.",
+      "DEINSTALL_LOGIC": "Remove detection scripts.",
+      "UPDATE_LOGIC": "Update detection logic as needed.",
+      "TESTS": "None (prototypal).",
+      "SECURITY_INFO": "No destructive changes."
+    }
+  ],
+  "install_modes": [
+    "default"
+  ]
+}
+components:
+- MODULE-ID: CPU-detect
+  VERSION: 0.1.0
+  DESCRIPTION: Detection of cpu on GOD hardware.
+  LICENSE: MIT
+  SOURCECODE: hardware_detection.py
+  DEPENDENCIES: []
+  ARCHITECTURE: cross-platform
+  HARDWARE_REQUIREMENTS: ''
+  OS_REQUIREMENTS: ''
+  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
+  DEINSTALL_LOGIC: Remove detection scripts.
+  UPDATE_LOGIC: Update detection logic as needed.
+  TESTS: None (prototypal).
+  SECURITY_INFO: No destructive changes.
+- MODULE-ID: MEMORY-detect
+  VERSION: 0.1.0
+  DESCRIPTION: Detection of memory on GOD hardware.
+  LICENSE: MIT
+  SOURCECODE: hardware_detection.py
+  DEPENDENCIES: []
+  ARCHITECTURE: cross-platform
+  HARDWARE_REQUIREMENTS: ''
+  OS_REQUIREMENTS: ''
+  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
+  DEINSTALL_LOGIC: Remove detection scripts.
+  UPDATE_LOGIC: Update detection logic as needed.
+  TESTS: None (prototypal).
+  SECURITY_INFO: No destructive changes.
+- MODULE-ID: STORAGE-detect
+  VERSION: 0.1.0
+  DESCRIPTION: Detection of storage on GOD hardware.
+  LICENSE: MIT
+  SOURCECODE: hardware_detection.py
+  DEPENDENCIES: []
+  ARCHITECTURE: cross-platform
+  HARDWARE_REQUIREMENTS: ''
+  OS_REQUIREMENTS: ''
+  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
+  DEINSTALL_LOGIC: Remove detection scripts.
+  UPDATE_LOGIC: Update detection logic as needed.
+  TESTS: None (prototypal).
+  SECURITY_INFO: No destructive changes.
+- MODULE-ID: OS-detect
+  VERSION: 0.1.0
+  DESCRIPTION: Detection of os on GOD hardware.
+  LICENSE: MIT
+  SOURCECODE: hardware_detection.py
+  DEPENDENCIES: []
+  ARCHITECTURE: cross-platform
+  HARDWARE_REQUIREMENTS: ''
+  OS_REQUIREMENTS: ''
+  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
+  DEINSTALL_LOGIC: Remove detection scripts.
+  UPDATE_LOGIC: Update detection logic as needed.
+  TESTS: None (prototypal).
+  SECURITY_INFO: No destructive changes.
+- MODULE-ID: NETWORK-detect
+  VERSION: 0.1.0
+  DESCRIPTION: Detection of network on GOD hardware.
+  LICENSE: MIT
+  SOURCECODE: hardware_detection.py
+  DEPENDENCIES: []
+  ARCHITECTURE: cross-platform
+  HARDWARE_REQUIREMENTS: ''
+  OS_REQUIREMENTS: ''
+  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
+  DEINSTALL_LOGIC: Remove detection scripts.
+  UPDATE_LOGIC: Update detection logic as needed.
+  TESTS: None (prototypal).
+  SECURITY_INFO: No destructive changes.
+- MODULE-ID: GPU-detect
+  VERSION: 0.1.0
+  DESCRIPTION: Detection of gpu on GOD hardware.
+  LICENSE: MIT
+  SOURCECODE: hardware_detection.py
+  DEPENDENCIES: []
+  ARCHITECTURE: cross-platform
+  HARDWARE_REQUIREMENTS: ''
+  OS_REQUIREMENTS: ''
+  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
+  DEINSTALL_LOGIC: Remove detection scripts.
+  UPDATE_LOGIC: Update detection logic as needed.
+  TESTS: None (prototypal).
+  SECURITY_INFO: No destructive changes.
+- MODULE-ID: FIRMWARE-detect
+  VERSION: 0.1.0
+  DESCRIPTION: Detection of firmware on GOD hardware.
+  LICENSE: MIT
+  SOURCECODE: hardware_detection.py
+  DEPENDENCIES: []
+  ARCHITECTURE: cross-platform
+  HARDWARE_REQUIREMENTS: ''
+  OS_REQUIREMENTS: ''
+  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
+  DEINSTALL_LOGIC: Remove detection scripts.
+  UPDATE_LOGIC: Update detection logic as needed.
+  TESTS: None (prototypal).
+  SECURITY_INFO: No destructive changes.
 install_modes:
-  - online
-  - offline
-  - hybrid
-  - from_source
-  - from_distribution_packages
-  - from_verified_binaries
+- default
 
-# Komponenten (in Phase 0 nur die Struktur; keine Downloads/Builds)
-components: []
-# Beispielschema für spätere Einträge:
-#  - id: god-core
-#    origin_label: SOURCE BUILD
-#    version: 0.1.0
-#    source: https://...
-#    commit: <git-hash>
-#    checksum_sha256: <...>
-#    gpg_signature: <...>
-#    license: GPL-3.0
-#    sbom: packages/sbom/god-core.spdx.json
-
-verification:
-  checksums: true
-  gpg_signatures: true
-  git_commit_pins: true
-  sbom: true          # Software Bill of Materials
-  license_tracking: true
-
-offline_repository:
-  enabled: true
-  media: [usb, ssd, hdd, nas, network, sdcard, dvd, bluray]
-  reuse_verified_components: true
-
-notes:
-  - "Phase 0 enthält KEINE echten Build-Schritte (siehe GOD_STATE.yaml)."
-  - "Docker ist KEINE zwingende Voraussetzung für GOD Core/Bootstrap/Installer/Recovery."
