@@ -119,3 +119,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Mini-GOD OS-Modul (2026-12-05)
 
 `os-detect` erfasst Basisdistributionen (DietPi, Debian Stable, Ubuntu LTS), Codenamen, Kernelversion, Architektur und Init-Systeme (systemd, sysvinit) via `/etc/os-release`, `/proc/version` und `/boot/dietpi/.version`. Fünf Unit-Tests bestanden. Das Quellarchiv `os-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun fünf Module (`gpu-detect`, `cpu-detect`, `memory-detect`, `storage-detect`, `os-detect`). Drei Modularchive fehlen noch. Siehe [CHECKPOINT-0010](docs/checkpoints/CHECKPOINT-0010.md).
+
+## Mini-GOD Network-Modul (2026-12-05)
+
+`network-detect` erfasst Schnittstellen (Ethernet, WLAN, Loopback), MAC-Adressen, Link-Status (operstate, speed, mtu), Standard-Gateway via `/proc/net/route` und DNS via `/etc/resolv.conf`. Fünf Unit-Tests bestanden. Das Quellarchiv `network-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun sechs Module (`gpu-detect`, `cpu-detect`, `memory-detect`, `storage-detect`, `os-detect`, `network-detect`). Zwei Modularchive fehlen noch. Siehe [CHECKPOINT-0011](docs/checkpoints/CHECKPOINT-0011.md).
