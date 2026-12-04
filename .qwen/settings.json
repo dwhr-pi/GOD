@@ -8,7 +8,13 @@
       "Bash(mkdir *)",
       "Bash(d)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(pip install *)",
+      "Bash(git show *)",
+      "Bash(cp *)",
+      "Bash(c:\\users\\daniel\\documents\\github\\god/configure/configurator.py)",
+      "Bash(c:/users/daniel/documents/github/god/configure/configurator.py)",
+      "Bash(git checkout *)"
     ]
   },
   "$version": 4
