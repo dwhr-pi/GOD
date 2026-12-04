@@ -111,3 +111,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Mini-GOD Memory-Modul (2026-12-05)
 
 `memory-detect` erfasst RAM (Total, Free, Available), Swap-Speicher, Speichertyp und NUMA-Knoten via `/proc/meminfo` und sysfs mit Fallback auf Host-APIs (`GlobalMemoryStatusEx` / `sysconf`). Fünf Unit-Tests bestanden. Das Quellarchiv `memory-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun drei Module (`gpu-detect`, `cpu-detect`, `memory-detect`). Fünf Modularchive fehlen noch. Siehe [CHECKPOINT-0008](docs/checkpoints/CHECKPOINT-0008.md).
+
+## Mini-GOD Storage-Modul (2026-12-05)
+
+`storage-detect` erfasst Blockgeräte (NVMe, SSD, HDD, eMMC/SD, USB), Partitionen, Dateisysteme und Mountpunkte via sysfs (`/sys/class/block`) und `/proc/mounts` mit Fallback auf Host-Laufwerke. Sechs Unit-Tests bestanden. Das Quellarchiv `storage-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun vier Module (`gpu-detect`, `cpu-detect`, `memory-detect`, `storage-detect`). Vier Modularchive fehlen noch. Siehe [CHECKPOINT-0009](docs/checkpoints/CHECKPOINT-0009.md).
