@@ -83,3 +83,13 @@ blockers:
   - Ultimate-KI-Setup-Repo (REQ-0110) kein Netzzugriff → BLOCKED
 
 next_step: "Phase 1 – Bootstrap (starte jetzt / nach Freigabe / GOD CONTINUE)"
+mini_god_gpu:
+  provenance: SOURCE BUILD
+  source: mini-god/source/gpu-detect/gpu_detect.py
+  checkpoint: CHECKPOINT-0006
+  windows_fixture_tests: PASS
+  archive_recognition: PASS
+  debian_dietpi: NOT TESTED
+  real_hardware: NOT TESTED
+  resolver: BLOCKED
+  missing_modules: [cpu-detect, memory-detect, storage-detect, os-detect, network-detect, firmware-detect, tpm-detect]

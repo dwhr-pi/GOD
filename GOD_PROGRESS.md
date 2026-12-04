@@ -99,3 +99,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
  ```
 
 Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
+
+## Mini-GOD GPU-Modul (2026-12-04)
+
+`gpu-detect` erfasst PCI-Display-Controller und liefert JSON. Elf Unit-Tests unter Windows bestanden. Debian/DietPi und reale Hardware sind NOT TESTED. Der Resolver übernimmt das GPU-Quellarchiv aus Gody. Der vollständige Lauf bleibt wegen sieben fehlender Archive BLOCKED. Siehe [CHECKPOINT-0006](docs/checkpoints/CHECKPOINT-0006.md).
