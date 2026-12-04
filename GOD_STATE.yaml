@@ -12,7 +12,7 @@ project:
 git:
   branch: master
   last_commit: d758694
-  last_checkpoint: CHECKPOINT-0003
+  last_checkpoint: CHECKPOINT-0004
 
 environment:
   host_os: Windows 10
