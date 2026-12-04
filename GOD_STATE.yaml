@@ -11,8 +11,8 @@ project:
 
 git:
   branch: master
-  last_commit: e7a105d
-  last_checkpoint: CHECKPOINT-0001
+  last_commit: d758694
+  last_checkpoint: CHECKPOINT-0003
 
 environment:
   host_os: Windows 10
