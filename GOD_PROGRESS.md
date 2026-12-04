@@ -123,3 +123,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Mini-GOD Network-Modul (2026-12-05)
 
 `network-detect` erfasst Schnittstellen (Ethernet, WLAN, Loopback), MAC-Adressen, Link-Status (operstate, speed, mtu), Standard-Gateway via `/proc/net/route` und DNS via `/etc/resolv.conf`. Fünf Unit-Tests bestanden. Das Quellarchiv `network-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun sechs Module (`gpu-detect`, `cpu-detect`, `memory-detect`, `storage-detect`, `os-detect`, `network-detect`). Zwei Modularchive fehlen noch. Siehe [CHECKPOINT-0011](docs/checkpoints/CHECKPOINT-0011.md).
+
+## Mini-GOD Firmware-Modul (2026-12-05)
+
+`firmware-detect` erfasst Firmware-Typen (UEFI vs. Legacy BIOS), Secure-Boot-Status (enabled, disabled, unsupported), Bitbreite (fw_platform_size) und BIOS-DMI-Metadaten via `/sys/firmware/efi` und `/sys/class/dmi/id`. Fünf Unit-Tests bestanden. Das Quellarchiv `firmware-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun sieben Module. Nur `tpm-detect` fehlt noch. Siehe [CHECKPOINT-0012](docs/checkpoints/CHECKPOINT-0012.md).

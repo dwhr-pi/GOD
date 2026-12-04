@@ -12,7 +12,7 @@ project:
 git:
   branch: master
   last_commit: d758694
-  last_checkpoint: CHECKPOINT-0011
+  last_checkpoint: CHECKPOINT-0012
 
 environment:
   host_os: Windows 10
@@ -143,7 +143,17 @@ mini_god_network:
   real_hardware: NOT TESTED
   resolver: RECOGNIZED
 
+mini_god_firmware:
+  provenance: SOURCE BUILD
+  source: mini-god/source/firmware-detect/firmware_detect.py
+  checkpoint: CHECKPOINT-0012
+  windows_fixture_tests: PASS
+  archive_recognition: PASS
+  debian_dietpi: NOT TESTED
+  real_hardware: NOT TESTED
+  resolver: RECOGNIZED
+
 mini_god_resolver:
   status: BLOCKED
-  recognized_modules: [cpu-detect, memory-detect, storage-detect, os-detect, network-detect, gpu-detect]
-  missing_modules: [firmware-detect, tpm-detect]
+  recognized_modules: [cpu-detect, memory-detect, storage-detect, os-detect, network-detect, gpu-detect, firmware-detect]
+  missing_modules: [tpm-detect]
