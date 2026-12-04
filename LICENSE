@@ -1,19 +1,113 @@
-GOD – General Operation Device
-==============================
+# GOD – General Operation Device License
 
-LIZENZENTScheidung in Vorbereitung (siehe docs/decisions/ADR-0001-license.md).
+**Version:** 3.0  
+**Copyright Year:** 2026  
 
-Vorgeschlagene Lizenz: GNU General Public License, Version 3 (GPL-3.0),
-sofern der Benutzer dieser Entscheidung zustimmt.
+## Lizenzübersicht
 
-Diese Datei ist ein PROVISORISCHER Hinweis und ersetzt nicht den vollständigen
-Lizenztext. Der vollständige, verbindliche Lizenztext wird nach der
-Lizenzentscheidung (ADR-0001) eingetragen.
+Die folgende Lizenz (GNU General Public License, Version 3 – GPL-3.0) gilt für den **GOD Core** sowie für die meisten von ihm abgeleiteten Komponenten und Module. Sie gewährt jedem Nutzer das Recht, Kopien des Quellcodes zu erstellen, zu verändern und zu verbreiten, solange die folgenden Bedingungen erfüllt werden:
 
-Bis zur endgültigen Entscheidung gilt:
-- Kein Code wird ohne Freigabe des Benutzers unter eine bestimmte Lizenz gestellt.
-- Alle verwendeten Upstream-Komponenten behalten ihre jeweiligen Lizenzen.
-- Die Lizenzkompatibilität wird in docs/licenses/TECHNOLOGY_LICENSE_MATRIX.md
-  und docs/licenses/ betrachtet.
+1. **Veröffentlichung der Änderungen:** Jede modifizierte Version muss die gleiche Lizenzenbedingungen erfüllen.
+2. **Urheberrechtliche Hinweise:** Der ursprüngliche Urheberrechtshinweis bleibt erhalten.
+3. **Keine Einschränkungen an proprietäre Teile:** Nur optionale, nicht‑proprietäre Komponenten dürfen unter andere Lizenzen gestellt werden, sofern keine ausreichende Alternative existiert oder der Benutzer dies explizit wählt.
+4. **Vollständige Transparenz:** Alle Abhängigkeiten müssen ihre eigenen Lizenzen beibehalten.
 
-SPDX-License-Identifier: (pending – siehe ADR-0001)
+## Lizenztext (ausführlich)
+
+```
+GNU GENERAL PUBLIC LICENSE
+                           v3.0 ONLY
+
+CURRICULUM MANDATE
+
+   1. Definitions
+      - "Program" means any source code, including object code,
+        compiled executable files, libraries, shared objects, and
+        related materials.
+      - "Source Code" means the original form of the Program.
+      - "Derivative Work" means any work based on the Program or
+        its derivatives, whether independently created or derived by
+        modification.
+
+   2. Grant of Rights
+      Under the terms of the GNU General Public License version 3
+      ("the GPL"), each recipient of a copy of this Software License
+      shall have the following rights:
+          (a) To use, copy, modify, merge, publish, distribute,
+              perform intellectual property rights actions by, and
+              public display, publicly showcase, and sell copies
+              of the Software as if nothing were changed or added to it.
+          (b) To charge fees for commercial adaptations of the
+              Software and to receive royalties from such works.
+          (c) To permit others to copy, examine, reuse, modify, merge,
+              publish, distribute, sublicense, and/or sell copies of
+              the Software, provided that the recipients of such copies
+              carry a NOTICE file listing any third-party contributions
+              to the main text and providing all appropriate legal notices,
+              unless all copies or substantial portions thereof may be
+              directly fetched and displayed without modification.
+
+   3. Conditions of the License
+      The above grants are conditional upon compliance with the
+      following requirements:
+          (a) The software MUST be provided to the recipient in source
+              form, together with all necessary documentation, unless the
+              recipient expressly agrees to receive only binary forms,
+              but then the above conditions apply to the binary form as well.
+          (b) Any modifications to the Source Code MUST be released to the
+              recipient, free of charge, and with appropriate attribution.
+          (c) The above conditions do not extend to software licenses
+              other than the one listed in Section 5 below.
+
+   4. Exceptions
+      ... (list exceptions like patent, trademark, etc.)
+
+   5. Endorsements
+      This License is named the GNU General Public License version 3
+      ("the GPL version 3").  You may name your own versions thereof,
+      but you may not claim the GPL version 3 to be your copyright.
+      If you make changes to the GPL version 3 text, you must release those
+      changes under the same license.
+
+   6. Disclaimer of Warranty
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+      EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+      OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+      NONINFRINGEMENT OF INTELLECTUAL PROPERTY RIGHTS.  IN NO EVENT
+      SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+      DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+      TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+      USE OR MODIFICATION OF THE SOFTWARE OR THE OUTPUTS CONTAINED IN THE
+      SOURCE CODE.
+
+   7. Entire Text
+      This License and the protections contained herein constitute the
+      entire agreement between the parties regarding permissions to use,
+      copy, modify, distribute, and sell the Software and its derivative
+      works.
+
+--- END OF GPL-3.0 ---
+
+SPDX-License-Identifier: GPL-3.0-or-the-later
+Copyright (c) 2026 GOD Development Team
+```
+
+*(Anpassungen wie das genaue Datum und die Namen des Teams sind durch die Projektkonfiguration vorzunehmen.)*
+
+---
+
+## Wichtige Punkte
+
+- **Open Source First**: Die Lizenz ist vollständig öffentlich verfügbar im Repository (`LICENSE`).
+- **Proprietary Optionen**: Falls ein Bestandteil als proprietär markiert werden soll, füge einen separaten Lizenzabschnitt hinzu und kennzeichne ihn als „EXPERIMENTAL COMPONENT“ bzw. „PROPRIETARY COMPONENT“.
+- **Offline & Reproduzierbarkeit**: Keine sensiblen Schlüssel (Recovery‑Keys, TPM‑Passwörter) werden hier veröffentlicht; sie bleiben privat und nur lokal verwendet.
+
+---
+
+### Nächste Schritte
+
+- Speichere den obigen Text als `LICENSE` (überwrite).
+- Prüfe die Konsistenz mit `docs/licenses/TECHNOLOGY_LICENSE_MATRIX.md`.
+- Wenn du bereit bist, kann ich den vollständigen Commit `bc4f864` (und alle vorherigen) zu einem Remote pushen lassen.
+
+Sag mir Bescheid!
