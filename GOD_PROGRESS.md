@@ -103,3 +103,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Mini-GOD GPU-Modul (2026-12-04)
 
 `gpu-detect` erfasst PCI-Display-Controller und liefert JSON. Elf Unit-Tests unter Windows bestanden. Debian/DietPi und reale Hardware sind NOT TESTED. Der Resolver übernimmt das GPU-Quellarchiv aus Gody. Der vollständige Lauf bleibt wegen sieben fehlender Archive BLOCKED. Siehe [CHECKPOINT-0006](docs/checkpoints/CHECKPOINT-0006.md).
+
+## Mini-GOD CPU-Modul (2026-12-05)
+
+`cpu-detect` erfasst Prozessorarchitektur, Modell, physische/logische Kerne, NUMA und Virtualisierungsflags (VMX, SVM, ARM) via `/proc/cpuinfo` und sysfs mit Fallback auf Host-Plattform. Fünf Unit-Tests bestanden. Das Quellarchiv `cpu-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun zwei Module (`gpu-detect`, `cpu-detect`). Sechs Modularchive fehlen noch. Siehe [CHECKPOINT-0007](docs/checkpoints/CHECKPOINT-0007.md).

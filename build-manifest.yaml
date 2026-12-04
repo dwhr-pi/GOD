@@ -120,18 +120,19 @@
 components:
 - MODULE-ID: CPU-detect
   VERSION: 0.1.0
-  DESCRIPTION: Detection of cpu on GOD hardware.
-  LICENSE: MIT
-  SOURCECODE: hardware_detection.py
+  DESCRIPTION: CPU architecture, model, topology and virtualization detection via procfs/sysfs.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: mini-god/source/cpu-detect/cpu_detect.py
   DEPENDENCIES: []
-  ARCHITECTURE: cross-platform
-  HARDWARE_REQUIREMENTS: ''
-  OS_REQUIREMENTS: ''
-  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
-  DEINSTALL_LOGIC: Remove detection scripts.
-  UPDATE_LOGIC: Update detection logic as needed.
-  TESTS: None (prototypal).
-  SECURITY_INFO: No destructive changes.
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Standard CPU (x86_64, aarch64, arm, riscv).
+  OS_REQUIREMENTS: Linux procfs/sysfs or POSIX/Windows platform fallback and Python 3.
+  INSTALL_LOGIC: Run cpu_detect.py with Python 3.
+  DEINSTALL_LOGIC: Remove local module files.
+  UPDATE_LOGIC: Replace local module files with an updated source archive.
+  TESTS: tests.test_cpu_detect PASS on fixtures (Intel, AMD, ARM64).
+  SECURITY_INFO: Read-only hardware enumeration without elevated privileges.
 - MODULE-ID: MEMORY-detect
   VERSION: 0.1.0
   DESCRIPTION: Detection of memory on GOD hardware.
