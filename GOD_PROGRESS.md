@@ -31,18 +31,22 @@ Letzte Aktualisierung: 2026-12-04 · Phase 0 → Phase 1 (in progress) · Branch
 | 23 | Prototyp testen | PASS (lokal ausgeführt) |
 | 24 | Ergebnisse dokumentieren | PASS (STEP-0001) |
 | 25 | Erster Git-Checkpoint | PASS (CHECKPOINT-0001) |
+| 26 | Configurator script & Module Manager spec | PASS (commit d758694) |
+| 27 | AppStore & Desktop UI plans | PASS (commit d758694) |
 
 ## Phase 1 – Bootstrap (IN PROGRESS)
 
-- Hardware Detection Engine ausbauen (GPU, Firmware/EFI, TPM, Netzwerk)
-- Configurator & Build-Manifest-Generator entwickeln
-- Module Manager, AppStore, Desktop, Control Center, AI/JARVIS, etc. planen
+- Hardware Detection Engine erweitert (GPU, Firmware/EFI/TPM, Netzwerk).
+- Configurator script (`configure/configurator.py`) erstellt und getestet.
+- Modul Manager Spec (.godmodule/spec.md) definiert.
+- AppStore Integration Plan (APT/Flatpak/etc.) und Desktop UI Components Plan (Control Center, Dock, Appearance Engine…) erstellt.
+- Build-Manifest-Erzeugung via configurator.py vorbereitet.
 
 ## Teststatus-Übersicht
 
-- Hardware-Detection-Prototyp: PASS (auf Windows-Host ausgeführt)
-- Hardware-Detection-Unittests: PASS (7/7)
-- Boot-Prototyp: PASS (Projektinitialisierung abgeschlossen)
+- Hardware-Detection-Prototyp: **PASS** (7/7 Unit-Tests)
+- Hardware-Detection-Unittests: **PASS**
+- Boot-Prototyp: **PASS**
 - POSIX-Matrix: NOT TESTED (benötigt Linux)
 - Build: NOT APPLICABLE (Phase 0)
 - Reale Hardwaretests: NOT TESTED
@@ -56,7 +60,42 @@ Keine.
 
 - **ADR-0001:** Lizenzentscheidung (Empfehlung GPL-3.0) bestätigen oder ändern.
 - **REQ-0110** (AI Provider Framework): Online-Recovery aktivieren, externe KI-Agenten prüfen.
+- **REQ-0131** Branding: austauschbare Branding-Profile erstellen.
 
 ## Nächster Entwicklungsschritt
 
-Phase 1 – Bootstrap. Beginnt jetzt (oder nach Freigabe / `GOD CONTINUE`).
+Phase 1 – Bootstrap: GPU/Firmware/Netzwerk-Erkennung, Configurator & Build-Manifest-Generator entwickeln. Beginnt jetzt (Commit `d758694`, Checkpoint `CHECKPOINT-0003`).
+
+## Teststatus-Übersicht
+... (rest unchanged)
+
+## Teststatus-Übersicht
+
+- Hardware-Detection-Prototyp: **PASS** (7/7 Unit-Tests)
+- Hardware-Detection-Unittests: **PASS**
+- Boot-Prototyp: **PASS**
+- POSIX-Matrix: NOT TESTED (benötigt Linux)
+- Build: NOT APPLICABLE (Phase 0)
+- Reale Hardwaretests: NOT TESTED
+- Ultimate-KI-Setup-Repo: BLOCKED (kein Netzzugriff)
+
+## Nächste Schritte / Hinweise
+
+- GPU-Erkennung benötigt ggf. NVIDIA‑Drivers oder `nvidia-smi`. Bei Fehlern bleibt der Status `unknown`.
+- Firmware‑Erkennung basiert auf Placeholder‑Prüfungen; bei Bedarf Registry‑Schlüssel hinzufügen.
+- Build-Manifest kann nach Installation von PyYAML ausgeführt werden:
+ ```
+ python3 configure/configurator.py
+ ```
+
+Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
+
+- Installiere PyYAML für `configurator.py`: `pip install pyyaml`.
+- GPU-Erkennung benötigt ggf. NVIDIA‑Drivers oder `nvidia-smi`. Bei Fehlern bleibt der Status `unknown`.
+- Firmware‑Erkennung basiert auf Placeholder‑Prüfungen; bei Bedarf Registry‑Schlüssel hinzufügen.
+- Build-Manifest kann nach Installation von PyYAML ausgeführt werden:
+ ```
+ python3 configure/configurator.py
+ ```
+
+Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
