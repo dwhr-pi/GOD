@@ -165,18 +165,19 @@ components:
   SECURITY_INFO: Read-only storage enumeration without elevated privileges or disk modification.
 - MODULE-ID: OS-detect
   VERSION: 0.1.0
-  DESCRIPTION: Detection of os on GOD hardware.
-  LICENSE: MIT
-  SOURCECODE: hardware_detection.py
+  DESCRIPTION: Base OS distribution (DietPi, Debian, Ubuntu), kernel version, init system and architecture detection.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: mini-god/source/os-detect/os_detect.py
   DEPENDENCIES: []
-  ARCHITECTURE: cross-platform
-  HARDWARE_REQUIREMENTS: ''
-  OS_REQUIREMENTS: ''
-  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
-  DEINSTALL_LOGIC: Remove detection scripts.
-  UPDATE_LOGIC: Update detection logic as needed.
-  TESTS: None (prototypal).
-  SECURITY_INFO: No destructive changes.
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: None.
+  OS_REQUIREMENTS: Linux os-release/procfs or POSIX/Windows platform fallback and Python 3.
+  INSTALL_LOGIC: Run os_detect.py with Python 3.
+  DEINSTALL_LOGIC: Remove local module files.
+  UPDATE_LOGIC: Replace local module files with an updated source archive.
+  TESTS: tests.test_os_detect PASS on fixtures (DietPi, Debian, Ubuntu).
+  SECURITY_INFO: Read-only release and kernel enumeration without elevated privileges.
 - MODULE-ID: NETWORK-detect
   VERSION: 0.1.0
   DESCRIPTION: Detection of network on GOD hardware.

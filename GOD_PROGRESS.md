@@ -115,3 +115,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Mini-GOD Storage-Modul (2026-12-05)
 
 `storage-detect` erfasst Blockgeräte (NVMe, SSD, HDD, eMMC/SD, USB), Partitionen, Dateisysteme und Mountpunkte via sysfs (`/sys/class/block`) und `/proc/mounts` mit Fallback auf Host-Laufwerke. Sechs Unit-Tests bestanden. Das Quellarchiv `storage-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun vier Module (`gpu-detect`, `cpu-detect`, `memory-detect`, `storage-detect`). Vier Modularchive fehlen noch. Siehe [CHECKPOINT-0009](docs/checkpoints/CHECKPOINT-0009.md).
+
+## Mini-GOD OS-Modul (2026-12-05)
+
+`os-detect` erfasst Basisdistributionen (DietPi, Debian Stable, Ubuntu LTS), Codenamen, Kernelversion, Architektur und Init-Systeme (systemd, sysvinit) via `/etc/os-release`, `/proc/version` und `/boot/dietpi/.version`. Fünf Unit-Tests bestanden. Das Quellarchiv `os-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun fünf Module (`gpu-detect`, `cpu-detect`, `memory-detect`, `storage-detect`, `os-detect`). Drei Modularchive fehlen noch. Siehe [CHECKPOINT-0010](docs/checkpoints/CHECKPOINT-0010.md).
