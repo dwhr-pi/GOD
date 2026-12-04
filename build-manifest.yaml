@@ -135,18 +135,19 @@ components:
   SECURITY_INFO: Read-only hardware enumeration without elevated privileges.
 - MODULE-ID: MEMORY-detect
   VERSION: 0.1.0
-  DESCRIPTION: Detection of memory on GOD hardware.
-  LICENSE: MIT
-  SOURCECODE: hardware_detection.py
+  DESCRIPTION: System RAM, swap, and NUMA memory topology detection via procfs/sysfs.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: mini-god/source/memory-detect/memory_detect.py
   DEPENDENCIES: []
-  ARCHITECTURE: cross-platform
-  HARDWARE_REQUIREMENTS: ''
-  OS_REQUIREMENTS: ''
-  INSTALL_LOGIC: Run hardware_detection.py to populate profile.
-  DEINSTALL_LOGIC: Remove detection scripts.
-  UPDATE_LOGIC: Update detection logic as needed.
-  TESTS: None (prototypal).
-  SECURITY_INFO: No destructive changes.
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: System RAM.
+  OS_REQUIREMENTS: Linux procfs/sysfs or POSIX/Windows platform fallback and Python 3.
+  INSTALL_LOGIC: Run memory_detect.py with Python 3.
+  DEINSTALL_LOGIC: Remove local module files.
+  UPDATE_LOGIC: Replace local module files with an updated source archive.
+  TESTS: tests.test_memory_detect PASS on fixtures (Desktop, SBC, NUMA).
+  SECURITY_INFO: Read-only memory enumeration without elevated privileges.
 - MODULE-ID: STORAGE-detect
   VERSION: 0.1.0
   DESCRIPTION: Detection of storage on GOD hardware.
