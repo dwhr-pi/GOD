@@ -6,12 +6,12 @@ project:
   full_name: General Operation Device
   language: [de, en]
   status: INITIALIZATION
-  current_phase: 0
-  current_milestone: "GOD 0.1 – Core & Bootstrap (vorbereitet)"
+  current_phase: 1
+  current_milestone: "Phase 1 – Bootstrap (in progress)"
 
 git:
   branch: master
-  last_commit: a9dbcbc
+  last_commit: e7a105d
   last_checkpoint: CHECKPOINT-0001
 
 environment:
@@ -31,7 +31,7 @@ phases:
     status: COMPLETED
   - id: 1
     name: Bootstrap
-    status: PENDING
+    status: IN_PROGRESS
   - id: 2
     name: Mini-GOD
     status: PENDING
@@ -69,6 +69,7 @@ phases:
 test_status:
   hardware_detection_prototype: PASS
   hardware_detection_unittests: PASS
+  boot_prototyped: PASS
   posix_matrix: NOT_TESTED
   build: NOT_APPLICABLE
   real_hardware: NOT_TESTED
@@ -79,5 +80,6 @@ open_decisions:
 blockers:
   - Linux-Build/Test erfordert VM oder Linux-Host (aktuell nicht verfügbar)
   - Reale Hardwaretests nicht durchführbar
+  - Ultimate-KI-Setup-Repo (REQ-0110) kein Netzzugriff → BLOCKED
 
-next_step: "Phase 1 – Bootstrap (nach Freigabe / GOD CONTINUE)"
+next_step: "Phase 1 – Bootstrap (starte jetzt / nach Freigabe / GOD CONTINUE)"
