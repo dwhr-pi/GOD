@@ -1,0 +1,83 @@
+# GOD_STATE.yaml – Maschinenlesbarer Projektzustand
+# Wird nach jedem bedeutenden Schritt aktualisiert (Abschnitt 44).
+schema_version: 1
+project:
+  name: GOD
+  full_name: General Operation Device
+  language: [de, en]
+  status: INITIALIZATION
+  current_phase: 0
+  current_milestone: "GOD 0.1 – Core & Bootstrap (vorbereitet)"
+
+git:
+  branch: master
+  last_commit: a9dbcbc
+  last_checkpoint: CHECKPOINT-0001
+
+environment:
+  host_os: Windows 10
+  host_arch: amd64
+  python: "3.10.11"
+  git: "2.39.1"
+  target_platform: [DietPi, Debian]
+  reference_platform: [Ubuntu LTS]
+  build_env_available: false
+  vm_test_available: false
+  real_hardware_test_available: false
+
+phases:
+  - id: 0
+    name: Projektinitialisierung
+    status: COMPLETED
+  - id: 1
+    name: Bootstrap
+    status: PENDING
+  - id: 2
+    name: Mini-GOD
+    status: PENDING
+  - id: 3
+    name: Installation
+    status: PENDING
+  - id: 4
+    name: Recovery
+    status: PENDING
+  - id: 5
+    name: Core & Module
+    status: PENDING
+  - id: 6
+    name: Desktop
+    status: PENDING
+  - id: 7
+    name: KI
+    status: PENDING
+  - id: 8
+    name: Character & Entertainment
+    status: PENDING
+  - id: 9
+    name: Kompatibilitaet
+    status: PENDING
+  - id: 10
+    name: Hardware & Embedded
+    status: PENDING
+  - id: 11
+    name: Server
+    status: PENDING
+  - id: 12
+    name: Release Engineering
+    status: PENDING
+
+test_status:
+  hardware_detection_prototype: PASS
+  hardware_detection_unittests: PASS
+  posix_matrix: NOT_TESTED
+  build: NOT_APPLICABLE
+  real_hardware: NOT_TESTED
+
+open_decisions:
+  - ADR-0001: Lizenzentscheidung (vorgeschlagen GPL-3.0)
+
+blockers:
+  - Linux-Build/Test erfordert VM oder Linux-Host (aktuell nicht verfügbar)
+  - Reale Hardwaretests nicht durchführbar
+
+next_step: "Phase 1 – Bootstrap (nach Freigabe / GOD CONTINUE)"

@@ -1,0 +1,19 @@
+GOD – General Operation Device
+==============================
+
+LIZENZENTScheidung in Vorbereitung (siehe docs/decisions/ADR-0001-license.md).
+
+Vorgeschlagene Lizenz: GNU General Public License, Version 3 (GPL-3.0),
+sofern der Benutzer dieser Entscheidung zustimmt.
+
+Diese Datei ist ein PROVISORISCHER Hinweis und ersetzt nicht den vollständigen
+Lizenztext. Der vollständige, verbindliche Lizenztext wird nach der
+Lizenzentscheidung (ADR-0001) eingetragen.
+
+Bis zur endgültigen Entscheidung gilt:
+- Kein Code wird ohne Freigabe des Benutzers unter eine bestimmte Lizenz gestellt.
+- Alle verwendeten Upstream-Komponenten behalten ihre jeweiligen Lizenzen.
+- Die Lizenzkompatibilität wird in docs/licenses/TECHNOLOGY_LICENSE_MATRIX.md
+  und docs/licenses/ betrachtet.
+
+SPDX-License-Identifier: (pending – siehe ADR-0001)

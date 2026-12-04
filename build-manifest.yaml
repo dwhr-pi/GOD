@@ -1,0 +1,58 @@
+# build-manifest.yaml – GOD Build-Manifest (Phase 0: Grundgerüst)
+# Beschreibt, WIE ein GOD-Abbild erzeugt wird. Alle Komponenten werden verifiziert.
+schema_version: 1
+manifest_version: 0
+created: 2026-12-04
+origin: "GOD Bootstrap & Configurator (Phase 0 Platzhalter-Struktur)"
+
+# Basisdistribution (erste Entwicklungsplattform)
+base:
+  primary: DietPi
+  reference: Ubuntu LTS
+  also_supported_planned: [Debian Minimal, Debian Stable]
+  origin_label: DISTRIBUTION PACKAGE
+
+# Zielarchitekturen (langfristig)
+architectures:
+  - x86_64
+  - arm64
+  - armhf
+  - riscv64   # geplant/experimentell
+
+# Installationsmodi
+install_modes:
+  - online
+  - offline
+  - hybrid
+  - from_source
+  - from_distribution_packages
+  - from_verified_binaries
+
+# Komponenten (in Phase 0 nur die Struktur; keine Downloads/Builds)
+components: []
+# Beispielschema für spätere Einträge:
+#  - id: god-core
+#    origin_label: SOURCE BUILD
+#    version: 0.1.0
+#    source: https://...
+#    commit: <git-hash>
+#    checksum_sha256: <...>
+#    gpg_signature: <...>
+#    license: GPL-3.0
+#    sbom: packages/sbom/god-core.spdx.json
+
+verification:
+  checksums: true
+  gpg_signatures: true
+  git_commit_pins: true
+  sbom: true          # Software Bill of Materials
+  license_tracking: true
+
+offline_repository:
+  enabled: true
+  media: [usb, ssd, hdd, nas, network, sdcard, dvd, bluray]
+  reuse_verified_components: true
+
+notes:
+  - "Phase 0 enthält KEINE echten Build-Schritte (siehe GOD_STATE.yaml)."
+  - "Docker ist KEINE zwingende Voraussetzung für GOD Core/Bootstrap/Installer/Recovery."

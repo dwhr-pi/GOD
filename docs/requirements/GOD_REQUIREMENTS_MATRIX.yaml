@@ -1,0 +1,63 @@
+# GOD_REQUIREMENTS_MATRIX.yaml – Rückverfolgbarkeitsmatrix (Auszug Phase 0)
+# Herkunft -> Implementierung -> Test -> Entscheidung
+# Vollständige Matrix wird vom GOD Prompt Compiler & Auditor gepflegt (REQ-0162).
+schema_version: 1
+updated: 2026-12-04
+
+requirements:
+  - id: REQ-0001
+    origin: "Master-Prompt §2"
+    implementation: "AGENTS.md, QWEN.md, docs/licenses/TECHNOLOGY_LICENSE_MATRIX.md"
+    test: NOT_APPLICABLE
+    decision: ADR-0001
+    status: PROPOSED
+  - id: REQ-0002
+    origin: "Master-Prompt §3"
+    implementation: "docs/standards/ (geplant), GOD Core (Phase 5)"
+    test: NOT_TESTED
+    decision: -
+    status: PROPOSED
+  - id: REQ-0005
+    origin: "Master-Prompt §2"
+    implementation: "build-manifest.yaml (origin_label), Komponenten-Kennzeichnung"
+    test: NOT_APPLICABLE
+    decision: -
+    status: PROPOSED
+  - id: REQ-0010
+    origin: "Master-Prompt §4"
+    implementation: "docs/architecture/GOD_ARCHITECTURE.md, Repo-Struktur"
+    test: NOT_APPLICABLE
+    decision: -
+    status: PROPOSED
+  - id: REQ-0030
+    origin: "Master-Prompt §6"
+    implementation: "hardware/hardware_detection.py"
+    test: "tests/test_hardware_detection.py (PASS lokal)"
+    decision: -
+    status: IN_DEVELOPMENT
+  - id: REQ-0031
+    origin: "Master-Prompt §6"
+    implementation: "hardware-profile.yaml (durch Prototyp erzeugt)"
+    test: "tests/test_hardware_detection.py (PASS lokal)"
+    decision: -
+    status: IN_DEVELOPMENT
+  - id: REQ-0042
+    origin: "Master-Prompt §8"
+    implementation: "build-manifest.yaml"
+    test: NOT_APPLICABLE
+    decision: -
+    status: IN_DEVELOPMENT
+  - id: REQ-0160
+    origin: "Master-Prompt §42"
+    implementation: "docs/ideas/, docs/decisions/, IDEA-0001, ADR-0001"
+    test: NOT_APPLICABLE
+    decision: -
+    status: IN_DEVELOPMENT
+  - id: REQ-0161
+    origin: "Master-Prompt §43,§49"
+    implementation: "AGENTS.md, GOD_PROGRESS.md, docs/checkpoints/"
+    test: NOT_APPLICABLE
+    decision: -
+    status: IN_DEVELOPMENT
+
+# Hinweis: IDs REQ-0020..REQ-0163 sind im Katalog vollständig, hier nur Phase-0-Auszug.

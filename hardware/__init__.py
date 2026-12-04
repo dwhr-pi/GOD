@@ -1,0 +1,1 @@
+"""GOD hardware package (Phase 0)."""

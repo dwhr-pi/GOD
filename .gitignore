@@ -1,0 +1,50 @@
+# --- GOD .gitignore ---
+
+# Geheimnisse und Schlüssel niemals committen
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+*.secret
+recovery-keys/
+*.luks
+.env
+.env.*
+
+# Private Hardware-/Benutzerinformationen
+hardware-profile.local.yaml
+*.local.yaml
+
+# Build-Artefakte und Caches
+build/
+dist/
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.a
+*.lib
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+target/
+
+# Offline-Repository (zu groß für Git)
+offline-repo/
+*.iso
+*.img
+
+# KI-Modelle
+models/
+*.gguf
+*.bin
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

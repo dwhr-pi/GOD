@@ -1,0 +1,65 @@
+schema_version: 1
+generated_at: "2026-12-04T03:22:56.400478+00:00"
+generator: "GOD Hardware Detection Engine (Prototyp, Phase 0)"
+classification_legend:
+  - detected
+  - tested
+  - unknown
+  - unsupported
+os:
+  system: Windows
+  release: 10
+  version: 10.0.19045
+  machine: AMD64
+  processor: "AMD64 Family 21 Model 2 Stepping 0, AuthenticAMD"
+  python: 3.10.11
+  status: detected
+cpu:
+  architecture: AMD64
+  cores_physical: 8
+  cores_logical: 8
+  model: "AMD64 Family 21 Model 2 Stepping 0, AuthenticAMD"
+  status: detected
+memory:
+  ram_bytes: 17178836992
+  status: detected
+  ram_gib: 16.0
+storage:
+  -
+    mount: "C:\\"
+    total_bytes: 999116738560
+    free_bytes: 250423193600
+    total_gib: 930.5
+    status: detected
+  -
+    mount: "E:\\"
+    total_bytes: 1000202240000
+    free_bytes: 58960236544
+    total_gib: 931.51
+    status: detected
+  -
+    mount: "W:\\"
+    total_bytes: 16106127360
+    free_bytes: 0
+    total_gib: 15.0
+    status: detected
+network:
+  hostname: Termaltake
+  interfaces:
+    -
+      name: primary
+      ipv4: 192.168.56.1
+      status: detected
+  internet: unknown
+firmware:
+  uefi: unknown
+  secure_boot: unknown
+  tpm: unknown
+  status: unknown
+gpu:
+  status: unknown
+  note: GPU-Erkennung folgt in Phase 1
+tested: false
+notes:
+  - "Nur Basis-Erkennung, nicht destruktiv, keine Adminrechte."
+  - Internet-/GPU-/Firmware-Erkennung in Phase 1 ausbaufähig.
