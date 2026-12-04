@@ -15,7 +15,10 @@
       "Bash(c:\\users\\daniel\\documents\\github\\god/configure/configurator.py)",
       "Bash(c:/users/daniel/documents/github/god/configure/configurator.py)",
       "Bash(git checkout *)",
-      "Bash(list_directory *)"
+      "Bash(list_directory *)",
+      "Bash(sed *)",
+      "Bash(tar *)",
+      "Bash(mv *)"
     ]
   },
   "$version": 4
