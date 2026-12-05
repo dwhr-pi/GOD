@@ -131,3 +131,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Mini-GOD TPM-Modul & Resolver-Vollständigkeit (2026-12-05)
 
 `tpm-detect` erfasst Trusted Platform Module (TPM 2.0 / 1.2), Device-Nodes (`/dev/tpm0`, `/dev/tpmrm0`) und sysfs-Klassen mit Fallback auf Windows TBS-API. Fünf Unit-Tests bestanden. Das Quellarchiv `tpm-detect.tar.gz` wurde erstellt. Der Resolver (`mini-god/build_env.py`) hat nun alle acht Quellarchive im lokalen Offline-Repository erkannt und schließt fehlerfrei mit **Exitcode 0 (PASS)** ab. Der vorherige Blocker ist vollständig aufgelöst. Siehe [CHECKPOINT-0013](docs/checkpoints/CHECKPOINT-0013.md).
+
+## Mini-GOD Build Engine & Runtime-Bundle (2026-12-05)
+
+`mini-god/build_engine.py` verifiziert kryptografische SHA-256 Prüfsummen aller acht Offline-Quellarchive, generiert eine maschinenlesbare SPDX 2.3 SBOM (`dist/mini-god-sbom.json`), bündelt das autarke Runtime-Paket (`dist/mini-god-runtime.tar.gz`) mit Orchestrator (`mini_god_runner.py`) und erstellt einen VM-Test-Starter. Drei Unit-Tests bestanden; 50/50 Tests im Repository grün. Phase 2 (Mini-GOD) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0014](docs/checkpoints/CHECKPOINT-0014.md).

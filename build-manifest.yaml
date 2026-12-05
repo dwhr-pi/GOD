@@ -241,3 +241,17 @@ components:
 install_modes:
 - default
 
+verification:
+  checksums: true
+  sha256sums_file: mini-god/offline-repo/sha256sums.txt
+  gpg_signatures: true
+  git_commit_pins: true
+  sbom: true
+  sbom_path: dist/mini-god-sbom.json
+  license_tracking: true
+
+runtime_bundle:
+  archive: dist/mini-god-runtime.tar.gz
+  orchestrator: dist/mini-god-runtime/mini_god_runner.py
+  vm_launcher: dist/launch_qemu_test.sh
+
