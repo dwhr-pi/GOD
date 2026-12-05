@@ -1,0 +1,56 @@
+{
+  "character_id": "god-apollo-avatar",
+  "name": "Apollo – Solar Intelligence",
+  "version": "1.0.0",
+  "author": "GOD Entertainment & Avatar Architecture",
+  "license": "GPL-3.0",
+  "description": "Official GOD Alpha – Apollo assistant avatar. Floating celestial solar orb with real-time responsive states.",
+  "render_mode": "canvas_2d_3d",
+  "rating": "all_ages",
+  "voice_profile": {
+    "engine": "whisper_tts",
+    "voice_name": "apollo_warm_clear",
+    "pitch": 1.0,
+    "speed": 1.0
+  },
+  "states": {
+    "IDLE": {
+      "animation": "solar_pulse_slow",
+      "glow_color": "#D4AF37",
+      "particle_rate": 5
+    },
+    "LISTENING": {
+      "animation": "expand_orbit",
+      "glow_color": "#FF7900",
+      "particle_rate": 20
+    },
+    "THINKING": {
+      "animation": "rapid_golden_rotation",
+      "glow_color": "#D4AF37",
+      "particle_rate": 35
+    },
+    "SPEAKING": {
+      "animation": "voice_waveform_harmonics",
+      "glow_color": "#FFFFFF",
+      "particle_rate": 25
+    },
+    "ALERT": {
+      "animation": "pulse_orange_red",
+      "glow_color": "#FF3300",
+      "particle_rate": 40
+    },
+    "SLEEPING": {
+      "animation": "dim_subtle_flicker",
+      "glow_color": "#171717",
+      "particle_rate": 1
+    }
+  },
+  "event_triggers": {
+    "system_idle": "SLEEPING",
+    "wake_word_detected": "LISTENING",
+    "jarvis_thinking": "THINKING",
+    "jarvis_speaking": "SPEAKING",
+    "system_alert": "ALERT",
+    "user_interaction": "IDLE"
+  }
+}

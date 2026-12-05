@@ -448,6 +448,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_jarvis_engine PASS (Safe query, Injection block, Medium confirmation, Low execution, Critical refusal, Audit log).
   SECURITY_INFO: Rigorous prompt-injection filtering and risk classification (SAFE to CRITICAL) prevents unauthorized execution.
+- MODULE-ID: Character-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: Interactive screen mate and assistant avatar engine (.godcharacter) with reactive state machine and content rating.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: characters/character_engine.py
+  DEPENDENCIES: [JARVIS-Engine]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Display controller.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run character_engine.py.
+  DEINSTALL_LOGIC: Remove local script and character presets.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_character_engine PASS (Apollo avatar, Event triggers, Parental control, Mute/visibility, Archive export).
+  SECURITY_INFO: Adult restricted content (18+) strictly blocked by default; PIN protection enforced per REQ-0092.
 install_modes:
 - default
 
