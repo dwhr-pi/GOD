@@ -1,0 +1,64 @@
+{
+  "theme_id": "god-black-gold-universe",
+  "name": "GOD Black & Gold Universe",
+  "version": "1.0.0",
+  "author": "GOD Design Architecture Team",
+  "license": "GPL-3.0",
+  "description": "GOD Signature Desktop Design: Deep black (#050505), anthracite surface (#171717), energetic orange accents (#FF7900) and royal gold highlights (#D4AF37). Inspired by classic Windows 7 / XP usability on modern open-source foundations.",
+  "colors": {
+    "background": "#050505",
+    "surface": "#171717",
+    "accent": "#FF7900",
+    "highlight": "#D4AF37",
+    "space_blue": "#003B80",
+    "text": "#E5E5E5",
+    "text_highlight": "#FFFFFF"
+  },
+  "window_decoration": {
+    "titlebar_height_px": 32,
+    "border_radius_px": 6,
+    "active_border_color": "#FF7900",
+    "inactive_border_color": "#171717",
+    "buttons": {
+      "minimize": {"symbol": "_", "color": "#E5E5E5"},
+      "maximize": {"symbol": "□", "color": "#E5E5E5"},
+      "close": {"symbol": "✕", "color": "#FF7900"}
+    },
+    "transparency": {
+      "enabled": true,
+      "blur_radius_px": 12,
+      "opacity": 0.92
+    }
+  },
+  "taskbar": {
+    "position": "bottom",
+    "height_px": 44,
+    "background": "#050505",
+    "accent_line": "#D4AF37",
+    "start_button": {
+      "text": "GOD",
+      "icon": "god_symbol_gold",
+      "color": "#D4AF37",
+      "hover_color": "#FF7900"
+    }
+  },
+  "start_menu": {
+    "style": "two_column_classic",
+    "width_px": 440,
+    "height_px": 540,
+    "background": "#171717",
+    "border_color": "#D4AF37",
+    "left_pane_color": "#050505",
+    "right_pane_color": "#171717",
+    "search_bar": {
+      "enabled": true,
+      "placeholder": "Programme und Dateien suchen..."
+    }
+  },
+  "fonts": {
+    "system_ui": "Segoe UI, Cantarell, Ubuntu, sans-serif",
+    "window_title": "Segoe UI Semibold, Ubuntu Bold, sans-serif",
+    "monospace": "Cascadia Code, Fira Code, monospace",
+    "font_size_pt": 10
+  }
+}

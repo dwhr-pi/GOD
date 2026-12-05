@@ -328,6 +328,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_appstore_engine PASS (Multi-source catalog, Source selection, Updates, Uninstall, Permission audit).
   SECURITY_INFO: Audits package permissions (sandbox, network, root) prior to installation.
+- MODULE-ID: Appearance-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: Theme manager (.godtheme), Theme SDK validator, dynamic Control Center palette API and Black & Gold Universe reference design.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: appearance/appearance_engine.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Display controller.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run appearance_engine.py with themes directory.
+  DEINSTALL_LOGIC: Remove local script and themes.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_appearance_engine PASS (Colors, SDK validator, Control Center modification, CSS export, .godtheme import).
+  SECURITY_INFO: Hexcode format validation prevents CSS/style injections.
 install_modes:
 - default
 

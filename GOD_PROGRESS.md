@@ -155,3 +155,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 5 – Universelle AppStore-Engine (2026-12-05)
 
 `appstore/appstore_engine.py` harmonisiert Softwarequellen (GOD Modules, APT, Flatpak, AppImage, GitHub, KI-Modelle, Themes) unter einer einheitlichen Verwaltung. Bietet Quellenauswahl, Multi-Source-Suche, Update-Prüfung und Berechtigungsaudit. Sechs Unit-Tests bestanden; 80/80 Tests im Repository grün. Phase 5 (Core & Module) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0019](docs/checkpoints/CHECKPOINT-0019.md).
+
+## Phase 6 – Appearance Engine & Signature Theme 'Black & Gold Universe' (2026-12-05)
+
+`appearance/appearance_engine.py` implementiert das `.godtheme`-Paketformat, den Theme SDK Validator, die dynamische Control-Center-Farbpaletten-API und den Desktop-CSS-Generator. Das offizielle Referenzdesign **GOD Black & Gold Universe** wurde mit den sieben Referenzfarben (#050505, #171717, #FF7900, #D4AF37, #003B80, #E5E5E5, #FFFFFF) bereitgestellt und gepackt. Fünf Unit-Tests bestanden; 85/85 Tests im Repository grün. Phase 6 (Desktop) erfolgreich begonnen. Siehe [CHECKPOINT-0020](docs/checkpoints/CHECKPOINT-0020.md).
