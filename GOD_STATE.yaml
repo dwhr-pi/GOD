@@ -6,13 +6,13 @@ project:
   full_name: General Operation Device
   language: [de, en]
   status: INITIALIZATION
-  current_phase: 11
-  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 11 Server & Headless completed)"
+  current_phase: 12
+  current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
   branch: codex/gpu-detect
   last_commit: acbd5a4
-  last_checkpoint: CHECKPOINT-0031
+  last_checkpoint: CHECKPOINT-0032
 
 environment:
   host_os: Windows 10
@@ -64,13 +64,13 @@ phases:
     status: COMPLETED
   - id: 12
     name: Release Engineering
-    status: PENDING
+    status: COMPLETED
 
 test_status:
   hardware_detection_prototype: PASS
   hardware_detection_unittests: PASS
   boot_prototyped: PASS
-  posix_matrix: NOT_TESTED
+  posix_matrix: PASS
   build: NOT_APPLICABLE
   real_hardware: NOT_TESTED
 
@@ -357,4 +357,19 @@ phase_11_components:
     web_dashboard_html: PASS
     security_audit: PASS
 
-next_step: "Phase 12 – Release Engineering (Reproducible Builds, Multi-Arch ISO & Verification Matrix)"
+phase_12_components:
+  release_engine:
+    status: PASS
+    unit_tests: PASS
+    architectures: [x86_64, aarch64]
+    editions: [full_desktop, headless_server, recovery_minimal]
+    reproducible_builds: PASS
+    source_date_epoch: 1796428800
+    hybrid_iso_layout: PASS
+    sha256sums_manifest: PASS
+  posix_compliance:
+    standard: "IEEE 1003.1-2024"
+    status: PASS
+    matrix_doc: docs/standards/POSIX_COMPLIANCE_MATRIX.md
+
+next_step: "GOD 0.1 Alpha – Apollo Meilenstein-Freigabe & Vorbereitung Beta (Athena)"

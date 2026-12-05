@@ -553,6 +553,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_server_manager PASS (Operating modes, Service configuration, Server stacks, Console banner, Web dashboard export, Security audit).
   SECURITY_INFO: Key-only SSH enforced by default; root login denied; firewall port synchronization.
+- MODULE-ID: Release-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: Deterministic, reproducible multi-architecture release orchestrator (x86_64, aarch64), hybrid ISO layout, SHA-256 manifests and POSIX matrix.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: release/release_engine.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: None (build tooling).
+  OS_REQUIREMENTS: Python 3 and xorriso for physical image mastering.
+  INSTALL_LOGIC: Run release_engine.py.
+  DEINSTALL_LOGIC: Remove local script and release staging directory.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_release_engine PASS (ISO layout planning, xorriso command synthesis, reproducible tarballs with UID/GID/mtime normalization, SHA256SUMS.txt, release metadata).
+  SECURITY_INFO: Cryptographic SHA-256 hashing and reproducible timestamps ensure build integrity.
 install_modes:
 - default
 
