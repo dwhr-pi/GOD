@@ -19,17 +19,14 @@ Status: Phase 0 in Arbeit, Phase 1+ warten auf Freigabe.
 | 11 | Server: Headless, Server AppStore, Web Management, Netzwerkdienste, Automatisierung | PENDING |
 | 12 | Release Engineering: Reproducible Builds, Multi-Arch, Images, ISO, Offline-/Recovery-Medien, Sicherheitsprüfung, POSIX-Matrix, Release-Doku | PENDING |
 
-## Meilensteine (Master-Prompt §52)
+## Meilensteine & Codenamen (Master-Prompt §52, REQ-0171)
 
-- GOD 0.1 – Core & Bootstrap
-- GOD 0.2 – Module System
-- GOD 0.3 – AppStore
-- GOD 0.4 – Hardware Detection
-- GOD 0.5 – Installer & Recovery
-- GOD 0.6 – Debian / DietPi / Ubuntu
-- GOD 0.7 – Desktop & Appearance
-- GOD 0.8 – Compatibility & Gaming
-- GOD 0.9 – AI, JARVIS & Characters
-- GOD 1.0 – Stable GOD Release
+- **GOD 0.1 – Alpha (Apollo / Prometheus)**: Core & Bootstrap, Hardware Detection, Build Engine, Installer & Boot Manager, Recovery, Modul Manager, AppStore, Signature Design Black & Gold Universe *(aktuell)*.
+- **GOD 0.2–0.6 – Beta (Athena)**: Debian/DietPi/Ubuntu-Stabilität, Recovery-Härtung, Control Center.
+- **GOD 0.7–0.8 – Gamma (Hermes)**: Kompatibilität (Windows/Wine, Android, Gaming), Multi-Arch.
+- **GOD 0.9 – Delta (Hephaestus)**: KI, JARVIS & Characters, LiveDesktop.
+- **GOD 1.0 RC – Epsilon (Thor)**: Reproducible Builds, Security Audits, Härtung.
+- **GOD 1.0 Stable – Zeta (Zeus)**: Erstes stabiles GOD-Release.
+- **GOD Assembler Edition (Zukunft / Langzeitziel, REQ-0170 & IDEA-0002)**: Vollständig in reinem Assembler (x86_64, ARM64, RISC-V) umgesetztes, POSIX-konformes Betriebssystem ohne Linux/C-Abhängigkeit.
 
 > Die Versionsnummer allein ist **kein** Nachweis der Produktreife.

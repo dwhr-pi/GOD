@@ -7,12 +7,12 @@ project:
   language: [de, en]
   status: INITIALIZATION
   current_phase: 6
-  current_milestone: "Phase 6 – Desktop & Appearance (in progress)"
+  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 6 Desktop in progress)"
 
 git:
   branch: codex/gpu-detect
-  last_commit: 0bf9f82
-  last_checkpoint: CHECKPOINT-0022
+  last_commit: e500812
+  last_checkpoint: CHECKPOINT-0023
 
 environment:
   host_os: Windows 10
@@ -162,7 +162,28 @@ phase_6_components:
     dock_quicklaunch: IMPLEMENTED
     black_and_gold_styling: PASS
 
-next_step: "Phase 6 – Desktop (LiveDesktop Engine, Screensaver & Notifications)"
+  livedesktop_engine:
+    status: PASS
+    unit_tests: PASS
+    canvas_particles: IMPLEMENTED
+    eco_mode_throttling: PASS
+    fullscreen_pause: PASS
+    screensaver_decoupling: PASS
+
+codename_scheme:
+  active_codename: "Alpha – Apollo"
+  standard: docs/standards/GOD_CODENAME_SCHEME.md
+  scope: [GOD, GODy]
+
+long_term_goals:
+  pure_assembler_edition:
+    idea_ref: docs/ideas/IDEA-0002-god-assembler-edition.md
+    requirement_ref: REQ-0170
+    status: PLANNED_POST_ZETA
+    compatibility: POSIX_CONFORMANT
+    target_architectures: [x86_64, aarch64, riscv64]
+
+next_step: "Phase 6 – Desktop (Notification & Widget Center Engine)"
 mini_god_gpu:
   provenance: SOURCE BUILD
   source: mini-god/source/gpu-detect/gpu_detect.py

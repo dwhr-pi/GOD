@@ -373,6 +373,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_desktop_organizer PASS (Fences groups, Auto-sort, Rollup, Visibility toggle, Dock zoom/position, CSS styling).
   SECURITY_INFO: Clean open-source implementation without proprietary binary dependencies.
+- MODULE-ID: LiveDesktop-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: Animated wallpaper engine (HTML5/Canvas, video), dynamic resource throttling (Eco-Mode) and security-decoupled screensaver.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: livedesktop/livedesktop_engine.py
+  DEPENDENCIES: [Appearance-Engine]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Display controller.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run livedesktop_engine.py.
+  DEINSTALL_LOGIC: Remove local script and presets.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_livedesktop_engine PASS (Modes, Eco-throttling, Fullscreen pause, Screensaver lock decoupling, Canvas preset).
+  SECURITY_INFO: Decouples screensaver rendering strictly from PAM lockscreen authentication.
 install_modes:
 - default
 

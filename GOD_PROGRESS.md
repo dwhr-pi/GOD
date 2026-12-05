@@ -167,3 +167,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 6 – Desktop Organizer & Dock Engine (2026-12-05)
 
 `desktop/desktop_organizer.py` implementiert eine quelloffene, funktionale Alternative zu Stardock Fences und ObjectDock: Containerisierte, halbtransparente Desktop-Gruppen mit Roll-up-Funktion und automatischer Sortierung sowie eine frei positionierbare Dock-Leiste mit Hover-Zoom-Effekten, abgestimmt auf das *Black & Gold Universe* Design. Sechs Unit-Tests bestanden; 96/96 Tests im Repository grün. Siehe [CHECKPOINT-0022](docs/checkpoints/CHECKPOINT-0022.md).
+
+## Phase 6 – LiveDesktop, Screensaver & Assembler-Edition Vision (2026-12-05)
+
+`livedesktop/livedesktop_engine.py` implementiert animierte Desktophintergründe (HTML5/Canvas Partikelsystem *Black & Gold Universe*), automatische Ressourcen-Drosselung (Eco-Mode & Vollbild-Pausierung) und getrennte Screensaver-Sicherheit. Das verbindliche Codenamenschema (**Alpha – Apollo** bis Zeta – Zeus) wurde in `docs/standards/GOD_CODENAME_SCHEME.md` etabliert. Das strategische Langzeitziel der **GOD Pure Assembler Edition** (POSIX-kompatibel, bare-metal / x86_64 / ARM64 / RISC-V) wurde in `docs/ideas/IDEA-0002-god-assembler-edition.md` verankert. Sechs Unit-Tests bestanden; 102/102 Tests im Repository grün. Siehe [CHECKPOINT-0023](docs/checkpoints/CHECKPOINT-0023.md).

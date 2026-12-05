@@ -115,3 +115,8 @@ Status: `IDEA` · `PROPOSED` · `ANALYZING` · `PLANNED` · `IN DEVELOPMENT` ·
 - **REQ-0161** Verbindlicher Entwicklungs-Workflow + Checkpoint/Pause-System. — IN DEVELOPMENT
 - **REQ-0162** GOD Prompt Compiler & Auditor (konsolidierter Master-Prompt). — PROPOSED
 - **REQ-0163** Testframework + GitHub-Actions-CI; reale Hardwaretests nicht simulieren. — PROPOSED
+
+## R. Zukunftsarchitektur & Nomenklatur
+
+- **REQ-0170** GOD Pure Assembler Edition: Nach Stabilisierung des Referenzsystems Aufbau einer funktional identischen, POSIX-konformen Assembler-Version (x86_64, ARM64, RISC-V) ohne Linux/C-Abhängigkeit (siehe IDEA-0002). — PLANNED
+- **REQ-0171** Codenamen- und Nomenklaturschema: Interne Versionierung nach griechischen Buchstaben (Alpha bis Zeta) kombiniert mit antiken Götternamen (Alpha – Apollo bis Zeta – Zeus) für GOD und GODy (siehe GOD_CODENAME_SCHEME.md). — IN DEVELOPMENT
