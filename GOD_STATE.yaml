@@ -12,7 +12,7 @@ project:
 git:
   branch: master
   last_commit: d758694
-  last_checkpoint: CHECKPOINT-0012
+  last_checkpoint: CHECKPOINT-0013
 
 environment:
   host_os: Windows 10
@@ -153,7 +153,18 @@ mini_god_firmware:
   real_hardware: NOT TESTED
   resolver: RECOGNIZED
 
+mini_god_tpm:
+  provenance: SOURCE BUILD
+  source: mini-god/source/tpm-detect/tpm_detect.py
+  checkpoint: CHECKPOINT-0013
+  windows_fixture_tests: PASS
+  archive_recognition: PASS
+  debian_dietpi: NOT TESTED
+  real_hardware: NOT TESTED
+  resolver: RECOGNIZED
+
 mini_god_resolver:
-  status: BLOCKED
-  recognized_modules: [cpu-detect, memory-detect, storage-detect, os-detect, network-detect, gpu-detect, firmware-detect]
-  missing_modules: [tpm-detect]
+  status: PASS
+  exit_code: 0
+  recognized_modules: [cpu-detect, memory-detect, storage-detect, os-detect, network-detect, gpu-detect, firmware-detect, tpm-detect]
+  missing_modules: []

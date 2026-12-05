@@ -127,3 +127,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Mini-GOD Firmware-Modul (2026-12-05)
 
 `firmware-detect` erfasst Firmware-Typen (UEFI vs. Legacy BIOS), Secure-Boot-Status (enabled, disabled, unsupported), Bitbreite (fw_platform_size) und BIOS-DMI-Metadaten via `/sys/firmware/efi` und `/sys/class/dmi/id`. Fünf Unit-Tests bestanden. Das Quellarchiv `firmware-detect.tar.gz` wurde erstellt. Der Resolver erkennt nun sieben Module. Nur `tpm-detect` fehlt noch. Siehe [CHECKPOINT-0012](docs/checkpoints/CHECKPOINT-0012.md).
+
+## Mini-GOD TPM-Modul & Resolver-Vollständigkeit (2026-12-05)
+
+`tpm-detect` erfasst Trusted Platform Module (TPM 2.0 / 1.2), Device-Nodes (`/dev/tpm0`, `/dev/tpmrm0`) und sysfs-Klassen mit Fallback auf Windows TBS-API. Fünf Unit-Tests bestanden. Das Quellarchiv `tpm-detect.tar.gz` wurde erstellt. Der Resolver (`mini-god/build_env.py`) hat nun alle acht Quellarchive im lokalen Offline-Repository erkannt und schließt fehlerfrei mit **Exitcode 0 (PASS)** ab. Der vorherige Blocker ist vollständig aufgelöst. Siehe [CHECKPOINT-0013](docs/checkpoints/CHECKPOINT-0013.md).

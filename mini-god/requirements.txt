@@ -1,0 +1,2 @@
+# Mini-GOD Python-Abhängigkeiten
+pyyaml>=6.0

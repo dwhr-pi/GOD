@@ -223,6 +223,21 @@ components:
   UPDATE_LOGIC: Replace local module files with an updated source archive.
   TESTS: tests.test_firmware_detect PASS on fixtures (UEFI, SecureBoot, BIOS).
   SECURITY_INFO: Read-only firmware and efivars enumeration without NVRAM modification.
+- MODULE-ID: TPM-detect
+  VERSION: 0.1.0
+  DESCRIPTION: Trusted Platform Module (TPM 2.0 / 1.2), device nodes and version detection.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: mini-god/source/tpm-detect/tpm_detect.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: TPM chip (optional).
+  OS_REQUIREMENTS: Linux sysfs/dev or Windows TBS API/Registry fallback and Python 3.
+  INSTALL_LOGIC: Run tpm_detect.py with Python 3.
+  DEINSTALL_LOGIC: Remove local module files.
+  UPDATE_LOGIC: Replace local module files with an updated source archive.
+  TESTS: tests.test_tpm_detect PASS on fixtures (TPM 2.0, TPM 1.2, None).
+  SECURITY_INFO: Read-only TPM enumeration without NVRAM modification or key operations.
 install_modes:
 - default
 
