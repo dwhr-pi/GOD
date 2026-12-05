@@ -29,22 +29,38 @@ class NotificationEngine:
         self.history_file = Path(history_file) if history_file else (CONFIG_DIR / "history.json")
         self.config_file = Path(config_file) if config_file else (CONFIG_DIR / "config.json")
         self.history_file.parent.mkdir(parents=True, exist_ok=True)
+        self.config_file.parent.mkdir(parents=True, exist_ok=True)
 
         self.config = self._load_config()
         self.history = self._load_history()
 
-    def _load_config(self):
-        if self.config_file.is_file():
-            try:
-                return json.loads(self.config_file.read_text(encoding="utf-8"))
-            except (json.JSONDecodeError, OSError):
-                return {}
+    def _default_config(self):
         return {
             "dnd_enabled": False,
             "dnd_allow_critical": True,
             "lockscreen_privacy": True,
             "max_history": 100,
         }
+
+    def _load_config(self):
+        defaults = self._default_config()
+        if self.config_file.is_file():
+            try:
+                loaded = json.loads(self.config_file.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    for k, v in defaults.items():
+                        if k not in loaded:
+                            loaded[k] = v
+                    return loaded
+            except (json.JSONDecodeError, OSError):
+                pass
+
+        # If the target config file does not exist, create the defaults automatically
+        try:
+            self.config_file.write_text(json.dumps(defaults, indent=2), encoding="utf-8")
+        except OSError:
+            pass
+        return defaults
 
     def _save_config(self):
         self.config_file.parent.mkdir(parents=True, exist_ok=True)
@@ -77,7 +93,16 @@ class NotificationEngine:
 
     def post_notification(self, title, message, app_id="system", priority="NORMAL", actions=None):
         """Create and dispatch a new system notification."""
-        p = priority.upper()
+        if not title or not str(title).strip():
+            raise ValueError("Notification title cannot be empty.")
+        if not message or not str(message).strip():
+            raise ValueError("Notification message cannot be empty.")
+
+        if priority is None:
+            p = "NORMAL"
+        else:
+            p = str(priority).upper()
+
         if p not in VALID_PRIORITIES:
             raise NotificationError(f"Invalid priority '{priority}'. Allowed: {VALID_PRIORITIES}")
 
@@ -86,8 +111,8 @@ class NotificationEngine:
 
         # DND evaluation: suppress popup if DND active unless priority is CRITICAL
         suppress_popup = False
-        if self.config["dnd_enabled"]:
-            if p == "CRITICAL" and self.config["dnd_allow_critical"]:
+        if self.config.get("dnd_enabled", False):
+            if p == "CRITICAL" and self.config.get("dnd_allow_critical", True):
                 suppress_popup = False
             else:
                 suppress_popup = True
@@ -104,10 +129,12 @@ class NotificationEngine:
             "suppressed_by_dnd": suppress_popup,
         }
 
-        self.history.insert(0, entry)
-        # Enforce max history limit
+        # Insert new entry at the end of the internal history list
+        self.history.append(entry)
+        # Enforce max history limit (keep only the most recent max_history items)
         max_h = self.config.get("max_history", 100)
-        self.history = self.history[:max_h]
+        if max_h > 0:
+            self.history = self.history[-max_h:]
         self._save_history()
 
         return entry
@@ -119,7 +146,7 @@ class NotificationEngine:
             raise NotificationError(f"Notification '{notif_id}' not found.")
 
         display_item = dict(entry)
-        if is_lockscreen and self.config["lockscreen_privacy"]:
+        if is_lockscreen and self.config.get("lockscreen_privacy", True):
             display_item["message"] = "Inhalt auf Sperrbildschirm ausgeblendet (Datenschutz)"
             display_item["is_redacted"] = True
         else:
@@ -161,7 +188,7 @@ class NotificationEngine:
         return True
 
     def get_history(self, limit=50, filter_status=None):
-        res = self.history
+        res = list(reversed(self.history))
         if filter_status:
             res = [n for n in res if n["status"] == filter_status]
         return res[:limit]
