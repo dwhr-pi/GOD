@@ -268,6 +268,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_boot_manager PASS (Multiboot, Windows/Debian, EFI Backup, Config generation).
   SECURITY_INFO: Always archives existing EFI directory before generating new configuration.
+- MODULE-ID: Installer-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: End-to-end installation orchestrator with staging, runtime deployment, bootloader setup and first-boot validation.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: installer/installer_engine.py
+  DEPENDENCIES: [Storage-Engine, Boot-Manager]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Target block device (min 14 GiB).
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run installer_engine.py with target disk and size parameters.
+  DEINSTALL_LOGIC: Remove local script.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_installer_engine PASS (UEFI dry-run, Legacy BIOS dry-run, Host-protection, First-boot execution).
+  SECURITY_INFO: Strictly blocks active host drives; operates safely in dry-run/simulation mode.
 install_modes:
 - default
 

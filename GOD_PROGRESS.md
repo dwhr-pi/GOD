@@ -139,3 +139,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 3 – Storage Engine & Boot Manager (2026-12-05)
 
 `installer/storage_engine.py` berechnet deterministische Partitionierungspläne (ESP, Root, Swap, Recovery) mit striktem Schutz der Host-Laufwerke. `bootmanager/boot_manager.py` erkennt Multiboot-Systeme (Windows Boot Manager, Debian/Ubuntu GRUB), sichert bestehende EFI-Konfigurationen in tar.gz-Backups und generiert saubere GRUB 2 sowie systemd-boot Menüs für Normalstart, Recovery und Safe Mode. Elf Unit-Tests bestanden; 61/61 Tests im Repository grün. Siehe [CHECKPOINT-0015](docs/checkpoints/CHECKPOINT-0015.md).
+
+## Phase 3 – Installer Engine & First-Boot Validation (2026-12-05)
+
+`installer/installer_engine.py` führt die vollständige Installations-Pipeline aus (Sicherheitsprüfung, Partitionierungsplan, Runtime-Deployment, Bootloader-Konfiguration, First-Boot-Validierungshook und Erstellung des maschinenlesbaren Installationsberichts `installation_report.json`). Vier Unit-Tests bestanden; 65/65 Tests im Repository grün. Phase 3 (Installation) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0016](docs/checkpoints/CHECKPOINT-0016.md).

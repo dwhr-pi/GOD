@@ -7,12 +7,12 @@ project:
   language: [de, en]
   status: INITIALIZATION
   current_phase: 3
-  current_milestone: "Phase 3 – Installation & Boot Manager (in progress)"
+  current_milestone: "Phase 3 – Installation & Boot Manager (completed)"
 
 git:
   branch: codex/gpu-detect
-  last_commit: 6f98ebe
-  last_checkpoint: CHECKPOINT-0015
+  last_commit: ce568bf
+  last_checkpoint: CHECKPOINT-0016
 
 environment:
   host_os: Windows 10
@@ -37,10 +37,10 @@ phases:
     status: COMPLETED
   - id: 3
     name: Installation
-    status: IN_PROGRESS
+    status: COMPLETED
   - id: 4
     name: Recovery
-    status: PENDING
+    status: IN_PROGRESS
   - id: 5
     name: Core & Module
     status: PENDING
@@ -101,8 +101,13 @@ phase_3_components:
     unit_tests: PASS
     multiboot_detection: PASS
     efi_backup: PASS
+  installer_engine:
+    status: PASS
+    unit_tests: PASS
+    pipeline_status: PASS
+    first_boot_validation: PASS
 
-next_step: "Phase 3 – Installation (Installer Orchestrator & First-Boot Validation)"
+next_step: "Phase 4 – Recovery (Recovery Environment, Diagnostics & Rollback)"
 mini_god_gpu:
   provenance: SOURCE BUILD
   source: mini-god/source/gpu-detect/gpu_detect.py
