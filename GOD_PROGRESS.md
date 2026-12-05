@@ -147,3 +147,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 4 – Recovery Engine nach 9-Phasen-Prinzip (2026-12-05)
 
 `recovery/recovery_engine.py` implementiert das verbindliche 9-Stufen-Modell (Detect -> Diagnose -> Explain -> Plan -> Confirm -> Backup -> Repair -> Retest -> Report). Repariert fehlende/leere `grub.cfg` sowie fehlerhafte `/etc/fstab` Einträge mit obligatorischer Vorab-Sicherung und Retest-Verifikation. Vier Unit-Tests bestanden; 69/69 Tests im Repository grün. Phase 4 (Recovery) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0017](docs/checkpoints/CHECKPOINT-0017.md).
+
+## Phase 5 – GOD Modul-Manager-Laufzeit (2026-12-05)
+
+`modules/module_manager.py` implementiert die Spezifikation `.godmodule`, topologische Sortierung zur Abhängigkeitsauflösung, Zyklenerkennung, Zustandsverwaltung (`AVAILABLE`, `INSTALLABLE`, `INSTALLED`, `ENABLED`, `DISABLED`, `BROKEN`) und rückstandsfreie Deinstallation. Fünf Unit-Tests bestanden; 74/74 Tests im Repository grün. Phase 5 (Core & Module) erfolgreich begonnen. Siehe [CHECKPOINT-0018](docs/checkpoints/CHECKPOINT-0018.md).

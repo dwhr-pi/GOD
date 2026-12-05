@@ -298,6 +298,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_recovery_engine PASS (Missing grub.cfg repair, Broken fstab repair with backup, Dry-run safety, Confirmation gate).
   SECURITY_INFO: Mandatory pre-repair backups; non-destructive confirmation gate blocks unconfirmed changes.
+- MODULE-ID: Module-Manager
+  VERSION: 0.1.0
+  DESCRIPTION: Central runtime managing .godmodule packages, topological dependency resolution, state transitions and uninstallation.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: modules/module_manager.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: None.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run module_manager.py with registry path and install root.
+  DEINSTALL_LOGIC: Remove local script and module database.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_module_manager PASS (Metadata validation, Topological sort, Cycle detection, Lifecycle transitions, Cascade guard).
+  SECURITY_INFO: Blocks cyclic dependencies; safeguards active dependencies against unauthorized deactivation; residue-free cleanup.
 install_modes:
 - default
 

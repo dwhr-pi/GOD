@@ -6,13 +6,13 @@ project:
   full_name: General Operation Device
   language: [de, en]
   status: INITIALIZATION
-  current_phase: 4
-  current_milestone: "Phase 4 – Recovery Environment & Diagnostics (completed)"
+  current_phase: 5
+  current_milestone: "Phase 5 – Core & Module (in progress)"
 
 git:
   branch: codex/gpu-detect
-  last_commit: e483620
-  last_checkpoint: CHECKPOINT-0017
+  last_commit: 6be17ba
+  last_checkpoint: CHECKPOINT-0018
 
 environment:
   host_os: Windows 10
@@ -118,7 +118,17 @@ phase_4_components:
     pre_repair_backup: PASS
     retest_verification: PASS
 
-next_step: "Phase 5 – Core & Module (GOD Core Architecture, POSIX Layer & Module Manager Runtime)"
+phase_5_components:
+  module_manager:
+    status: PASS
+    unit_tests: PASS
+    format_spec: .godmodule
+    dependency_resolver: TOPOLOGICAL_SORT
+    cycle_detection: PASS
+    state_transitions: PASS
+    residue_free_uninstall: PASS
+
+next_step: "Phase 5 – Core & Module (POSIX Abstraction Layer & AppStore Integration Adapter)"
 mini_god_gpu:
   provenance: SOURCE BUILD
   source: mini-god/source/gpu-detect/gpu_detect.py
