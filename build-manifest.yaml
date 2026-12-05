@@ -343,6 +343,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_appearance_engine PASS (Colors, SDK validator, Control Center modification, CSS export, .godtheme import).
   SECURITY_INFO: Hexcode format validation prevents CSS/style injections.
+- MODULE-ID: Control-Center
+  VERSION: 0.1.0
+  DESCRIPTION: Central unified administration center aggregating Appearance, Module Manager, AppStore and Hardware profile inspection.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: control-center/control_center.py
+  DEPENDENCIES: [Appearance-Engine, Module-Manager, AppStore-Engine]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: None.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run control_center.py.
+  DEINSTALL_LOGIC: Remove local script.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_control_center PASS (Overview aggregation, Theme color delegation, Module lifecycle, AppStore delegation, Hardware summary).
+  SECURITY_INFO: Delegates securely to subsystem APIs with permission checks.
 install_modes:
 - default
 

@@ -159,3 +159,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 6 – Appearance Engine & Signature Theme 'Black & Gold Universe' (2026-12-05)
 
 `appearance/appearance_engine.py` implementiert das `.godtheme`-Paketformat, den Theme SDK Validator, die dynamische Control-Center-Farbpaletten-API und den Desktop-CSS-Generator. Das offizielle Referenzdesign **GOD Black & Gold Universe** wurde mit den sieben Referenzfarben (#050505, #171717, #FF7900, #D4AF37, #003B80, #E5E5E5, #FFFFFF) bereitgestellt und gepackt. Fünf Unit-Tests bestanden; 85/85 Tests im Repository grün. Phase 6 (Desktop) erfolgreich begonnen. Siehe [CHECKPOINT-0020](docs/checkpoints/CHECKPOINT-0020.md).
+
+## Phase 6 – GOD Control Center Engine (2026-12-05)
+
+`control-center/control_center.py` integriert als zentrale Betriebssystem-Schaltstelle die Appearance Engine (Farben, Themes), den Modul-Manager, den AppStore und die Hardware-Profile unter einer einheitlichen Systemübersicht (`overview`) und CLI. Fünf Unit-Tests bestanden; 90/90 Tests im Repository grün. Siehe [CHECKPOINT-0021](docs/checkpoints/CHECKPOINT-0021.md).

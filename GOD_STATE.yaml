@@ -11,8 +11,8 @@ project:
 
 git:
   branch: codex/gpu-detect
-  last_commit: 6ef3792
-  last_checkpoint: CHECKPOINT-0020
+  last_commit: 49d345e
+  last_checkpoint: CHECKPOINT-0021
 
 environment:
   host_os: Windows 10
@@ -149,7 +149,13 @@ phase_6_components:
     control_center_api: PASS
     css_export: PASS
 
-next_step: "Phase 6 – Desktop (Control Center CLI & Desktop Organizer Engine)"
+  control_center_engine:
+    status: PASS
+    unit_tests: PASS
+    system_overview: PASS
+    subsystem_delegation: PASS
+
+next_step: "Phase 6 – Desktop (Desktop Organizer / Fences Engine & Dock Engine)"
 mini_god_gpu:
   provenance: SOURCE BUILD
   source: mini-god/source/gpu-detect/gpu_detect.py
