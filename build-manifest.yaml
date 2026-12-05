@@ -493,6 +493,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_retro_manager PASS (Systems catalog, Legal BIOS verification, ROM scanner, VICE/DOSBox/Amiga command generation, Shader profiles).
   SECURITY_INFO: Strict enforcement of REQ-0131 (no proprietary ROMs/BIOS distributed; SHA-256 integrity validation for user-supplied assets).
+- MODULE-ID: Waydroid-Manager
+  VERSION: 0.1.0
+  DESCRIPTION: Android container compatibility layer (Waydroid, LXC, Multi-window Wayland, libndk ARM translation, APK manager).
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: compatibility/android/waydroid_manager.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Wayland-compatible display compositor and Linux kernel binderfs.
+  OS_REQUIREMENTS: Python 3, Waydroid, LXC and Wayland.
+  INSTALL_LOGIC: Run waydroid_manager.py.
+  DEINSTALL_LOGIC: Remove local script, configuration and app shortcuts.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_waydroid_manager PASS (Status reporting, Container config, Init/session commands, APK inspection with ABI detection, App lifecycle, Desktop export).
+  SECURITY_INFO: LXC-based container isolation protects host filesystem; unprivileged app execution.
 install_modes:
 - default
 

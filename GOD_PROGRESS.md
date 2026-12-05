@@ -191,3 +191,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 9 – Retro- & Emulator-Engine (2026-12-05)
 
 `compatibility/retro/retro_manager.py` implementiert die Emulations- und Retro-Gaming-Architektur für Commodore C64, C128, VIC-20 (VICE: x64sc, x128, xvic), Amiga (FS-UAE), MS-DOS (DOSBox-Staging) und Libretro/RetroArch Multi-System Cores. Das verbindliche BIOS/ROM-Schutzmodell (REQ-0131) garantiert die Abwesenheit urheberrechtlich geschützter Assets im Repository und stellt SHA-256 Integritätsprüfungen für eigene BIOS-Dateien, autarke Startbefehlssynthese und CRT-/Black & Gold Universe-Shader bereit. Sieben Unit-Tests bestanden; 142/142 Tests im Repository grün. Siehe [CHECKPOINT-0028](docs/checkpoints/CHECKPOINT-0028.md).
+
+## Phase 9 – Android-Kompatibilitätsschicht via Waydroid (2026-12-05)
+
+`compatibility/android/waydroid_manager.py` implementiert die Waydroid-LXC-Container-Verwaltung unter Wayland mit Multi-Window-Desktop-Integration, automatischer Erkennung und Konfiguration von ARM-Translationslayern (`libndk` / `libhoudini`), APK-Archiv- und ABI-Inspektion, Anwendungs-Lifecycle und Freedesktop `.desktop`-Starterexport für den GOD Signature Desktop. Acht Unit-Tests bestanden; 150/150 Tests im Repository grün. Siehe [CHECKPOINT-0029](docs/checkpoints/CHECKPOINT-0029.md).

@@ -12,7 +12,7 @@ project:
 git:
   branch: codex/gpu-detect
   last_commit: 0102df6
-  last_checkpoint: CHECKPOINT-0028
+  last_checkpoint: CHECKPOINT-0029
 
 environment:
   host_os: Windows 10
@@ -317,5 +317,13 @@ phase_9_components:
     bios_model_req0131: PASS
     sha256_verification: PASS
     shader_profiles: [black-gold-crt, crt-scanlines, sharp-bilinear, lcd-grid]
+  waydroid_manager:
+    status: PASS
+    unit_tests: PASS
+    container_runtime: LXC_WAYLAND
+    arm_translation: [libndk, libhoudini, native]
+    multi_window_mode: PASS
+    apk_management: PASS
+    desktop_shortcut_export: PASS
 
-next_step: "Phase 9 – Kompatibilität (Android/Waydroid Container-Manager & Lifecycle)"
+next_step: "Phase 9 – Kompatibilität (macOS/Darling & iOS/iPadOS Geräteverwaltung)"
