@@ -12,7 +12,7 @@ project:
 git:
   branch: codex/gpu-detect
   last_commit: 03fd666
-  last_checkpoint: CHECKPOINT-0032
+  last_checkpoint: CHECKPOINT-0033
 
 environment:
   host_os: Windows 10
@@ -372,4 +372,4 @@ phase_12_components:
     status: PASS
     matrix_doc: docs/standards/POSIX_COMPLIANCE_MATRIX.md
 
-next_step: "GOD 0.1 Alpha – Apollo Meilenstein-Freigabe & Vorbereitung Beta (Athena)"
+next_step: "Phase 13 – Post-Release Monitoring, Community Feedback & Optional Assembler Edition (REQ-0170)"
