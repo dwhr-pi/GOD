@@ -358,6 +358,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_control_center PASS (Overview aggregation, Theme color delegation, Module lifecycle, AppStore delegation, Hardware summary).
   SECURITY_INFO: Delegates securely to subsystem APIs with permission checks.
+- MODULE-ID: Desktop-Organizer
+  VERSION: 0.1.0
+  DESCRIPTION: Open-source Fences-analog containerization and ObjectDock-analog quick-launch styled with Black & Gold Universe design.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: desktop/desktop_organizer.py
+  DEPENDENCIES: [Appearance-Engine]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Display controller.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run desktop_organizer.py.
+  DEINSTALL_LOGIC: Remove local script and desktop configuration.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_desktop_organizer PASS (Fences groups, Auto-sort, Rollup, Visibility toggle, Dock zoom/position, CSS styling).
+  SECURITY_INFO: Clean open-source implementation without proprietary binary dependencies.
 install_modes:
 - default
 

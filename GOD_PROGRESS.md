@@ -163,3 +163,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 6 – GOD Control Center Engine (2026-12-05)
 
 `control-center/control_center.py` integriert als zentrale Betriebssystem-Schaltstelle die Appearance Engine (Farben, Themes), den Modul-Manager, den AppStore und die Hardware-Profile unter einer einheitlichen Systemübersicht (`overview`) und CLI. Fünf Unit-Tests bestanden; 90/90 Tests im Repository grün. Siehe [CHECKPOINT-0021](docs/checkpoints/CHECKPOINT-0021.md).
+
+## Phase 6 – Desktop Organizer & Dock Engine (2026-12-05)
+
+`desktop/desktop_organizer.py` implementiert eine quelloffene, funktionale Alternative zu Stardock Fences und ObjectDock: Containerisierte, halbtransparente Desktop-Gruppen mit Roll-up-Funktion und automatischer Sortierung sowie eine frei positionierbare Dock-Leiste mit Hover-Zoom-Effekten, abgestimmt auf das *Black & Gold Universe* Design. Sechs Unit-Tests bestanden; 96/96 Tests im Repository grün. Siehe [CHECKPOINT-0022](docs/checkpoints/CHECKPOINT-0022.md).
