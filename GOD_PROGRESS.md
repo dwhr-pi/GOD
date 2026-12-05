@@ -135,3 +135,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Mini-GOD Build Engine & Runtime-Bundle (2026-12-05)
 
 `mini-god/build_engine.py` verifiziert kryptografische SHA-256 Prüfsummen aller acht Offline-Quellarchive, generiert eine maschinenlesbare SPDX 2.3 SBOM (`dist/mini-god-sbom.json`), bündelt das autarke Runtime-Paket (`dist/mini-god-runtime.tar.gz`) mit Orchestrator (`mini_god_runner.py`) und erstellt einen VM-Test-Starter. Drei Unit-Tests bestanden; 50/50 Tests im Repository grün. Phase 2 (Mini-GOD) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0014](docs/checkpoints/CHECKPOINT-0014.md).
+
+## Phase 3 – Storage Engine & Boot Manager (2026-12-05)
+
+`installer/storage_engine.py` berechnet deterministische Partitionierungspläne (ESP, Root, Swap, Recovery) mit striktem Schutz der Host-Laufwerke. `bootmanager/boot_manager.py` erkennt Multiboot-Systeme (Windows Boot Manager, Debian/Ubuntu GRUB), sichert bestehende EFI-Konfigurationen in tar.gz-Backups und generiert saubere GRUB 2 sowie systemd-boot Menüs für Normalstart, Recovery und Safe Mode. Elf Unit-Tests bestanden; 61/61 Tests im Repository grün. Siehe [CHECKPOINT-0015](docs/checkpoints/CHECKPOINT-0015.md).

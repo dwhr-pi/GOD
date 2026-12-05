@@ -238,6 +238,36 @@ components:
   UPDATE_LOGIC: Replace local module files with an updated source archive.
   TESTS: tests.test_tpm_detect PASS on fixtures (TPM 2.0, TPM 1.2, None).
   SECURITY_INFO: Read-only TPM enumeration without NVRAM modification or key operations.
+- MODULE-ID: Storage-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: Deterministic partition layout planner (ESP, Root, Swap, Recovery) with strict host protection.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: installer/storage_engine.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Target block device (min 14 GiB).
+  OS_REQUIREMENTS: Python 3 and parted/sgdisk on Linux (simulation mode on Windows).
+  INSTALL_LOGIC: Run storage_engine.py with target size and firmware.
+  DEINSTALL_LOGIC: Remove local script.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_storage_engine PASS (16GB UEFI, 500GB BIOS, Host protection).
+  SECURITY_INFO: Blocks active host system drives; generates non-destructive dry-run plans.
+- MODULE-ID: Boot-Manager
+  VERSION: 0.1.0
+  DESCRIPTION: Multiboot abstraction, mandatory EFI backup, and GRUB/systemd-boot generator.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: bootmanager/boot_manager.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: EFI System Partition or BIOS boot partition.
+  OS_REQUIREMENTS: Python 3 and GRUB 2 / systemd-boot.
+  INSTALL_LOGIC: Run boot_manager.py with ESP root.
+  DEINSTALL_LOGIC: Remove local script.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_boot_manager PASS (Multiboot, Windows/Debian, EFI Backup, Config generation).
+  SECURITY_INFO: Always archives existing EFI directory before generating new configuration.
 install_modes:
 - default
 
