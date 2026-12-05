@@ -538,6 +538,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_embedded_debugger PASS (Target profiles, OpenOCD/GDB/QEMU command generation, REQ-0121 READ-ONLY safety, Flash authorization, eBPF profiles, Audit logging).
   SECURITY_INFO: Strict enforcement of REQ-0121 (default READ-ONLY, explicit confirmation required for write/flash operations) prevents microcontroller bricking.
+- MODULE-ID: Server-Manager
+  VERSION: 0.1.0
+  DESCRIPTION: Headless server operations and remote administration manager (SSH, Web Dashboard, Podman, Samba, NFS, Caddy).
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: server/server_manager.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Headless or networked machine.
+  OS_REQUIREMENTS: Python 3 and POSIX systemd/networking environment.
+  INSTALL_LOGIC: Run server_manager.py.
+  DEINSTALL_LOGIC: Remove local script, configs and web dashboard.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_server_manager PASS (Operating modes, Service configuration, Server stacks, Console banner, Web dashboard export, Security audit).
+  SECURITY_INFO: Key-only SSH enforced by default; root login denied; firewall port synchronization.
 install_modes:
 - default
 

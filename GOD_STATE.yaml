@@ -6,13 +6,13 @@ project:
   full_name: General Operation Device
   language: [de, en]
   status: INITIALIZATION
-  current_phase: 10
-  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 10 Hardware & Embedded completed)"
+  current_phase: 11
+  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 11 Server & Headless completed)"
 
 git:
   branch: codex/gpu-detect
   last_commit: b90195a
-  last_checkpoint: CHECKPOINT-0030
+  last_checkpoint: CHECKPOINT-0031
 
 environment:
   host_os: Windows 10
@@ -61,7 +61,7 @@ phases:
     status: COMPLETED
   - id: 11
     name: Server
-    status: PENDING
+    status: COMPLETED
   - id: 12
     name: Release Engineering
     status: PENDING
@@ -346,4 +346,15 @@ phase_10_components:
       flash_confirmation_required: PASS
       audit_logging: PASS
 
-next_step: "Phase 11 – Server & Headless-Betrieb (Headless-Server-Core, Server AppStore & Web Management)"
+phase_11_components:
+  server_manager:
+    status: PASS
+    unit_tests: PASS
+    operating_modes: [HEADLESS, DESKTOP_GUI]
+    services: [ssh, web_dashboard, podman, samba, nfs, caddy, node_exporter]
+    stacks: [minimal_headless, container_node, nas_storage, web_cluster]
+    console_banner: PASS
+    web_dashboard_html: PASS
+    security_audit: PASS
+
+next_step: "Phase 12 – Release Engineering (Reproducible Builds, Multi-Arch ISO & Verification Matrix)"
