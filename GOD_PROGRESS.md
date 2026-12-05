@@ -187,3 +187,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 9 – Windows & Gaming Kompatibilitäts-Manager (2026-12-05)
 
 `compatibility/windows/wine_manager.py` implementiert die Präfix-Verwaltung für Windows 7 und Windows XP Modi, DirectX-Übersetzung via DXVK (D3D9/10/11) und VKD3D-Proton (D3D12), GameMode-Beschleunigung und MangoHud-Overlay. Sieben Unit-Tests bestanden; 135/135 Tests im Repository grün. Phase 9 (Kompatibilität & Gaming) erfolgreich begonnen. Siehe [CHECKPOINT-0027](docs/checkpoints/CHECKPOINT-0027.md).
+
+## Phase 9 – Retro- & Emulator-Engine (2026-12-05)
+
+`compatibility/retro/retro_manager.py` implementiert die Emulations- und Retro-Gaming-Architektur für Commodore C64, C128, VIC-20 (VICE: x64sc, x128, xvic), Amiga (FS-UAE), MS-DOS (DOSBox-Staging) und Libretro/RetroArch Multi-System Cores. Das verbindliche BIOS/ROM-Schutzmodell (REQ-0131) garantiert die Abwesenheit urheberrechtlich geschützter Assets im Repository und stellt SHA-256 Integritätsprüfungen für eigene BIOS-Dateien, autarke Startbefehlssynthese und CRT-/Black & Gold Universe-Shader bereit. Sieben Unit-Tests bestanden; 142/142 Tests im Repository grün. Siehe [CHECKPOINT-0028](docs/checkpoints/CHECKPOINT-0028.md).

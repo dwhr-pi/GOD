@@ -12,7 +12,7 @@ project:
 git:
   branch: codex/gpu-detect
   last_commit: cdc733b
-  last_checkpoint: CHECKPOINT-0027
+  last_checkpoint: CHECKPOINT-0028
 
 environment:
   host_os: Windows 10
@@ -310,5 +310,12 @@ phase_9_components:
     prefix_management: [win7, winxp, win10]
     dxvk_vkd3d_translation: PASS
     gamemode_mangohud: PASS
+  retro_manager:
+    status: PASS
+    unit_tests: PASS
+    platforms: [c64, c128, vic20, amiga, dos, arcade, nes, snes, genesis, gameboy, gba, psx]
+    bios_model_req0131: PASS
+    sha256_verification: PASS
+    shader_profiles: [black-gold-crt, crt-scanlines, sharp-bilinear, lcd-grid]
 
-next_step: "Phase 9 – Kompatibilität (Android/Waydroid & Retro-Emulation: DOSBox, Commodore/VICE, RetroArch)"
+next_step: "Phase 9 – Kompatibilität (Android/Waydroid Container-Manager & Lifecycle)"

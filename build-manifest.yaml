@@ -478,6 +478,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_wine_manager PASS (Prefix lifecycle, Win7/XP modes, DXVK/GameMode, App launch command, Clean removal).
   SECURITY_INFO: Strictly isolated prefix environments protect host file integrity against Windows executables.
+- MODULE-ID: Retro-Emulator-Manager
+  VERSION: 0.1.0
+  DESCRIPTION: Multi-system retro and emulator engine for Commodore (VICE: C64, C128, VIC-20), Amiga (FS-UAE), DOS (DOSBox) and Libretro/RetroArch.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: compatibility/retro/retro_manager.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Standard display controller and audio hardware.
+  OS_REQUIREMENTS: Python 3 and native emulator backends (VICE, DOSBox, FS-UAE, RetroArch).
+  INSTALL_LOGIC: Run retro_manager.py.
+  DEINSTALL_LOGIC: Remove local script, configs and user libraries.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_retro_manager PASS (Systems catalog, Legal BIOS verification, ROM scanner, VICE/DOSBox/Amiga command generation, Shader profiles).
+  SECURITY_INFO: Strict enforcement of REQ-0131 (no proprietary ROMs/BIOS distributed; SHA-256 integrity validation for user-supplied assets).
 install_modes:
 - default
 
