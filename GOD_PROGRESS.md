@@ -175,3 +175,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 6 – Benachrichtigungs- & Widget-Center Engine (2026-12-05)
 
 `notifications/notification_engine.py` (DND-Filter, Quick Actions, Sperrbildschirm-Zensur) und `widgets/widget_engine.py` (CPU-, RAM-, Storage-, Clock-Widgets mit Telemetrie im *Black & Gold Universe* Styling) implementiert. Elf Unit-Tests bestanden; 113/113 Tests im Repository grün. Phase 6 (Desktop & Appearance) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0024](docs/checkpoints/CHECKPOINT-0024.md).
+
+## Phase 7 – AI Provider Framework & JARVIS Assistant Engine (2026-12-05)
+
+`ai/ai_provider.py` implementiert die Offline-First Modell-Abstraktion (GGUF, Ollama, Whisper-Tiny). `jarvis/jarvis_engine.py` realisiert die 5-Stufen-Sicherheits-Pipeline (Intent -> Planner -> Permission -> Sandbox -> Feedback) mit Prompt-Injection-Filterung und Risikoklassifizierung (SAFE, LOW, MEDIUM, HIGH, CRITICAL). Zehn Unit-Tests bestanden; 123/123 Tests im Repository grün. Phase 7 (KI & JARVIS) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0025](docs/checkpoints/CHECKPOINT-0025.md).

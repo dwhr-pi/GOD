@@ -418,6 +418,36 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_widgets PASS (Default widgets, Add/remove, Telemetry update, Visibility, CSS export).
   SECURITY_INFO: Read-only telemetry inspection; non-destructive widget configurations.
+- MODULE-ID: AI-Provider-Framework
+  VERSION: 0.1.0
+  DESCRIPTION: Abstraction layer for local GGUF/Ollama models and multimodal tasks (LLM, STT, TTS) with Offline-First design.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: ai/ai_provider.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: CPU or GPU supporting GGUF/Ollama inference.
+  OS_REQUIREMENTS: Python 3 and local model storage.
+  INSTALL_LOGIC: Run ai_provider.py with config path.
+  DEINSTALL_LOGIC: Remove local script and model registry.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_ai_provider PASS (Model registry, Offline text generation, Active model switch).
+  SECURITY_INFO: Offline-first execution ensures no data leaks to unconfirmed external clouds.
+- MODULE-ID: JARVIS-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: System assistant and security execution sandbox enforcing Intent -> Planner -> Permission -> Sandbox -> Feedback loop.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: jarvis/jarvis_engine.py
+  DEPENDENCIES: [AI-Provider-Framework, Control-Center]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: None.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run jarvis_engine.py.
+  DEINSTALL_LOGIC: Remove local script and audit log.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_jarvis_engine PASS (Safe query, Injection block, Medium confirmation, Low execution, Critical refusal, Audit log).
+  SECURITY_INFO: Rigorous prompt-injection filtering and risk classification (SAFE to CRITICAL) prevents unauthorized execution.
 install_modes:
 - default
 
