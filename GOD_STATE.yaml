@@ -6,13 +6,13 @@ project:
   full_name: General Operation Device
   language: [de, en]
   status: INITIALIZATION
-  current_phase: 8
-  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 8 Character Engine completed)"
+  current_phase: 9
+  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 9 Compatibility in progress)"
 
 git:
   branch: codex/gpu-detect
-  last_commit: e7f6839
-  last_checkpoint: CHECKPOINT-0026
+  last_commit: cdc733b
+  last_checkpoint: CHECKPOINT-0027
 
 environment:
   host_os: Windows 10
@@ -303,4 +303,12 @@ phase_8_components:
     state_machine: [IDLE, LISTENING, THINKING, SPEAKING, ALERT, SLEEPING]
     parental_control_lock: PASS
 
-next_step: "Phase 9 – Kompatibilität (Windows/Wine, Android/Waydroid, Gaming, Retro & Emulation)"
+phase_9_components:
+  wine_manager:
+    status: PASS
+    unit_tests: PASS
+    prefix_management: [win7, winxp, win10]
+    dxvk_vkd3d_translation: PASS
+    gamemode_mangohud: PASS
+
+next_step: "Phase 9 – Kompatibilität (Android/Waydroid & Retro-Emulation: DOSBox, Commodore/VICE, RetroArch)"

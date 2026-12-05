@@ -183,3 +183,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 8 – GOD Character Engine & Avatare (2026-12-05)
 
 `characters/character_engine.py` implementiert das `.godcharacter`-Paketformat, den Referenz-Avatar `god-apollo-avatar` ("Apollo – Solar Intelligence"), Reaktionszustände (IDLE, LISTENING, THINKING, SPEAKING, ALERT, SLEEPING) und die PIN-geschützte Jugendschutz-Schranke für 18+-Inhalte per REQ-0092. Fünf Unit-Tests bestanden; 128/128 Tests im Repository grün. Phase 8 (Character & Entertainment) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0026](docs/checkpoints/CHECKPOINT-0026.md).
+
+## Phase 9 – Windows & Gaming Kompatibilitäts-Manager (2026-12-05)
+
+`compatibility/windows/wine_manager.py` implementiert die Präfix-Verwaltung für Windows 7 und Windows XP Modi, DirectX-Übersetzung via DXVK (D3D9/10/11) und VKD3D-Proton (D3D12), GameMode-Beschleunigung und MangoHud-Overlay. Sieben Unit-Tests bestanden; 135/135 Tests im Repository grün. Phase 9 (Kompatibilität & Gaming) erfolgreich begonnen. Siehe [CHECKPOINT-0027](docs/checkpoints/CHECKPOINT-0027.md).

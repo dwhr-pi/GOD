@@ -463,6 +463,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_character_engine PASS (Apollo avatar, Event triggers, Parental control, Mute/visibility, Archive export).
   SECURITY_INFO: Adult restricted content (18+) strictly blocked by default; PIN protection enforced per REQ-0092.
+- MODULE-ID: Wine-Compatibility-Manager
+  VERSION: 0.1.0
+  DESCRIPTION: Windows application and gaming compatibility layer (Wine/Proton, Win7/XP modes, DXVK, GameMode).
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: compatibility/windows/wine_manager.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Vulkan-compatible GPU for DXVK.
+  OS_REQUIREMENTS: Python 3, Wine/Proton and Vulkan libraries.
+  INSTALL_LOGIC: Run wine_manager.py.
+  DEINSTALL_LOGIC: Remove local script and prefix directory.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_wine_manager PASS (Prefix lifecycle, Win7/XP modes, DXVK/GameMode, App launch command, Clean removal).
+  SECURITY_INFO: Strictly isolated prefix environments protect host file integrity against Windows executables.
 install_modes:
 - default
 
