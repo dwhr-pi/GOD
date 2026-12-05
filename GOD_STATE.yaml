@@ -7,12 +7,12 @@ project:
   language: [de, en]
   status: INITIALIZATION
   current_phase: 5
-  current_milestone: "Phase 5 – Core & Module (in progress)"
+  current_milestone: "Phase 5 – Core & Module (completed)"
 
 git:
   branch: codex/gpu-detect
-  last_commit: 6be17ba
-  last_checkpoint: CHECKPOINT-0018
+  last_commit: 6367979
+  last_checkpoint: CHECKPOINT-0019
 
 environment:
   host_os: Windows 10
@@ -43,13 +43,10 @@ phases:
     status: COMPLETED
   - id: 5
     name: Core & Module
-    status: IN_PROGRESS
-  - id: 5
-    name: Core & Module
-    status: PENDING
+    status: COMPLETED
   - id: 6
     name: Desktop
-    status: PENDING
+    status: IN_PROGRESS
   - id: 7
     name: KI
     status: PENDING
@@ -128,7 +125,14 @@ phase_5_components:
     state_transitions: PASS
     residue_free_uninstall: PASS
 
-next_step: "Phase 5 – Core & Module (POSIX Abstraction Layer & AppStore Integration Adapter)"
+  appstore_engine:
+    status: PASS
+    unit_tests: PASS
+    multi_source_catalog: IMPLEMENTED
+    update_manager: PASS
+    permission_audit: PASS
+
+next_step: "Phase 6 – Desktop (Appearance Engine, Black & Gold Universe Theme, Control Center)"
 mini_god_gpu:
   provenance: SOURCE BUILD
   source: mini-god/source/gpu-detect/gpu_detect.py

@@ -151,3 +151,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 5 – GOD Modul-Manager-Laufzeit (2026-12-05)
 
 `modules/module_manager.py` implementiert die Spezifikation `.godmodule`, topologische Sortierung zur Abhängigkeitsauflösung, Zyklenerkennung, Zustandsverwaltung (`AVAILABLE`, `INSTALLABLE`, `INSTALLED`, `ENABLED`, `DISABLED`, `BROKEN`) und rückstandsfreie Deinstallation. Fünf Unit-Tests bestanden; 74/74 Tests im Repository grün. Phase 5 (Core & Module) erfolgreich begonnen. Siehe [CHECKPOINT-0018](docs/checkpoints/CHECKPOINT-0018.md).
+
+## Phase 5 – Universelle AppStore-Engine (2026-12-05)
+
+`appstore/appstore_engine.py` harmonisiert Softwarequellen (GOD Modules, APT, Flatpak, AppImage, GitHub, KI-Modelle, Themes) unter einer einheitlichen Verwaltung. Bietet Quellenauswahl, Multi-Source-Suche, Update-Prüfung und Berechtigungsaudit. Sechs Unit-Tests bestanden; 80/80 Tests im Repository grün. Phase 5 (Core & Module) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0019](docs/checkpoints/CHECKPOINT-0019.md).

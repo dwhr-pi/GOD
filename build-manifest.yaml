@@ -313,6 +313,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_module_manager PASS (Metadata validation, Topological sort, Cycle detection, Lifecycle transitions, Cascade guard).
   SECURITY_INFO: Blocks cyclic dependencies; safeguards active dependencies against unauthorized deactivation; residue-free cleanup.
+- MODULE-ID: AppStore-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: Unified software catalog and package manager integrating GOD modules, APT, Flatpak, AppImage, GitHub and AI models.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: appstore/appstore_engine.py
+  DEPENDENCIES: [Module-Manager]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: None.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run appstore_engine.py with catalog path.
+  DEINSTALL_LOGIC: Remove local script and catalog.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_appstore_engine PASS (Multi-source catalog, Source selection, Updates, Uninstall, Permission audit).
+  SECURITY_INFO: Audits package permissions (sandbox, network, root) prior to installation.
 install_modes:
 - default
 
