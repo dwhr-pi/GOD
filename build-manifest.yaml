@@ -283,6 +283,21 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_installer_engine PASS (UEFI dry-run, Legacy BIOS dry-run, Host-protection, First-boot execution).
   SECURITY_INFO: Strictly blocks active host drives; operates safely in dry-run/simulation mode.
+- MODULE-ID: Recovery-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: 9-phase recovery and diagnostics orchestrator (Detect, Diagnose, Explain, Plan, Confirm, Backup, Repair, Retest, Report).
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: recovery/recovery_engine.py
+  DEPENDENCIES: [Boot-Manager]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Existing system root or recovery partition.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run recovery_engine.py with target system root.
+  DEINSTALL_LOGIC: Remove local script.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_recovery_engine PASS (Missing grub.cfg repair, Broken fstab repair with backup, Dry-run safety, Confirmation gate).
+  SECURITY_INFO: Mandatory pre-repair backups; non-destructive confirmation gate blocks unconfirmed changes.
 install_modes:
 - default
 

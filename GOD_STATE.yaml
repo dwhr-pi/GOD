@@ -6,13 +6,13 @@ project:
   full_name: General Operation Device
   language: [de, en]
   status: INITIALIZATION
-  current_phase: 3
-  current_milestone: "Phase 3 – Installation & Boot Manager (completed)"
+  current_phase: 4
+  current_milestone: "Phase 4 – Recovery Environment & Diagnostics (completed)"
 
 git:
   branch: codex/gpu-detect
-  last_commit: ce568bf
-  last_checkpoint: CHECKPOINT-0016
+  last_commit: e483620
+  last_checkpoint: CHECKPOINT-0017
 
 environment:
   host_os: Windows 10
@@ -40,6 +40,9 @@ phases:
     status: COMPLETED
   - id: 4
     name: Recovery
+    status: COMPLETED
+  - id: 5
+    name: Core & Module
     status: IN_PROGRESS
   - id: 5
     name: Core & Module
@@ -107,7 +110,15 @@ phase_3_components:
     pipeline_status: PASS
     first_boot_validation: PASS
 
-next_step: "Phase 4 – Recovery (Recovery Environment, Diagnostics & Rollback)"
+phase_4_components:
+  recovery_engine:
+    status: PASS
+    unit_tests: PASS
+    nine_phase_model: IMPLEMENTED
+    pre_repair_backup: PASS
+    retest_verification: PASS
+
+next_step: "Phase 5 – Core & Module (GOD Core Architecture, POSIX Layer & Module Manager Runtime)"
 mini_god_gpu:
   provenance: SOURCE BUILD
   source: mini-god/source/gpu-detect/gpu_detect.py

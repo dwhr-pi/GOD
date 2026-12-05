@@ -143,3 +143,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 3 – Installer Engine & First-Boot Validation (2026-12-05)
 
 `installer/installer_engine.py` führt die vollständige Installations-Pipeline aus (Sicherheitsprüfung, Partitionierungsplan, Runtime-Deployment, Bootloader-Konfiguration, First-Boot-Validierungshook und Erstellung des maschinenlesbaren Installationsberichts `installation_report.json`). Vier Unit-Tests bestanden; 65/65 Tests im Repository grün. Phase 3 (Installation) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0016](docs/checkpoints/CHECKPOINT-0016.md).
+
+## Phase 4 – Recovery Engine nach 9-Phasen-Prinzip (2026-12-05)
+
+`recovery/recovery_engine.py` implementiert das verbindliche 9-Stufen-Modell (Detect -> Diagnose -> Explain -> Plan -> Confirm -> Backup -> Repair -> Retest -> Report). Repariert fehlende/leere `grub.cfg` sowie fehlerhafte `/etc/fstab` Einträge mit obligatorischer Vorab-Sicherung und Retest-Verifikation. Vier Unit-Tests bestanden; 69/69 Tests im Repository grün. Phase 4 (Recovery) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0017](docs/checkpoints/CHECKPOINT-0017.md).
