@@ -7,12 +7,12 @@ project:
   language: [de, en]
   status: INITIALIZATION
   current_phase: 6
-  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 6 Desktop in progress)"
+  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 6 Desktop completed)"
 
 git:
   branch: codex/gpu-detect
-  last_commit: e500812
-  last_checkpoint: CHECKPOINT-0023
+  last_commit: 6f8fdf1
+  last_checkpoint: CHECKPOINT-0024
 
 environment:
   host_os: Windows 10
@@ -46,10 +46,10 @@ phases:
     status: COMPLETED
   - id: 6
     name: Desktop
-    status: IN_PROGRESS
+    status: COMPLETED
   - id: 7
     name: KI
-    status: PENDING
+    status: IN_PROGRESS
   - id: 8
     name: Character & Entertainment
     status: PENDING
@@ -183,7 +183,18 @@ long_term_goals:
     compatibility: POSIX_CONFORMANT
     target_architectures: [x86_64, aarch64, riscv64]
 
-next_step: "Phase 6 – Desktop (Notification & Widget Center Engine)"
+  notification_engine:
+    status: PASS
+    unit_tests: PASS
+    dnd_mode: PASS
+    lockscreen_privacy: PASS
+  widget_engine:
+    status: PASS
+    unit_tests: PASS
+    telemetry_widgets: PASS
+    black_and_gold_styling: PASS
+
+next_step: "Phase 7 – KI & JARVIS (AI Provider Framework, Local Models & Intent Execution Sandbox)"
 mini_god_gpu:
   provenance: SOURCE BUILD
   source: mini-god/source/gpu-detect/gpu_detect.py

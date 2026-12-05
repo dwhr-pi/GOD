@@ -171,3 +171,7 @@ Alle Aufgaben aus dem Todo‑List sind als **completed** markiert.
 ## Phase 6 – LiveDesktop, Screensaver & Assembler-Edition Vision (2026-12-05)
 
 `livedesktop/livedesktop_engine.py` implementiert animierte Desktophintergründe (HTML5/Canvas Partikelsystem *Black & Gold Universe*), automatische Ressourcen-Drosselung (Eco-Mode & Vollbild-Pausierung) und getrennte Screensaver-Sicherheit. Das verbindliche Codenamenschema (**Alpha – Apollo** bis Zeta – Zeus) wurde in `docs/standards/GOD_CODENAME_SCHEME.md` etabliert. Das strategische Langzeitziel der **GOD Pure Assembler Edition** (POSIX-kompatibel, bare-metal / x86_64 / ARM64 / RISC-V) wurde in `docs/ideas/IDEA-0002-god-assembler-edition.md` verankert. Sechs Unit-Tests bestanden; 102/102 Tests im Repository grün. Siehe [CHECKPOINT-0023](docs/checkpoints/CHECKPOINT-0023.md).
+
+## Phase 6 – Benachrichtigungs- & Widget-Center Engine (2026-12-05)
+
+`notifications/notification_engine.py` (DND-Filter, Quick Actions, Sperrbildschirm-Zensur) und `widgets/widget_engine.py` (CPU-, RAM-, Storage-, Clock-Widgets mit Telemetrie im *Black & Gold Universe* Styling) implementiert. Elf Unit-Tests bestanden; 113/113 Tests im Repository grün. Phase 6 (Desktop & Appearance) erfolgreich abgeschlossen. Siehe [CHECKPOINT-0024](docs/checkpoints/CHECKPOINT-0024.md).

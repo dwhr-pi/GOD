@@ -388,6 +388,36 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_livedesktop_engine PASS (Modes, Eco-throttling, Fullscreen pause, Screensaver lock decoupling, Canvas preset).
   SECURITY_INFO: Decouples screensaver rendering strictly from PAM lockscreen authentication.
+- MODULE-ID: Notification-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: Unified notification center with DND mode, lockscreen privacy redaction, quick actions and history tracking.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: notifications/notification_engine.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: None.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run notification_engine.py.
+  DEINSTALL_LOGIC: Remove local script and history.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_notifications PASS (Post, DND filter, Lockscreen privacy, Quick actions, Clear all).
+  SECURITY_INFO: Redacts sensitive message content automatically when displayed on locked screens.
+- MODULE-ID: Widget-Engine
+  VERSION: 0.1.0
+  DESCRIPTION: Modular desktop and sidebar widget system for system telemetry (CPU, RAM, Storage, Clock) with Black & Gold styling.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: widgets/widget_engine.py
+  DEPENDENCIES: [Appearance-Engine]
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Display controller.
+  OS_REQUIREMENTS: Python 3 and POSIX/Windows platform fallback.
+  INSTALL_LOGIC: Run widget_engine.py.
+  DEINSTALL_LOGIC: Remove local script and widgets configuration.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_widgets PASS (Default widgets, Add/remove, Telemetry update, Visibility, CSS export).
+  SECURITY_INFO: Read-only telemetry inspection; non-destructive widget configurations.
 install_modes:
 - default
 
