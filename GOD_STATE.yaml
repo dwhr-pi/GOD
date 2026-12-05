@@ -6,13 +6,13 @@ project:
   full_name: General Operation Device
   language: [de, en]
   status: INITIALIZATION
-  current_phase: 9
-  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 9 Compatibility in progress)"
+  current_phase: 10
+  current_milestone: "GOD 0.1 Alpha – Apollo (Phase 10 Hardware & Embedded completed)"
 
 git:
   branch: codex/gpu-detect
   last_commit: 488556d
-  last_checkpoint: CHECKPOINT-0029
+  last_checkpoint: CHECKPOINT-0030
 
 environment:
   host_os: Windows 10
@@ -55,10 +55,10 @@ phases:
     status: COMPLETED
   - id: 9
     name: Kompatibilitaet
-    status: IN_PROGRESS
+    status: COMPLETED
   - id: 10
     name: Hardware & Embedded
-    status: PENDING
+    status: COMPLETED
   - id: 11
     name: Server
     status: PENDING
@@ -326,4 +326,24 @@ phase_9_components:
     apk_management: PASS
     desktop_shortcut_export: PASS
 
-next_step: "Phase 9 – Kompatibilität (macOS/Darling & iOS/iPadOS Geräteverwaltung)"
+phase_10_components:
+  specialized_hardware:
+    status: PASS
+    unit_tests: PASS
+    lg_d2342py_3d: PASS
+    row_interleaved_shader: PASS
+    lg_bh10ls30_optical: PASS
+    m_disc_support: PASS
+    lightscribe_labeling: PASS
+  embedded_debugger:
+    status: PASS
+    unit_tests: PASS
+    openocd_gdb_pipeline: PASS
+    targets: [stm32f4, rp2040, esp32, riscv32_qemu]
+    ebpf_tracing_profiles: PASS
+    jarvis_security_req0121:
+      default_mode: READ_ONLY
+      flash_confirmation_required: PASS
+      audit_logging: PASS
+
+next_step: "Phase 11 – Server & Headless-Betrieb (Headless-Server-Core, Server AppStore & Web Management)"

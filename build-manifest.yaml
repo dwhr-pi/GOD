@@ -508,6 +508,36 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_waydroid_manager PASS (Status reporting, Container config, Init/session commands, APK inspection with ABI detection, App lifecycle, Desktop export).
   SECURITY_INFO: LXC-based container isolation protects host filesystem; unprivileged app execution.
+- MODULE-ID: Specialized-Hardware-Manager
+  VERSION: 0.1.0
+  DESCRIPTION: Hardware support for LG D2342PY 3D monitor, LG BH10LS30 Blu-ray/M-DISC optical drive and LightScribe disc labeling.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: hardware/specialized_hardware.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: Polarized 3D display or ATAPI/SATA optical drive.
+  OS_REQUIREMENTS: Python 3 and Wayland/X11 compositors.
+  INSTALL_LOGIC: Run specialized_hardware.py.
+  DEINSTALL_LOGIC: Remove local script and display/drive configuration.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_specialized_hardware PASS (3D modes, Row-interleaved GLSL shader, Optical drive status, Tray control, LightScribe SVG layout).
+  SECURITY_INFO: Non-destructive hardware queries and read-only default commands protect physical media.
+- MODULE-ID: Embedded-Debugger
+  VERSION: 0.1.0
+  DESCRIPTION: Embedded hardware debugging and emulation engine (OpenOCD, GDB multiarch, QEMU, eBPF) with JARVIS security enforcement.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: hardware/embedded_debugger.py
+  DEPENDENCIES: []
+  ARCHITECTURE: architecture-independent
+  HARDWARE_REQUIREMENTS: SWD/JTAG debug adapters (ST-Link, Picoprobe, FTDI) or host CPU for QEMU.
+  OS_REQUIREMENTS: Python 3 and OpenOCD/GDB/QEMU tooling.
+  INSTALL_LOGIC: Run embedded_debugger.py.
+  DEINSTALL_LOGIC: Remove local script, config and audit log.
+  UPDATE_LOGIC: Update script from repository.
+  TESTS: tests.test_embedded_debugger PASS (Target profiles, OpenOCD/GDB/QEMU command generation, REQ-0121 READ-ONLY safety, Flash authorization, eBPF profiles, Audit logging).
+  SECURITY_INFO: Strict enforcement of REQ-0121 (default READ-ONLY, explicit confirmation required for write/flash operations) prevents microcontroller bricking.
 install_modes:
 - default
 
