@@ -11,8 +11,8 @@ project:
 
 git:
   branch: codex/gpu-detect
-  last_commit: 03fd666
-  last_checkpoint: CHECKPOINT-0033
+  last_commit: 3e7b8c6
+  last_checkpoint: CHECKPOINT-0034
 
 environment:
   host_os: Windows 10
@@ -373,3 +373,13 @@ phase_12_components:
     matrix_doc: docs/standards/POSIX_COMPLIANCE_MATRIX.md
 
 next_step: "Phase 13 – Post-Release Monitoring, Community Feedback & Optional Assembler Edition (REQ-0170)"
+assembler_edition:
+  status: FOUNDATION_IMPLEMENTED
+  unit_tests: PASS
+  supported_architectures: [x86_64, aarch64, riscv64]
+  posix_syscalls_verified: PASS
+  source_files:
+    - assembler/asm_toolchain.py
+    - assembler/x86_64/god_entry.asm
+    - assembler/aarch64/god_entry.S
+    - assembler/riscv64/god_entry.S
