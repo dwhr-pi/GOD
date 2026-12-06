@@ -1,0 +1,51 @@
+/* SOURCE BUILD · GOD session preview */
+:root {
+  color-scheme: dark;
+  --gold: #ffbe45; --text: #f4f4f5; --blur: 16px; --density: .52; --clock-scale: 1;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: #08090c; color: var(--text); overflow-x: hidden; }
+[hidden] { display: none !important; }
+.backdrop, .shade { position: fixed; inset: 0; pointer-events: none; }
+.backdrop {
+  background: radial-gradient(ellipse at 68% 48%, #6b411f, transparent 38%),
+              radial-gradient(ellipse at 25% 35%, #383044, #101a35 52%, #08090c 86%);
+  transition: filter .55s ease, transform .55s ease;
+}
+.backdrop > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shade { background: linear-gradient(90deg, #08090cd9, transparent 67%), linear-gradient(0deg, #08090c, transparent 55%); transition: opacity .55s; }
+body[data-screen="login"] .backdrop, body[data-screen="accounts"] .backdrop { filter: blur(var(--blur)) brightness(calc(1 - var(--density))); transform: scale(1.07); }
+body[data-screen="login"] .shade, body[data-screen="accounts"] .shade { opacity: .46; }
+header { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: .8rem; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.brand { color: var(--gold); font-weight: 800; letter-spacing: .22em; border-right: 1px solid #d9942870; padding-right: .9rem; }
+.preview { color: #e4d8c5; font-size: .82rem; }
+main { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: 6rem 1rem; }
+section { animation: enter .4s ease both; }
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+#lock { position: absolute; left: clamp(1.2rem, 7vw, 8rem); bottom: clamp(5rem, 14vh, 12rem); }
+body[data-clock-position="top"] #lock { top: 6rem; bottom: auto; }
+#clock { display: block; font-size: calc(clamp(3.2rem, 10vw, 9.5rem) * var(--clock-scale)); font-weight: 250; line-height: 1; letter-spacing: -.08em; font-variant-numeric: tabular-nums; }
+#date { margin: .55rem 0 1.5rem; font-size: clamp(1.05rem, 2vw, 1.5rem); color: #f2e5ce; }
+.panel { width: min(100%, 25rem); padding: clamp(1.3rem, 4vw, 2.4rem); border: 1px solid #ffe2a058; border-top-color: var(--gold); border-radius: 1.25rem; background: #121319e8; box-shadow: 0 2rem 6rem #0008; display: grid; gap: .65rem; }
+h1, .panel p { margin: 0; }
+.panel h1 { font-size: 1.8rem; line-height: 1.2; }
+.panel p { color: #d7ccbc; }
+.avatar { width: 3.5rem; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid #d99428; border-radius: 50%; color: #ffe2a0; background: #242630; font-size: 1.5rem; }
+.credential { display: flex; justify-content: space-between; padding: .65rem .8rem; margin-block: .35rem; border: 1px solid #ffe2a03a; border-radius: .6rem; color: #ded8ce; }
+button, summary, select, input { font: inherit; }
+button, summary { cursor: pointer; }
+button { color: var(--text); border: 1px solid #ffe2a04b; background: #121319d9; padding: .55rem .9rem; border-radius: .6rem; }
+button:hover, summary:hover { border-color: var(--gold); }
+button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.primary { background: #ffe2a0; color: #171310; font-weight: 650; }
+.primary span { margin-inline-start: .55em; }
+footer { position: fixed; right: 1rem; bottom: 1rem; }
+summary { justify-self: end; padding: .45rem .85rem; border: 1px solid #ffe2a04b; border-radius: .6rem; background: #121319; }
+.options { position: absolute; right: 0; bottom: 3rem; width: min(22rem, calc(100vw - 2rem)); max-height: 72dvh; overflow: auto; display: grid; gap: .65rem; background: #121319; border: 1px solid #ffe2a04b; border-radius: .8rem; padding: 1rem; }
+.options label { display: grid; gap: .15rem; }
+.options input, .options select { max-width: 100%; }
+#message:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; form-action 'none'; base-uri 'none'">
+  <title>GOD Liquid Black Gold</title>
+  <link rel="stylesheet" href="session.css">
+  <script defer src="session.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><canvas id="water"></canvas><video id="video" muted loop playsinline hidden></video><img id="image" alt="" hidden></div>
+  <div class="shade" aria-hidden="true"></div>
+  <header><span class="brand">GOD</span><span class="preview">Desktop-Vorschau</span></header>
+  <main>
+    <section id="lock" aria-label="Sperrbildschirm">
+      <time id="clock"></time>
+      <p id="date"></p>
+      <button id="open" class="primary">Anmeldung öffnen <span aria-hidden="true">↑</span></button>
+    </section>
+    <section id="login" class="panel" aria-labelledby="account" hidden>
+      <div id="avatar" class="avatar" aria-hidden="true">G</div>
+      <h1 id="account">GOD Demo</h1>
+      <p>Vorschau der Systemanmeldung</p>
+      <div class="credential" aria-hidden="true">Passwort oder PIN <span>••••••</span></div>
+      <button id="demo" class="primary">Anmeldeablauf ansehen</button>
+      <button id="switch">Benutzer wechseln</button>
+      <button id="return-lock">Zur Sperransicht</button>
+    </section>
+    <section id="accounts" class="panel" aria-labelledby="accounts-title" hidden>
+      <h1 id="accounts-title">Benutzer wechseln</h1>
+      <button data-account="GOD Demo">GOD Demo</button>
+      <button data-account="Gastvorschau">Gastvorschau</button>
+      <button id="return-login">Zur Anmeldung</button>
+    </section>
+    <section id="desktop" class="panel" aria-labelledby="desktop-title" hidden>
+      <h1 id="desktop-title">Desktop-Vorschau</h1>
+      <button id="relock" class="primary">Sperransicht öffnen</button>
+    </section>
+  </main>
+  <footer>
+    <details id="settings">
+      <summary>Anzeige</summary>
+      <div class="options">
+        <label>Hintergrund <select id="quality"><option value="medium">Animiert</option><option value="low">Energiesparend</option><option value="static">Statisch</option></select></label>
+        <label>Lokales Bild oder Video <input id="media" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm"></label>
+        <label>Sprache <select id="locale"><option value="de-DE">Deutsch</option><option value="en-GB">Englisch</option></select></label>
+        <label>Zeitzone <input id="zone" placeholder="Systemzeit" maxlength="64"></label>
+        <label>Uhrgröße <input id="clock-size" type="range" min="60" max="140" value="100"></label>
+        <label>Uhrposition <select id="clock-position"><option value="bottom">Unten links</option><option value="top">Oben links</option></select></label>
+        <label>Unschärfe <input id="blur" type="range" min="0" max="30" value="16"></label>
+        <label>Abdunklung <input id="density" type="range" min="25" max="80" value="52"></label>
+        <button id="defaults">Darstellung zurücksetzen</button>
+        <output id="message" aria-live="polite"></output>
+      </div>
+    </details>
+  </footer>
+</body>
+</html>

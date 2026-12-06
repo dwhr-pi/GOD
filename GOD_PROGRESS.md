@@ -118,3 +118,10 @@ vier Hardware-Erkennungstests FAIL. ISO-Erstellung und -Boot,
 Installation auf realer Hardware und Assembler-Binärausführung sind
 NOT TESTED. Die Release-Freigabe bleibt offen. Details stehen in
 [CHECKPOINT-0035](docs/checkpoints/CHECKPOINT-0035.md).
+
+### Liquid Black Gold (2026-12-07)
+
+Separates Theme und Browser-Vorschau für Sperransicht, Anmeldung und
+Benutzerwechsel umgesetzt. Zustandswechsel und Theme-Paket getestet.
+Systemintegration, Mehrmonitor-Sicherheit und Zielplattformtests offen.
+Siehe [CHECKPOINT-0036](docs/checkpoints/CHECKPOINT-0036.md).

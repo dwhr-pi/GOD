@@ -1,0 +1,19 @@
+{
+  "theme_id": "liquid-black-gold-sunset",
+  "name": "Liquid Black Gold – Sunset Reflection",
+  "version": "0.1.0",
+  "license": "GPL-3.0",
+  "provenance": "SOURCE BUILD",
+  "colors": {
+    "background": "#08090C",
+    "surface": "#242630",
+    "accent": "#F07818",
+    "highlight": "#FFBE45",
+    "space_blue": "#101A35",
+    "text": "#F4F4F5",
+    "text_highlight": "#FFE2A0",
+    "obsidian": "#121319",
+    "twilight": "#383044",
+    "amber": "#D99428"
+  }
+}

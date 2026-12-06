@@ -10,10 +10,10 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/gpu-detect
+  branch: codex/liquid-black-gold
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: 96ed444
-  last_checkpoint: CHECKPOINT-0035
+  last_commit: c4f0720
+  last_checkpoint: CHECKPOINT-0036
 
 environment:
   host_os: Windows 10
@@ -372,6 +372,14 @@ phase_12_components:
     standard: "IEEE 1003.1-2024"
     status: PASS
     matrix_doc: docs/standards/POSIX_COMPLIANCE_MATRIX.md
+
+liquid_black_gold:
+  status: PREVIEW_IMPLEMENTED
+  theme: liquid-black-gold-sunset
+  test_preview: PASS
+  test_theme_package: PASS
+  native_authentication: NOT TESTED
+  secure_multiple_monitors: NOT TESTED
 
 alpha_apollo_closeout:
   windows_unittest: {status: PASS, total: 184}
