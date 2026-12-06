@@ -584,8 +584,8 @@ components:
   TESTS: tests.test_asm_toolchain PASS (Toolchain check, POSIX syscall tables, Entry & Exit validation).
   SECURITY_INFO: Direct hardware register access isolated from main reference system.
 - MODULE-ID: Liquid-Black-Gold-Session-Preview
-  VERSION: 0.1.0
-  DESCRIPTION: Local theme and demonstration of lock, login and account switching.
+  VERSION: 0.2.0
+  DESCRIPTION: Local theme with lock, login, account switching, configurable clock and screensaver.
   PROVENANCE: SOURCE BUILD
   LICENSE: GPL-3.0
   SOURCECODE: desktop/session-preview/index.html

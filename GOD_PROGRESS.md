@@ -133,3 +133,9 @@ Windows 184 PASS und ein systemd-Test übersprungen. xRDP-Boot-Target
 im temporären Systembaum geprüft, echtes Upgrade und RDP-Anmeldung offen.
 Die Wasser-Vorschau enthält überarbeitete Wellen und ein RDP-Renderprofil.
 Siehe [CHECKPOINT-0037](docs/checkpoints/CHECKPOINT-0037.md).
+
+### Uhrposition und Bildschirmschoner (2026-12-07)
+
+Die Vorschau unterstützt vier Ecken, wandernde und zufällige Uhrpositionen
+sowie drei auswählbare Bildschirmschoner. JavaScript-Test, Browser-Prüfung
+und Windows-Tests bestanden. Siehe [CHECKPOINT-0038](docs/checkpoints/CHECKPOINT-0038.md).

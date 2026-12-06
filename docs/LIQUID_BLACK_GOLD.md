@@ -103,3 +103,20 @@ energiesparenden Stufe. Die Wellen kombinieren größere, unregelmäßige
 Wellenzüge mit feineren Rippen. Die Goldreflexion folgt der lokalen
 Oberflächenneigung. Für xRDP mit einer eigenen Xorg-Sitzung siehe
 [Einrichtung und Upgrade-Abnahme](XRDP.md).
+
+## Uhrposition und Bildschirmschoner
+
+Die Uhr erscheint groß in der Sperransicht und kompakt in der
+Anmeldeansicht. Unter **Anzeige → Uhrposition** stehen alle vier Ecken
+zur Wahl. **Wandernd** wechselt der Reihe nach zwischen den Ecken,
+**Zufällige Ecke** wählt beim Wechsel eine andere Ecke. Das Intervall
+ist 5, 15 oder 60 Sekunden. Bei reduzierter Bewegung bleibt die Uhr
+in ihrer aktuellen Ecke stehen.
+
+Wähle unter **Bildschirmschoner** Wasser, Uhr auf Schwarz oder schwarzen
+Bildschirm. Die Vorschau wechselt bei Inaktivität nach 15 Sekunden,
+1 Minute oder 5 Minuten. Mit **Bildschirmschoner testen** startet sie
+sofort. Solange die Anzeigeoptionen geöffnet sind, startet sie nicht
+automatisch. Eine Taste, ein Klick oder eine deutliche Zeigerbewegung
+führt zurück zur Sperransicht der Vorschau. Die Optionen gelten bis zum
+Neuladen der Seite. Das Verhalten ist von der System-Sperre getrennt.

@@ -13,9 +13,11 @@
   <div class="shade" aria-hidden="true"></div>
   <header><span class="brand">GOD</span><span class="preview">Desktop-Vorschau</span></header>
   <main>
-    <section id="lock" aria-label="Sperrbildschirm">
+    <div id="clock-block">
       <time id="clock"></time>
       <p id="date"></p>
+    </div>
+    <section id="lock" aria-label="Sperrbildschirm">
       <button id="open" class="primary">Anmeldung öffnen <span aria-hidden="true">↑</span></button>
     </section>
     <section id="login" class="panel" aria-labelledby="account" hidden>
@@ -37,6 +39,9 @@
       <h1 id="desktop-title">Desktop-Vorschau</h1>
       <button id="relock" class="primary">Sperransicht öffnen</button>
     </section>
+    <section id="saver" aria-label="Bildschirmschoner" hidden>
+      <button id="wake">Bildschirmschoner beenden</button>
+    </section>
   </main>
   <footer>
     <details id="settings">
@@ -47,7 +52,22 @@
         <label>Sprache <select id="locale"><option value="de-DE">Deutsch</option><option value="en-GB">Englisch</option></select></label>
         <label>Zeitzone <input id="zone" placeholder="Systemzeit" maxlength="64"></label>
         <label>Uhrgröße <input id="clock-size" type="range" min="60" max="140" value="100"></label>
-        <label>Uhrposition <select id="clock-position"><option value="bottom">Unten links</option><option value="top">Oben links</option></select></label>
+        <label>Uhrposition <select id="clock-position">
+          <option value="bottom-left">Unten links</option><option value="top-left">Oben links</option>
+          <option value="top-right">Oben rechts</option><option value="bottom-right">Unten rechts</option>
+          <option value="wander">Wandernd</option><option value="random">Zufällige Ecke</option>
+        </select></label>
+        <label>Positionswechsel <select id="clock-interval">
+          <option value="5">Alle 5 Sekunden</option><option value="15" selected>Alle 15 Sekunden</option><option value="60">Jede Minute</option>
+        </select></label>
+        <label>Bildschirmschoner <select id="saver-mode">
+          <option value="off">Aus</option><option value="water">Wasser</option>
+          <option value="clock">Uhr auf Schwarz</option><option value="black">Schwarzer Bildschirm</option>
+        </select></label>
+        <label>Start nach <select id="saver-delay">
+          <option value="15">15 Sekunden</option><option value="60" selected>1 Minute</option><option value="300">5 Minuten</option>
+        </select></label>
+        <button id="preview-saver" disabled>Bildschirmschoner testen</button>
         <label>Unschärfe <input id="blur" type="range" min="0" max="30" value="16"></label>
         <label>Abdunklung <input id="density" type="range" min="25" max="80" value="52"></label>
         <button id="defaults">Darstellung zurücksetzen</button>

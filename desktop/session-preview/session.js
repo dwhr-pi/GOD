@@ -3,17 +3,85 @@
 
 const byId = (id) => document.getElementById(id);
 const body = document.body;
-const screens = ["lock", "login", "accounts", "desktop"];
-const focusTarget = {lock: "open", login: "demo", accounts: "return-login", desktop: "relock"};
+const screens = ["lock", "login", "accounts", "desktop", "saver"];
+const focusTarget = {lock: "open", login: "demo", accounts: "return-login", desktop: "relock", saver: "wake"};
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let mediaUrl = null;
 let startY = null;
 const remoteRendering = new URLSearchParams(location.search).get("render") === "rdp";
 const defaultQuality = remoteRendering ? "low" : "medium";
+const corners = ["bottom-left", "top-left", "top-right", "bottom-right"];
+let clockMode;
+let corner = 0;
+let positionSince = Date.now();
+let lastActivity = Date.now();
+let pointerPosition;
+let saverPointer;
+let refreshWater = () => {};
+
+function positionClock(now) {
+  const block = byId("clock-block");
+  const mode = byId("clock-position").value;
+  const dynamic = mode === "wander" || mode === "random";
+  if (mode !== clockMode) {
+    clockMode = mode;
+    block.dataset.mode = mode;
+    corner = dynamic ? 0 : corners.indexOf(mode);
+    if (mode === "random" && !motion.matches) corner = Math.floor(Math.random() * corners.length);
+    positionSince = now;
+  }
+  if (dynamic && !motion.matches && !block.hidden &&
+      now - positionSince >= Number(byId("clock-interval").value) * 1000) {
+    const offset = mode === "wander" ? 1 : 1 + Math.floor(Math.random() * (corners.length - 1));
+    corner = (corner + offset) % corners.length;
+    positionSince = now;
+  }
+  block.dataset.position = corners[Math.max(0, corner)];
+}
+
+function saverActive() {
+  return body.dataset.screen === "saver";
+}
+
+function backgroundVisible() {
+  return !saverActive() || body.dataset.saver === "water";
+}
+
+function startSaver() {
+  const mode = byId("saver-mode").value;
+  if (mode === "off" || saverActive()) return;
+  body.dataset.saver = mode;
+  saverPointer = pointerPosition;
+  byId("settings").open = false;
+  show("saver");
+}
+
+function registerActivity() {
+  lastActivity = Date.now();
+  if (saverActive()) {
+    show("lock");
+    return true;
+  }
+  return false;
+}
+
+function tick() {
+  const now = Date.now();
+  clock();
+  positionClock(now);
+  if (!document.hidden && !byId("settings").open &&
+      now - lastActivity >= Number(byId("saver-delay").value) * 1000) {
+    startSaver();
+  }
+}
 
 function show(name, focus = true) {
   body.dataset.screen = name;
   for (const screen of screens) byId(screen).hidden = screen !== name;
+  byId("clock-block").hidden = !(name === "lock" || name === "login" ||
+    name === "saver" && body.dataset.saver === "clock");
+  applyOptions();
+  refreshWater();
   if (focus) byId(focusTarget[name]).focus();
 }
 
@@ -51,8 +119,12 @@ function applyOptions() {
   body.style.setProperty("--blur", byId("blur").value + "px");
   body.style.setProperty("--density", byId("density").value / 100);
   body.style.setProperty("--clock-scale", byId("clock-size").value / 100);
-  body.dataset.clockPosition = byId("clock-position").value;
-  if (motion.matches || byId("quality").value === "static") {
+  byId("clock-interval").disabled = !["wander", "random"].includes(byId("clock-position").value);
+  const saverEnabled = byId("saver-mode").value !== "off";
+  byId("saver-delay").disabled = !saverEnabled;
+  byId("preview-saver").disabled = !saverEnabled;
+  positionClock(Date.now());
+  if (!backgroundVisible() || motion.matches || byId("quality").value === "static") {
     byId("video").pause();
     const file = byId("media").files[0];
     if (file && file.type === "image/gif") clearMedia();
@@ -169,7 +241,7 @@ function initWater() {
   let timer;
   function draw() {
     clearTimeout(timer);
-    if (document.hidden || canvas.hidden || gl.isContextLost()) return;
+    if (document.hidden || !backgroundVisible() || canvas.hidden || gl.isContextLost()) return;
     const quality = byId("quality").value;
     const fixed = motion.matches || quality === "static";
     const low = quality === "low";
@@ -195,6 +267,7 @@ function initWater() {
   byId("video").addEventListener("error", draw);
   motion.addEventListener("change", draw);
   document.addEventListener("visibilitychange", draw);
+  refreshWater = draw;
   draw();
 }
 
@@ -210,12 +283,30 @@ for (const button of document.querySelectorAll("[data-account]")) {
     show("login");
   });
 }
-byId("settings").addEventListener("input", applyOptions);
+byId("settings").addEventListener("input", () => {
+  lastActivity = Date.now();
+  applyOptions();
+});
+byId("preview-saver").addEventListener("click", startSaver);
+byId("saver").addEventListener("click", (event) => {
+  event.stopPropagation();
+  registerActivity();
+});
+document.addEventListener("pointermove", (event) => {
+  pointerPosition = [event.clientX, event.clientY];
+  if (saverActive()) {
+    if (!saverPointer) saverPointer = pointerPosition;
+    if (Math.hypot(event.clientX - saverPointer[0], event.clientY - saverPointer[1]) < 6) return;
+  }
+  registerActivity();
+}, {passive: true});
+document.addEventListener("pointerdown", () => { lastActivity = Date.now(); }, {passive: true});
 byId("media").addEventListener("change", loadMedia);
 byId("defaults").addEventListener("click", () => {
   for (const [id, value] of Object.entries({
     quality: defaultQuality, locale: "de-DE", zone: "", "clock-size": "100",
-    "clock-position": "bottom", blur: "16", density: "52", media: "",
+    "clock-position": "bottom-left", "clock-interval": "15",
+    "saver-mode": "off", "saver-delay": "60", blur: "16", density: "52", media: "",
   })) byId(id).value = value;
   clearMedia();
   byId("message").textContent = "";
@@ -229,7 +320,11 @@ document.querySelector("main").addEventListener("click", (event) => {
   if (body.dataset.screen === "lock" && !event.target.closest("button")) show("login");
 });
 document.addEventListener("keydown", (event) => {
-  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+  if (registerActivity()) {
+    event.preventDefault();
+    return;
+  }
+  if (event.repeat || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest("button, a, input, select, details") || event.key.length !== 1 && event.key !== "Enter") return;
   if (body.dataset.screen === "lock") show("login");
 });
@@ -243,11 +338,13 @@ main.addEventListener("touchend", (event) => {
 motion.addEventListener("change", applyOptions);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) byId("video").pause();
-  else applyOptions();
+  else {
+    lastActivity = Date.now();
+    applyOptions();
+  }
 });
 window.addEventListener("pagehide", clearMedia);
 byId("quality").value = defaultQuality;
 show("lock", false);
-applyOptions();
-setInterval(clock, 1000);
+setInterval(tick, 1000);
 initWater();

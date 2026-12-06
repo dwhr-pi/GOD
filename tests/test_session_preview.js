@@ -29,7 +29,8 @@ const nodes = {};
 for (const match of html.match(/id="[^"]+"/g)) nodes[match.slice(4, -1)] = element();
 for (const [id, value] of Object.entries({
   quality: "medium", locale: "de-DE", blur: "16", density: "52",
-  "clock-position": "bottom", "clock-size": "100",
+  "clock-position": "bottom-left", "clock-size": "100", "clock-interval": "15",
+  "saver-mode": "off", "saver-delay": "60",
 })) nodes[id].value = value;
 nodes.video.hidden = true;
 const guest = element();
@@ -42,15 +43,22 @@ const document = Object.assign(element(), {
   querySelector: () => main,
   querySelectorAll: () => [guest],
 });
+let elapsed = 0;
+let tick;
+const reducedMotion = element();
+class PreviewDate extends Date {
+  static now() { return elapsed; }
+}
 const sandbox = {
-  document, window: element(), matchMedia: element, setInterval() {},
-  URLSearchParams, location: {search: "?render=rdp"},
+  document, window: element(), matchMedia: () => reducedMotion,
+  setInterval(callback) { tick = callback; },
+  Date: PreviewDate, URLSearchParams, location: {search: "?render=rdp"},
 };
 vm.runInNewContext(fs.readFileSync(path.join(root, "session.js"), "utf8"), sandbox);
 
 function screen(name) {
   assert.strictEqual(body.dataset.screen, name);
-  for (const id of ["lock", "login", "accounts", "desktop"]) {
+  for (const id of ["lock", "login", "accounts", "desktop", "saver"]) {
     assert.strictEqual(nodes[id].hidden, id !== name);
   }
 }
@@ -79,6 +87,52 @@ assert.strictEqual(nodes.zone.getAttribute("aria-invalid"), "true");
 nodes.defaults.fire("click");
 assert.strictEqual(nodes.quality.value, "low");
 assert.strictEqual(nodes.zone.getAttribute("aria-invalid"), undefined);
+assert.strictEqual(nodes["preview-saver"].disabled, true);
+nodes["clock-position"].value = "top-right";
+nodes.settings.fire("input");
+assert.strictEqual(nodes["clock-block"].dataset.position, "top-right");
+assert.strictEqual(nodes["clock-block"].hidden, false);
+nodes["clock-position"].value = "wander";
+nodes.settings.fire("input");
+elapsed = 15000;
+tick();
+assert.strictEqual(nodes["clock-block"].dataset.position, "top-left");
+nodes["clock-position"].value = "random";
+nodes.settings.fire("input");
+const lastPosition = nodes["clock-block"].dataset.position;
+elapsed = 30000;
+tick();
+assert.notStrictEqual(nodes["clock-block"].dataset.position, lastPosition);
+reducedMotion.matches = true;
+const pausedPosition = nodes["clock-block"].dataset.position;
+elapsed = 45000;
+tick();
+assert.strictEqual(nodes["clock-block"].dataset.position, pausedPosition);
+
+nodes["saver-mode"].value = "clock";
+nodes["saver-delay"].value = "15";
+nodes.settings.fire("input");
+elapsed = 59999;
+tick();
+screen("login");
+elapsed = 60000;
+tick();
+screen("saver");
+assert.strictEqual(nodes["clock-block"].hidden, false);
+let prevented = false;
+document.fire("keydown", {key: "Enter", preventDefault() { prevented = true; }});
+assert(prevented);
+screen("lock");
+nodes["saver-mode"].value = "black";
+nodes.settings.fire("input");
+document.fire("pointermove", {clientX: 10, clientY: 10});
+nodes["preview-saver"].fire("click");
+screen("saver");
+assert.strictEqual(nodes["clock-block"].hidden, true);
+document.fire("pointermove", {clientX: 12, clientY: 12});
+screen("saver");
+document.fire("pointermove", {clientX: 25, clientY: 10});
+screen("lock");
 assert(/form-action 'none'/.test(html));
 assert(!/<form\b|type="password"|https?:\/\//i.test(html));
-console.log("PASS: view transitions, guest choice, keyboard, touch, clock, fallback and credential-free markup");
+console.log("PASS: view transitions, guest choice, keyboard, touch, clock positions and motion, idle saver and wake, fallback and credential-free markup");
