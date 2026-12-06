@@ -11,7 +11,7 @@ project:
 
 git:
   branch: codex/gpu-detect
-  last_commit: d1f6824
+  last_commit: c7984f9
   last_checkpoint: CHECKPOINT-0034
 
 environment:
