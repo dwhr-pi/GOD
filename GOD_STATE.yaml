@@ -11,8 +11,9 @@ project:
 
 git:
   branch: codex/gpu-detect
-  last_commit: 6477c7d
-  last_checkpoint: CHECKPOINT-0034
+  # Geprüfter Ausgangscommit des Checkpoints.
+  last_commit: 96ed444
+  last_checkpoint: CHECKPOINT-0035
 
 environment:
   host_os: Windows 10
@@ -372,7 +373,14 @@ phase_12_components:
     status: PASS
     matrix_doc: docs/standards/POSIX_COMPLIANCE_MATRIX.md
 
-next_step: "Phase 13 – Post-Release Monitoring, Community Feedback & Optional Assembler Edition (REQ-0170)"
+alpha_apollo_closeout:
+  windows_unittest: {status: PASS, total: 184}
+  ubuntu_wsl_unittest: {status: FAIL, total: 184, failures: 4}
+  iso_build_and_boot: NOT TESTED
+  physical_installation: NOT TESTED
+  assembler_binary_execution: NOT TESTED
+
+next_step: "Vier Hardware-Erkennungstests unter Ubuntu WSL untersuchen und reproduzierbar beheben, danach Release-ISO in einer isolierten VM verifizieren."
 assembler_edition:
   status: FOUNDATION_IMPLEMENTED
   unit_tests: PASS

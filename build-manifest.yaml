@@ -583,6 +583,13 @@ components:
   UPDATE_LOGIC: Update script from repository.
   TESTS: tests.test_asm_toolchain PASS (Toolchain check, POSIX syscall tables, Entry & Exit validation).
   SECURITY_INFO: Direct hardware register access isolated from main reference system.
+alpha_apollo_verification:
+  evidence: docs/development/STEP-0031-alpha-apollo-closeout.md
+  windows_unittest: PASS
+  ubuntu_wsl_unittest: FAIL
+  iso_build_and_boot: NOT TESTED
+  physical_installation: NOT TESTED
+  assembler_binary_execution: NOT TESTED
 install_modes:
 - default
 

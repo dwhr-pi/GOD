@@ -110,3 +110,11 @@ Nächster Schritt: Phase 13 – Post-Release Monitoring, Community Feedback & Op
 
 Details in [STEP-0028](../development/STEP-0028-release-engineering-and-reproducible-iso.md), [STEP-0029](../development/STEP-0029-final-production-release.md).
 
+
+### Alpha Apollo – überprüfter Abschlussstand (2026-12-06)
+
+Windows: 184/184 Unit-Tests PASS. Ubuntu unter WSL: 180/184 PASS,
+vier Hardware-Erkennungstests FAIL. ISO-Erstellung und -Boot,
+Installation auf realer Hardware und Assembler-Binärausführung sind
+NOT TESTED. Die Release-Freigabe bleibt offen. Details stehen in
+[CHECKPOINT-0035](docs/checkpoints/CHECKPOINT-0035.md).
