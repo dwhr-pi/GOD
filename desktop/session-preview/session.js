@@ -8,6 +8,8 @@ const focusTarget = {lock: "open", login: "demo", accounts: "return-login", desk
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let mediaUrl = null;
 let startY = null;
+const remoteRendering = new URLSearchParams(location.search).get("render") === "rdp";
+const defaultQuality = remoteRendering ? "low" : "medium";
 
 function show(name, focus = true) {
   body.dataset.screen = name;
@@ -103,30 +105,38 @@ function initWater() {
     uniform vec2 size;
     uniform float t;
     float wave(vec2 p) {
-      return sin(p.x*1.6+p.y*1.9+t*.62)*.42
-           + sin(p.x*2.9-p.y*2.1-t*.54)*.27
-           + sin(p.x*.9+p.y*4.4+t*.81)*.20
-           + sin(p.x*7.7+p.y*5.2-t*.94)*.09
-           + sin(p.x*10.4-p.y*8.6+t*.67)*.04;
+      // Interference of broad, curved swells and smaller surface ripples.
+      vec2 warp=vec2(sin(p.y*.38+p.x*.25+t*.22),sin(p.x*.53-p.y*.31+t*.17));
+      vec2 q=p+warp*.63;
+      float swell=sin(dot(q,vec2(.72,1.43))+t*.72)*.52
+                 +sin(dot(q,vec2(-.81,1.12))-t*.57)*.34
+                 +sin(dot(q,vec2(1.48,1.67))+t*.44)*.19;
+      float ripples=sin(dot(q,vec2(2.4,-3.9))+t*.89)*.09
+                   +sin(dot(q,vec2(5.1,3.8))-t*.93)*.055
+                   +sin(dot(q,vec2(-7.3,5.3))+t*1.12)*.024;
+      return swell+ripples;
     }
     void main() {
       vec2 uv=gl_FragCoord.xy/size;
-      float depth=1./max(.15,1.08-uv.y);
-      vec2 p=vec2((uv.x-.5)*size.x/size.y*depth*5.,depth*4.);
+      float distanceToWater=1./(1.16-uv.y);
+      vec2 p=vec2((uv.x-.5)*size.x/size.y*distanceToWater*5.,distanceToWater*4.);
       float h=wave(p);
-      vec2 slope=vec2(wave(p+vec2(.045,0.))-h,wave(p+vec2(0.,.045))-h)/.045;
-      vec3 n=normalize(vec3(-slope.x*.34,1.,-slope.y*.32));
-      vec3 v=normalize(vec3((.5-uv.x)*.46,.51-uv.y*.35,-1.));
+      float stepSize=mix(.035,.14,smoothstep(.57,1.,uv.y));
+      vec2 slope=vec2(wave(p+vec2(stepSize,0.))-h,wave(p+vec2(0.,stepSize))-h)/stepSize;
+      vec3 n=normalize(vec3(-slope.x*.32,1.,-slope.y*.29));
+      vec3 v=normalize(vec3((.5-uv.x)*.58,.48-uv.y*.33,-1.));
       vec3 r=reflect(-v,n);
-      float streak=clamp(1.-abs(r.x-.31)*1.48-abs(r.y-.32)*1.12,0.,1.);
-      float warm=pow(streak,9.)*exp(-pow((uv.x-.66)*2.65,2.));
-      float sheen=pow(max(0.,1.-dot(n,v)),2.8);
-      vec3 water=mix(vec3(.025,.027,.049),vec3(.11,.085,.17),sheen);
-      water+=vec3(.12,.10,.19)*max(0.,h*.47+slope.y*.09+.06);
-      water+=warm*vec3(1.,.51,.15)+pow(warm,3.)*vec3(.39,.28,.16);
-      vec3 haze=mix(vec3(.12,.095,.15),vec3(.26,.17,.13),uv.x);
-      water=mix(water,haze,smoothstep(.70,1.,uv.y)*.71);
-      water*=.92-.26*pow(abs(uv.x-.5)*1.65,2.);
+      vec3 sunset=normalize(vec3(.28,.28,1.));
+      float mirror=max(0.,dot(r,sunset));
+      float path=exp(-pow((uv.x-.66)*2.65,2.));
+      float warm=(pow(mirror,24.)*.20+pow(mirror,100.)*1.35)*path;
+      float fresnel=.035+.965*pow(1.-clamp(dot(n,v),0.,1.),5.);
+      vec3 water=mix(vec3(.018,.021,.037),vec3(.17,.133,.244),fresnel);
+      water+=vec3(.095,.086,.14)*max(0.,h*.43+slope.y*.12+.10);
+      water+=warm*vec3(1.,.51,.13)+pow(min(warm,1.),2.)*vec3(.3,.27,.15);
+      vec3 haze=mix(vec3(.094,.071,.133),vec3(.20,.13,.105),uv.x);
+      water=mix(water,haze,smoothstep(.66,1.,uv.y)*.96);
+      water*=.96-.28*pow(abs(uv.x-.5)*1.6,2.);
       gl_FragColor=vec4(water,1.);
     }`;
   function shader(type, source) {
@@ -165,7 +175,7 @@ function initWater() {
     const low = quality === "low";
     const scale = low ? .45 : .75;
     const width = Math.max(1, Math.min(1200, Math.round(canvas.clientWidth * scale)));
-    const height = Math.max(1, Math.round(width * canvas.clientHeight / Math.max(1, canvas.clientWidth)));
+    const height = Math.max(1, Math.min(900, Math.round(width * canvas.clientHeight / Math.max(1, canvas.clientWidth))));
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
@@ -204,7 +214,7 @@ byId("settings").addEventListener("input", applyOptions);
 byId("media").addEventListener("change", loadMedia);
 byId("defaults").addEventListener("click", () => {
   for (const [id, value] of Object.entries({
-    quality: "medium", locale: "de-DE", zone: "", "clock-size": "100",
+    quality: defaultQuality, locale: "de-DE", zone: "", "clock-size": "100",
     "clock-position": "bottom", blur: "16", density: "52", media: "",
   })) byId(id).value = value;
   clearMedia();
@@ -236,6 +246,7 @@ document.addEventListener("visibilitychange", () => {
   else applyOptions();
 });
 window.addEventListener("pagehide", clearMedia);
+byId("quality").value = defaultQuality;
 show("lock", false);
 applyOptions();
 setInterval(clock, 1000);

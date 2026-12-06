@@ -95,3 +95,11 @@ Touch, Zeitdarstellung, fehlendes WebGL sowie Markup ohne Form oder
 Kennwortfeld. Er nutzt einen simulierten DOM. Im echten Browser wurden
 Sperransicht, Anmeldung, Benutzerwechsel, Desktop und Rückkehr per Klick
 durchlaufen. Hardware- und System-Authentifizierungstests sind offen.
+
+## Vorschau in einer Remotesitzung
+
+Das [RDP-Profil](http://127.0.0.1:8765/?render=rdp) startet in der
+energiesparenden Stufe. Die Wellen kombinieren größere, unregelmäßige
+Wellenzüge mit feineren Rippen. Die Goldreflexion folgt der lokalen
+Oberflächenneigung. Für xRDP mit einer eigenen Xorg-Sitzung siehe
+[Einrichtung und Upgrade-Abnahme](XRDP.md).

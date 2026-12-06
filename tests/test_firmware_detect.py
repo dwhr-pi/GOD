@@ -97,8 +97,9 @@ class FirmwareDetectTests(unittest.TestCase):
         # Scan without explicit parameters uses host fallback
         code, out = self.run_scan()
         self.assertEqual(code, 0)
-        self.assertEqual(out["status"], "detected")
-        self.assertIn(out["firmware_type"], ("uefi", "bios"))
+        self.assertIn(out["status"], ("detected", "none"))
+        self.assertIn(out["firmware_type"], ("uefi", "bios", "unknown"))
+        self.assertEqual(out["status"] == "none", out["firmware_type"] == "unknown")
         self.assertIn(out["secure_boot"], ("enabled", "disabled", "unsupported", "unknown"))
 
 

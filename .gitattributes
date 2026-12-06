@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# systemd units and their Linux staging scripts must remain LF on Windows.
+server/systemd/* text eol=lf

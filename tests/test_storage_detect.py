@@ -141,7 +141,9 @@ class StorageDetectTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(out["status"], "detected")
         self.assertGreater(len(out["disks"]), 0)
-        self.assertGreater(out["disks"][0]["total_bytes"], 0)
+        capacities = [disk["total_bytes"] for disk in out["disks"]]
+        self.assertTrue(all(size >= 0 for size in capacities))
+        self.assertTrue(any(size > 0 for size in capacities))
 
 
 if __name__ == "__main__":

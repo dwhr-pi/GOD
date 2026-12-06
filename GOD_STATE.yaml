@@ -10,10 +10,10 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/liquid-black-gold
+  branch: codex/xrdp-wsl
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: c4f0720
-  last_checkpoint: CHECKPOINT-0036
+  last_commit: 9bf4098
+  last_checkpoint: CHECKPOINT-0037
 
 environment:
   host_os: Windows 10
@@ -388,7 +388,14 @@ alpha_apollo_closeout:
   physical_installation: NOT TESTED
   assembler_binary_execution: NOT TESTED
 
-next_step: "Vier Hardware-Erkennungstests unter Ubuntu WSL untersuchen und reproduzierbar beheben, danach Release-ISO in einer isolierten VM verifizieren."
+xrdp_wsl_followup:
+  ubuntu_wsl_unittest: {status: PASS, total: 185}
+  windows_unittest: {status: PASS, passed: 184, skipped: 1}
+  xrdp_boot_staging: PASS
+  xrdp_upgrade_and_login: NOT TESTED
+  liquid_rdp_browser_preview: PASS
+
+next_step: "xRDP-Upgrade, Boot und Anmeldung vor lokaler Anmeldung in einer isolierten Linux-VM prüfen, danach Release-ISO verifizieren."
 assembler_edition:
   status: FOUNDATION_IMPLEMENTED
   unit_tests: PASS

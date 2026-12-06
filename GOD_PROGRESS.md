@@ -125,3 +125,11 @@ Separates Theme und Browser-Vorschau für Sperransicht, Anmeldung und
 Benutzerwechsel umgesetzt. Zustandswechsel und Theme-Paket getestet.
 Systemintegration, Mehrmonitor-Sicherheit und Zielplattformtests offen.
 Siehe [CHECKPOINT-0036](docs/checkpoints/CHECKPOINT-0036.md).
+
+### xRDP, Wasser und WSL (2026-12-07)
+
+Alle vier gemeldeten WSL-Testfehler behoben. Ubuntu WSL 185/185 PASS,
+Windows 184 PASS und ein systemd-Test übersprungen. xRDP-Boot-Target
+im temporären Systembaum geprüft, echtes Upgrade und RDP-Anmeldung offen.
+Die Wasser-Vorschau enthält überarbeitete Wellen und ein RDP-Renderprofil.
+Siehe [CHECKPOINT-0037](docs/checkpoints/CHECKPOINT-0037.md).

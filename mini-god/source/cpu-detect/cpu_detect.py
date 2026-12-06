@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 import platform
-import sys
 from pathlib import Path
 
 
@@ -150,16 +149,25 @@ def scan_cpu(cpuinfo_path=None, sysfs_cpu_path=None, sysfs_node_path=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cpuinfo", type=Path, default=Path("/proc/cpuinfo"), help="Path to /proc/cpuinfo")
-    parser.add_argument("--sysfs-cpu", type=Path, default=Path("/sys/devices/system/cpu"), help="Path to sysfs cpu root")
-    parser.add_argument("--sysfs-node", type=Path, default=Path("/sys/devices/system/node"), help="Path to sysfs NUMA root")
+    parser.add_argument("--cpuinfo", type=Path, help="Path to /proc/cpuinfo or a fixture")
+    parser.add_argument("--sysfs-cpu", type=Path, help="Path to sysfs cpu root")
+    parser.add_argument("--sysfs-node", type=Path, help="Path to sysfs NUMA root")
     args = parser.parse_args()
 
-    # If default paths don't exist on host, only treat as parameter if explicitly provided in argv
-    explicit_args = " ".join(sys.argv)
-    cpuinfo = args.cpuinfo if ("--cpuinfo" in explicit_args or args.cpuinfo.exists()) else None
-    sysfs_cpu = args.sysfs_cpu if ("--sysfs-cpu" in explicit_args or args.sysfs_cpu.exists()) else None
-    sysfs_node = args.sysfs_node if ("--sysfs-node" in explicit_args or args.sysfs_node.exists()) else None
+    cpuinfo = args.cpuinfo
+    sysfs_cpu = args.sysfs_cpu
+    sysfs_node = args.sysfs_node
+    # Explicit cpuinfo inputs must not be mixed with host topology.
+    if cpuinfo is None:
+        default_cpuinfo = Path("/proc/cpuinfo")
+        if default_cpuinfo.is_file():
+            cpuinfo = default_cpuinfo
+        default_cpu = Path("/sys/devices/system/cpu")
+        default_node = Path("/sys/devices/system/node")
+        if sysfs_cpu is None and default_cpu.is_dir():
+            sysfs_cpu = default_cpu
+        if sysfs_node is None and default_node.is_dir():
+            sysfs_node = default_node
 
     result = scan_cpu(cpuinfo, sysfs_cpu, sysfs_node)
     print(json.dumps(result, indent=2))

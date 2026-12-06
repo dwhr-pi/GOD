@@ -1,0 +1,8 @@
+# SOURCE BUILD: opt-in GOD boot dependency for distribution-packaged xRDP.
+[Unit]
+Description=GOD remote desktop at system boot
+Wants=xrdp.service xrdp-sesman.service
+After=xrdp.service xrdp-sesman.service
+
+[Install]
+WantedBy=multi-user.target

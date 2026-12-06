@@ -595,6 +595,17 @@ components:
   TESTS: "Preview transitions, theme package and Windows unit tests PASS."
   SECURITY_INFO: Demonstration only. No credential collection or OS integration.
 
+- MODULE-ID: GOD-xRDP-Boot
+  VERSION: 0.1.0
+  DESCRIPTION: Opt-in systemd boot target for xRDP and the Xorg session manager.
+  PROVENANCE: SOURCE BUILD
+  LICENSE: GPL-3.0
+  SOURCECODE: server/systemd/god-xrdp.target
+  DEPENDENCIES: [systemd, xrdp, xorgxrdp]
+  DEPENDENCY_PROVENANCE: DISTRIBUTION PACKAGE
+  INSTALL_LOGIC: Stage using server/systemd/enable-xrdp-boot.sh.
+  TESTS: "Offline target enablement and vendor unit replacement PASS. Live upgrade and login NOT TESTED."
+
 alpha_apollo_verification:
   evidence: docs/development/STEP-0031-alpha-apollo-closeout.md
   windows_unittest: PASS

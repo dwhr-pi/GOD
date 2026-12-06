@@ -5,6 +5,7 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const {URLSearchParams} = require("url");
 const root = path.join(__dirname, "../desktop/session-preview");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
@@ -41,7 +42,10 @@ const document = Object.assign(element(), {
   querySelector: () => main,
   querySelectorAll: () => [guest],
 });
-const sandbox = {document, window: element(), matchMedia: element, setInterval() {}};
+const sandbox = {
+  document, window: element(), matchMedia: element, setInterval() {},
+  URLSearchParams, location: {search: "?render=rdp"},
+};
 vm.runInNewContext(fs.readFileSync(path.join(root, "session.js"), "utf8"), sandbox);
 
 function screen(name) {
@@ -51,6 +55,7 @@ function screen(name) {
   }
 }
 screen("lock");
+assert.strictEqual(nodes.quality.value, "low");
 assert(/^\d{2}:\d{2}$/.test(nodes.clock.textContent));
 assert.strictEqual(nodes.water.style.visibility, "hidden");
 document.fire("keydown", {key: "Enter", target: {closest: () => false}});
@@ -72,6 +77,7 @@ nodes.zone.value = "Invalid/Test";
 nodes.settings.fire("input");
 assert.strictEqual(nodes.zone.getAttribute("aria-invalid"), "true");
 nodes.defaults.fire("click");
+assert.strictEqual(nodes.quality.value, "low");
 assert.strictEqual(nodes.zone.getAttribute("aria-invalid"), undefined);
 assert(/form-action 'none'/.test(html));
 assert(!/<form\b|type="password"|https?:\/\//i.test(html));
