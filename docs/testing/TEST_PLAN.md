@@ -46,3 +46,11 @@ Deinstallation · Wiederinstallation · Offline · Persistenz · Dokumentation.
 Für jeden Lauf Umgebung, Version, Prüfmaterial und Ergebnis erfassen. Zustände
 nach AGENTS.md verwenden. Ein Unit-Test ist kein Ersatz für einen VM- oder
 Gerätenachweis.
+
+### Verbindliche Vorprüfung vor Hardwaremigration
+
+`python -B -m unittest tests.test_migration_preflight -v` prüft synthetische
+Nachweise. Backup-Kette, Schlüssel, Signatur, tatsächlicher Restore, Zielstart,
+Aktivierung und Quellerhalt bei einem ausgeführten Abbruch brauchen eigene
+Integrationstests nach §62 der
+[Backup- und Migrationsspezifikation](../requirements/BACKUP_MIGRATION_SPEC.md).

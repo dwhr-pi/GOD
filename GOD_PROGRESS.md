@@ -168,3 +168,9 @@ Schlicht bleibt Standard. Symbolleiste mit Suche, Rechner, Notizen und Infoberei
 ### Isolierte APT-Quellenprüfung
 
 Signierter lokaler Paketindex und Abhängigkeitsauflösung in Ubuntu WSL geprüft. Paketdateien und VM-Staging offen. Siehe [CHECKPOINT-0044](docs/checkpoints/CHECKPOINT-0044.md).
+
+### Verbindliche Sicherung und Migration
+
+Spezifikation §§40–67, aktualisierte Architektur und lesender Vorprüfungsprototyp.
+Fünf gezielte Tests mit synthetischen Nachweisen PASS.
+Siehe [CHECKPOINT-0045](docs/checkpoints/CHECKPOINT-0045.md).

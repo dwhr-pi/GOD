@@ -180,3 +180,36 @@ Paketen oder fehlerhaftem Plan folgt `BLOCKED` und Exitcode 1.
 `python3 -m unittest tests.test_apt_staging -v` erzeugt einen temporären
 signierten Testspiegel. Die Tests verwenden echte APT- und GnuPG-Werkzeuge,
 synthetische Indexeinträge und keine externen Paketserver.
+
+## Verbindlicher Migrationsvertrag
+
+Die [Ergänzung §§40–67](../requirements/BACKUP_MIGRATION_SPEC.md) spezifiziert
+Sicherungsarten, Schutzregeln, Lizenzinventar und grafischen sowie
+textbasierten Assistenten. Referenzwerkzeuge der Spezifikation sind Kandidaten.
+Ihre Herkunft, Lizenz und Eignung werden vor der jeweiligen Integration geprüft.
+
+Der Assistent zeigt Quelle, Ziel, Architekturen, Sicherungsnachweise,
+Speicherbedarf, Treiberlücken, Anwendungen, Lizenzstatus, benötigte
+Wiederherstellungsschlüssel und Risiken. Vor einer Schreibfreigabe zeichnet
+er eine ausdrückliche Bestätigung für den konkreten Plan auf. Bei einer
+Planänderung sind Nachweise und Bestätigung erneut zu prüfen. Das Ziel bleibt
+bis zum Abschluss isoliert. Bei Abbruch bleibt die Quelle erhalten.
+
+Der persönliche Systempass bewahrt Funktionswünsche auch dann, wenn ein
+Zielgerät sie nicht ausführen kann. Das Ziel installiert seine eigenen
+kompatiblen Programme. Der Systempass führt nur Referenzen auf Geheimnisse.
+Recovery muss offline nutzbar sein. Öffentliche Images schließen private
+Profile, Backups, Lizenzdaten und Zugangsdaten aus. Private Recovery-Images
+werden separat verschlüsselt verwaltet.
+
+### Isolierter Vorprüfungsprototyp
+
+`migration.preflight.assess_migration` bewertet synthetische Quell-, Ziel-
+und Backup-Nachweise und liefert Gründe für eine Sperre. Geprüft werden
+Quellzuordnung, unabhängiges integritätsgeprüftes Backup, Zielkompatibilität,
+Kapazität, erforderlicher Wiederherstellungsschlüssel und bei Architekturwechsel
+ein integritätsgeprüftes Migrationspaket mit Wiederherstellungstest.
+Ein leeres Ergebnis erlaubt die weitere Prüfung des Plans. Der Prototyp
+übernimmt Nachweise aus dem Aufrufer und verifiziert selbst weder Geräte,
+Signaturen, Schlüssel noch Sicherungsinhalte. Er ist mit keinem schreibenden
+Ablauf verbunden. Herkunft SOURCE BUILD.

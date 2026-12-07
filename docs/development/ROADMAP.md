@@ -91,3 +91,19 @@ oder iPXE in einer isolierten VM starten. Heimserver, NAS und HTTPS-Quelle
 auf einem VPS als getrennte Bereitstellungsvarianten prüfen. Für Geräte
 ohne autorisierten Netzwerkstart die Client-Anbindung untersuchen.
 [IDEA-0010](../ideas/IDEA-0010-network-boot.md)
+
+### Abnahmefolge für Backup, Lizenz und Migration
+
+1. Lesende Vorprüfung mit synthetischen Nachweisen, ohne Ausführung.
+2. Lokales verschlüsseltes Dateibackup und Restore in temporäre Ziele. Danach
+   inkrementelle Ketten, beschädigte und fehlende Teile, Schlüsselverlust,
+   Abbruch, Rollback und Offline-Recovery prüfen.
+3. Lizenzinventar, Hardwarebindung und Übertragbarkeit mit Testdaten. Offizielle
+   Herstelleradapter erst nach Prüfung und separater Freigabe erproben.
+4. Signiertes Migrationspaket und Systempass mit Ziel-Paketauflösung. Restore von
+   Daten und Profilen in getrennte x86-64- und ARM64-VMs, anschließend
+   gerätespezifische Nachweise auf freigegebener Hardware.
+5. Text- und Grafikassistent mit gemeinsamer Vorprüfung und expliziter Freigabe.
+   Danach Integration in Recovery und Image Studio sowie zusätzliche Speichermedien.
+
+[Verbindliche Spezifikation](../requirements/BACKUP_MIGRATION_SPEC.md)

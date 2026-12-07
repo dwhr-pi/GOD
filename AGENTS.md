@@ -92,3 +92,19 @@ Die nächste Phase erst nach Freigabe oder `GOD CONTINUE` beginnen.
   über getrennte, verschlüsselte Speicher und autorisierte Herstellerverfahren
   verwalten. Boot und Recovery hängen nicht von einer Aktivierung ab.
 - Die Erweiterungsphasen und Abnahmen stehen in der [Roadmap](docs/development/ROADMAP.md).
+
+## 11. Backup, Lizenzierung und Migration
+
+Schreibende Hardwaremigration setzt ein unabhängiges integritätsgeprüftes
+Backup voraus. Bei Architekturwechsel ist zusätzlich ein integritätsgeprüftes
+Migrationspaket mit getestetem Restore erforderlich. Vor Ausführung den
+konkreten Quell-/Zielplan prüfen und ausdrücklich bestätigen lassen. Die
+Quelle bleibt erhalten. Prototypen und Aktivierungstests verwenden synthetische
+Daten und isolierte Ziele.
+
+GOD-Kern und Offline-Recovery bleiben ohne Hardwareaktivierung nutzbar.
+Fremdlizenzen nur über offiziell zulässige Verfahren reaktivieren. Keine
+Klartextschlüssel, Weitergabe privater Schlüssel an KI-Dienste, Umgehung von
+Schutzmechanismen oder Änderungen an TPM und Secure Boot als Teil der Migration.
+Öffentliche Images sind von privaten verschlüsselten Wiederherstellungsimages
+zu trennen.

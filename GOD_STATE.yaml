@@ -13,7 +13,7 @@ git:
   branch: codex/migration-preflight
   # Geprüfter Ausgangscommit des Checkpoints.
   last_commit: 2f2d459
-  last_checkpoint: CHECKPOINT-0044
+  last_checkpoint: CHECKPOINT-0045
 
 environment:
   host_os: Windows 10

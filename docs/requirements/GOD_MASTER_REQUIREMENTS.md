@@ -130,3 +130,5 @@ Status: `IDEA` · `PROPOSED` · `ANALYZING` · `PLANNED` · `IN DEVELOPMENT` ·
 - **REQ-0185** ULAM, verschlüsseltes Inventar, offizielle Aktivierung und Behandlung hardwaregebundener Schlüssel (§§44–49). — PROPOSED
 - **REQ-0186** Versioniertes UMP und optionaler UPSP über Architekturen und Geräteklassen hinweg (§§50–53, 56, 58). — PROPOSED
 - **REQ-0187** Referenzprojekte, bestehendes KI-Setup, Roadmap und verifizierbare Abnahmestufen (§§33–39, 57–58). — IN DEVELOPMENT
+
+- **REQ-0188** Verbindliche Vorprüfung und ausdrückliche Bestätigung eines konkreten Migrationsplans, grafischer und textbasierter Assistent, Quellerhalt und Offline-Recovery (§§59–67). — PROTOTYP (lesende Vorprüfung).

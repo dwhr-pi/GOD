@@ -657,3 +657,10 @@ runtime_bundle:
   orchestrator: dist/mini-god-runtime/mini_god_runner.py
   vm_launcher: dist/launch_qemu_test.sh
 
+
+migration_preflight:
+  status: PROTOTYPE
+  provenance: SOURCE BUILD
+  source: migration/preflight.py
+  tests: tests/test_migration_preflight.py
+  runtime_integration: NOT_TESTED
