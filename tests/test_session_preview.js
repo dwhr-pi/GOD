@@ -38,10 +38,15 @@ guest.dataset.account = "Gastvorschau";
 const body = element();
 const filesApp = Object.assign(element(), {dataset: {app: "files"}});
 const systemApp = Object.assign(element(), {dataset: {app: "system"}});
+const notesApp = Object.assign(element(), {dataset: {app: "notes"}, textContent: "Notizen"});
+filesApp.textContent = "Dateien";
+systemApp.textContent = "System";
 const documents = Object.assign(element(), {dataset: {folder: "documents"}});
 nodes.desktop.querySelectorAll = (selector) => selector === "[data-folder]"
   ? [documents] : [filesApp, systemApp];
 nodes["start-menu"].querySelector = () => filesApp;
+nodes["start-menu"].querySelectorAll = () => [filesApp, systemApp, notesApp];
+nodes["notification-panel"].hidden = true;
 nodes.settings.querySelector = () => nodes.settings;
 nodes["file-list"].replaceChildren = function (...items) { this.children = items; };
 const main = element();
@@ -62,6 +67,10 @@ const sandbox = {
   document, window: element(), matchMedia: () => reducedMotion,
   setInterval(callback) { tick = callback; },
   Date: PreviewDate, URLSearchParams, location: {search: "?render=rdp"},
+  localStorage: {
+    getItem() { return this.value; },
+    setItem(key, value) { this.value = value; },
+  },
 };
 vm.runInNewContext(fs.readFileSync(path.join(root, "session.js"), "utf8"), sandbox);
 
@@ -86,6 +95,25 @@ assert.strictEqual(nodes.account.textContent, "Gastvorschau");
 nodes.demo.fire("click");
 screen("desktop");
 assert.strictEqual(nodes["desktop-account"].textContent, "Gastvorschau");
+assert.strictEqual(body.dataset.taskbar, "simple");
+nodes["taskbar-style"].value = "expanded";
+nodes["taskbar-style"].fire("change");
+assert.strictEqual(body.dataset.taskbar, "expanded");
+assert.strictEqual(sandbox.localStorage.value, "expanded");
+nodes["task-search"].fire("click");
+nodes["app-search"].value = "notiz";
+nodes["app-search"].fire("input");
+assert.strictEqual(filesApp.hidden, true);
+assert.strictEqual(notesApp.hidden, false);
+nodes["task-notifications"].fire("click");
+assert.strictEqual(nodes["notification-panel"].hidden, false);
+assert.strictEqual(nodes["start-menu"].hidden, true);
+assert.strictEqual(filesApp.hidden, false);
+nodes["number-first"].valueAsNumber = 12;
+nodes["number-second"].valueAsNumber = 3;
+nodes.calculation.value = "divide";
+nodes.calculate.fire("click");
+assert.strictEqual(nodes.result.textContent, "4");
 assert.strictEqual(nodes["task-clock"].textContent, nodes.clock.textContent);
 nodes.start.fire("click");
 assert.strictEqual(nodes.start.getAttribute("aria-expanded"), "true");

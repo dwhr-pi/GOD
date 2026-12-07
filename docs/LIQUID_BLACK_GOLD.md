@@ -131,3 +131,18 @@ Das Systemfenster zeigt Theme und aktuelles Demo-Profil. **Anzeige**
 öffnet die gemeinsame Konfiguration für Hintergrund, Uhr und Schoner.
 Die Taskleiste zeigt die Uhr und führt über **Sperren** zurück zur
 Sperransicht. Dateinamen und Profile in den Fenstern sind Beispieldaten.
+
+## Taskleisten-Stile
+
+Unter **Anzeige → Taskleiste** bleibt **Schlicht** die Standardansicht.
+**Mit Programmsymbolen** zeigt links Start, Suche und angeheftete Vorschau-Apps.
+Rechts stehen Anzeigesprache, Uhr, Datum, Benachrichtigungen, **Sperren**
+und **Arbeitsfläche anzeigen**. Auf engen Ansichten werden Sprache und
+Datum ausgeblendet und die Programmsymbole bleiben horizontal erreichbar.
+Die Auswahl wird lokal im Browser gespeichert. Eine [Direktvorschau](http://127.0.0.1:8765/?screen=desktop&taskbar=expanded)
+öffnet die Symbolleiste für den aktuellen Seitenaufruf.
+
+Dateien und System bleiben über beide Ansichten erreichbar. Notizen und
+Rechner sind interaktive Demo-Apps der Symbolleiste. Die Notiz bleibt
+bis zum Neuladen im Tab. Die Programmsuche filtert die Vorschau-Apps,
+und der Benachrichtigungsbereich zeigt einen eigenen Vorschauzustand.

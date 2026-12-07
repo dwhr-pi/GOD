@@ -160,3 +160,7 @@ Vierter Schoner in Liquid Black Gold. JavaScript-Test PASS. [CHECKPOINT-0041](do
 ### GOD-Arbeitsfläche
 
 Bedienbarer Browser-Desktop mit Startmenü, Taskleiste und Demo-Fenster. Siehe [CHECKPOINT-0042](docs/checkpoints/CHECKPOINT-0042.md).
+
+### Zwei Taskleisten-Stile
+
+Schlicht bleibt Standard. Symbolleiste mit Suche, Rechner, Notizen und Infobereich als Alternative. Siehe [CHECKPOINT-0043](docs/checkpoints/CHECKPOINT-0043.md).

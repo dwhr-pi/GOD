@@ -77,24 +77,52 @@
             </dl>
             <button id="system-display">Anzeige einstellen</button>
           </div>
+          <div id="notes-content" class="system-view" hidden>
+            <label for="notes">Notiz für diese Vorschau</label>
+            <textarea id="notes" rows="6" placeholder="Notiz eingeben"></textarea>
+          </div>
+          <div id="calculator-content" class="system-view" hidden>
+            <div class="calculator-fields">
+              <label>Erste Zahl <input id="number-first" type="number" step="any"></label>
+              <label>Rechenart <select id="calculation"><option value="add">+</option><option value="subtract">−</option><option value="multiply">×</option><option value="divide">÷</option></select></label>
+              <label>Zweite Zahl <input id="number-second" type="number" step="any"></label>
+            </div>
+            <button id="calculate">Berechnen</button>
+            <output id="result" aria-live="polite"></output>
+          </div>
         </section>
       </div>
 
       <nav class="taskbar" aria-label="Taskleiste">
         <button id="start" class="start-button" aria-expanded="false" aria-controls="start-menu"><span aria-hidden="true">◈</span> Start</button>
+        <button id="task-search" class="task-icon expanded-only" aria-label="Programme suchen" title="Programme suchen" aria-controls="start-menu"><span aria-hidden="true">⌕</span></button>
         <div class="task-apps">
-          <button type="button" data-app="files" aria-pressed="true">Dateien</button>
-          <button type="button" data-app="system" aria-pressed="false">System</button>
+          <button type="button" data-app="files" aria-label="Dateien" title="Dateien" aria-pressed="true"><span class="expanded-only task-glyph" aria-hidden="true">▰</span><span class="simple-only">Dateien</span></button>
+          <button type="button" data-app="system" aria-label="System" title="System" aria-pressed="false"><span class="expanded-only task-glyph" aria-hidden="true">⚙</span><span class="simple-only">System</span></button>
+          <button type="button" data-app="notes" class="expanded-only task-icon" aria-label="Notizen" title="Notizen" aria-pressed="false"><span aria-hidden="true">▤</span></button>
+          <button type="button" data-app="calculator" class="expanded-only task-icon" aria-label="Rechner" title="Rechner" aria-pressed="false"><span aria-hidden="true">▦</span></button>
         </div>
         <div class="task-status">
-          <time id="task-clock" aria-label="Uhrzeit"></time>
+          <span id="task-language" class="expanded-only" title="Anzeigesprache">DE</span>
+          <div class="task-date-time"><time id="task-clock" aria-label="Uhrzeit"></time><span id="task-date" class="expanded-only"></span></div>
+          <button id="task-notifications" class="expanded-only task-icon" aria-label="Benachrichtigungen" title="Benachrichtigungen" aria-expanded="false" aria-controls="notification-panel"><span aria-hidden="true">▱</span></button>
           <button id="relock" aria-label="Desktop sperren">Sperren</button>
+          <button id="show-desktop" class="expanded-only task-icon" aria-label="Arbeitsfläche anzeigen" title="Arbeitsfläche anzeigen"><span aria-hidden="true">▯</span></button>
         </div>
       </nav>
+      <aside id="notification-panel" aria-label="Benachrichtigungen" hidden>
+        <strong>Benachrichtigungen</strong>
+        <p>Keine neuen Benachrichtigungen.</p>
+      </aside>
       <nav id="start-menu" class="start-menu" aria-label="Startmenü" hidden>
+        <label class="expanded-only" for="app-search">Programme suchen</label>
+        <input id="app-search" class="expanded-only" type="search" placeholder="Name eingeben" autocomplete="off">
         <button type="button" data-app="files">Dateien öffnen</button>
         <button type="button" data-app="system">System öffnen</button>
+        <button type="button" data-app="notes" class="expanded-only">Notizen</button>
+        <button type="button" data-app="calculator" class="expanded-only">Rechner</button>
         <button id="start-display">Anzeige einstellen</button>
+        <output id="search-message" class="expanded-only" aria-live="polite" hidden>Keine Programme gefunden.</output>
       </nav>
     </section>
     <section id="saver" aria-label="Bildschirmschoner" hidden>
@@ -105,6 +133,7 @@
     <details id="settings">
       <summary>Anzeige</summary>
       <div class="options">
+        <label>Taskleiste <select id="taskbar-style"><option value="simple">Schlicht</option><option value="expanded">Mit Programmsymbolen</option></select></label>
         <label>Hintergrund <select id="quality"><option value="medium">Animiert</option><option value="low">Energiesparend</option><option value="static">Statisch</option></select></label>
         <label>Lokales Bild oder Video <input id="media" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm"></label>
         <label>Sprache <select id="locale"><option value="de-DE">Deutsch</option><option value="en-GB">Englisch</option></select></label>

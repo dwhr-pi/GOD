@@ -78,6 +78,7 @@ function tick() {
 
 function show(name, focus = true) {
   setStartMenu(false);
+  setNotifications(false);
   if (name === "desktop") byId("desktop-account").textContent = byId("account").textContent;
   body.dataset.screen = name;
   for (const screen of screens) byId(screen).hidden = screen !== name;
@@ -99,6 +100,10 @@ function clock() {
     byId("clock").dateTime = now.toISOString();
     byId("task-clock").textContent = byId("clock").textContent;
     byId("task-clock").dateTime = byId("clock").dateTime;
+    byId("task-date").textContent = new Intl.DateTimeFormat(locale, {
+      timeZone, day: "2-digit", month: "2-digit", year: "numeric",
+    }).format(now);
+    byId("task-language").textContent = locale.split("-")[0].toUpperCase();
     byId("date").textContent = new Intl.DateTimeFormat(locale, {
       timeZone, weekday: "long", day: "numeric", month: "long",
     }).format(now);
@@ -124,6 +129,7 @@ function applyOptions() {
   body.style.setProperty("--blur", byId("blur").value + "px");
   body.style.setProperty("--density", byId("density").value / 100);
   body.style.setProperty("--clock-scale", byId("clock-size").value / 100);
+  body.dataset.taskbar = byId("taskbar-style").value;
   byId("clock-interval").disabled = !["wander", "random"].includes(byId("clock-position").value);
   const saverEnabled = byId("saver-mode").value !== "off";
   byId("saver-delay").disabled = !saverEnabled;
@@ -281,11 +287,43 @@ const folders = {
   documents: ["Dokumente", ["Willkommen.txt", "GOD-Roadmap.md"]],
   pictures: ["Bilder", ["Liquid Black Gold.jpg", "Apollo-Wallpaper.png"]],
 };
+const desktopApps = {files: "Dateien", system: "System", notes: "Notizen", calculator: "Rechner"};
 let currentApp = "files";
+const taskbarKey = "god-preview-taskbar";
+
+function taskbarPreference(value) {
+  try {
+    if (value) localStorage.setItem(taskbarKey, value);
+    return localStorage.getItem(taskbarKey);
+  } catch (error) {
+    return null;
+  }
+}
+
+function updateAppSearch() {
+  const term = byId("app-search").value.trim().toLocaleLowerCase("de");
+  let found = false;
+  for (const button of byId("start-menu").querySelectorAll("button")) {
+    button.hidden = !button.textContent.toLocaleLowerCase("de").includes(term);
+    found = found || !button.hidden;
+  }
+  byId("search-message").hidden = found;
+}
+
+function setNotifications(open) {
+  byId("notification-panel").hidden = !open;
+  byId("task-notifications").setAttribute("aria-expanded", String(open));
+}
 
 function setStartMenu(open) {
   byId("start-menu").hidden = !open;
   byId("start").setAttribute("aria-expanded", String(open));
+  byId("task-search").setAttribute("aria-expanded", String(open));
+  if (open) setNotifications(false);
+  else if (byId("app-search").value) {
+    byId("app-search").value = "";
+    updateAppSearch();
+  }
 }
 
 function showFolder(folder) {
@@ -312,9 +350,8 @@ function updateDesktopWindow(visible) {
 
 function openDesktopApp(app) {
   currentApp = app;
-  byId("window-title").textContent = app === "files" ? "Dateien" : "System";
-  byId("files-content").hidden = app !== "files";
-  byId("system-content").hidden = app !== "system";
+  byId("window-title").textContent = desktopApps[app];
+  for (const name of Object.keys(desktopApps)) byId(name + "-content").hidden = name !== app;
   setStartMenu(false);
   updateDesktopWindow(true);
   byId("minimize-window").focus();
@@ -325,12 +362,44 @@ byId("start").addEventListener("click", () => {
   setStartMenu(open);
   if (open) byId("start-menu").querySelector("button").focus();
 });
+byId("task-search").addEventListener("click", () => {
+  setStartMenu(true);
+  byId("app-search").focus();
+});
+byId("app-search").addEventListener("input", updateAppSearch);
+byId("task-notifications").addEventListener("click", () => {
+  const open = byId("notification-panel").hidden;
+  setStartMenu(false);
+  setNotifications(open);
+});
+byId("show-desktop").addEventListener("click", () => updateDesktopWindow(false));
+byId("taskbar-style").addEventListener("change", () => {
+  taskbarPreference(byId("taskbar-style").value);
+  setStartMenu(false);
+  setNotifications(false);
+  applyOptions();
+});
+byId("calculate").addEventListener("click", () => {
+  const left = byId("number-first").valueAsNumber;
+  const right = byId("number-second").valueAsNumber;
+  const operation = byId("calculation").value;
+  const operations = {add: () => left + right, subtract: () => left - right,
+    multiply: () => left * right, divide: () => left / right};
+  let message = "Bitte zwei Zahlen eingeben.";
+  if (Number.isFinite(left) && Number.isFinite(right)) {
+    const result = operations[operation]();
+    message = operation === "divide" && right === 0 ? "Division durch null ist nicht definiert."
+      : Number.isFinite(result) ? String(result) : "Ergebnis außerhalb des Zahlenbereichs.";
+  }
+  byId("result").textContent = message;
+});
 byId("desktop").addEventListener("click", (event) => {
   const app = event.target.closest("[data-app]");
   const folder = event.target.closest("[data-folder]");
   if (app) openDesktopApp(app.dataset.app);
   else if (folder) showFolder(folder.dataset.folder);
-  else if (!event.target.closest("#start, #start-menu")) setStartMenu(false);
+  else if (!event.target.closest("#start, #start-menu, #task-search")) setStartMenu(false);
+  if (!event.target.closest("#task-notifications, #notification-panel")) setNotifications(false);
 });
 byId("minimize-window").addEventListener("click", () => {
   updateDesktopWindow(false);
@@ -382,11 +451,12 @@ document.addEventListener("pointerdown", () => { lastActivity = Date.now(); }, {
 byId("media").addEventListener("change", loadMedia);
 byId("defaults").addEventListener("click", () => {
   for (const [id, value] of Object.entries({
-    quality: defaultQuality, locale: "de-DE", zone: "", "clock-size": "100",
+    "taskbar-style": "simple", quality: defaultQuality, locale: "de-DE", zone: "", "clock-size": "100",
     "clock-position": "bottom-left", "clock-interval": "15",
     "saver-mode": "off", "saver-delay": "60", blur: "16", density: "52", media: "",
   })) byId(id).value = value;
   clearMedia();
+  taskbarPreference("simple");
   byId("message").textContent = "";
   applyOptions();
 });
@@ -428,6 +498,8 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pagehide", clearMedia);
 byId("quality").value = defaultQuality;
+const selectedTaskbar = previewOptions.get("taskbar") || taskbarPreference();
+byId("taskbar-style").value = selectedTaskbar === "expanded" ? "expanded" : "simple";
 show(previewOptions.get("screen") === "desktop" ? "desktop" : "lock", false);
 setInterval(tick, 1000);
 initWater();

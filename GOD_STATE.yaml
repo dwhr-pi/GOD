@@ -10,10 +10,10 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/desktop-workspace-preview
+  branch: codex/desktop-taskbar
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: d02498a
-  last_checkpoint: CHECKPOINT-0042
+  last_commit: 1946c5e
+  last_checkpoint: CHECKPOINT-0043
 
 environment:
   host_os: Windows 10
@@ -380,6 +380,7 @@ liquid_black_gold:
   configurable_clock_and_saver: PASS
   water_clock_saver: PASS
   interactive_desktop_workspace: PASS
+  taskbar_style_selection: PASS
   test_theme_package: PASS
   native_authentication: NOT TESTED
   secure_multiple_monitors: NOT TESTED
