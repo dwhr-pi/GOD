@@ -107,3 +107,9 @@ ohne autorisierten Netzwerkstart die Client-Anbindung untersuchen.
    Danach Integration in Recovery und Image Studio sowie zusätzliche Speichermedien.
 
 [Verbindliche Spezifikation](../requirements/BACKUP_MIGRATION_SPEC.md)
+
+### Auswählbare Startanzeige
+
+Stiller Start, einmaliger Diagnosestart und separat wählbares flüchtiges
+Bootprotokoll gehören zur Boot- und Recovery-Planung.
+[IDEA-0011](../ideas/IDEA-0011-quiet-boot.md)
