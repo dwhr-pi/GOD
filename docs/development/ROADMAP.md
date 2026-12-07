@@ -67,3 +67,12 @@ Für Phase 17 ist ein opt-in VPN-Test für Online-Paketabrufe vorgesehen.
 Prüfungen umfassen DNS, IPv4, IPv6 und Abrufstopp bei Tunnelausfall.
 HTTPS, APT-Signaturen und der lokale Offline-Spiegel bleiben Teil des
 Beschaffungswegs. [IDEA-0007](../ideas/IDEA-0007-vpn-package-transport.md)
+
+### TVs, Konsolen und Mikrocontroller
+
+Nach dem BSP-Fundament in Phase 14 einen separat gebauten ESP32-Firmware-Port
+mit externem Datenspeicher prüfen. In Phase 15 TV-Oberfläche mit D-Pad und
+HDMI-Box für ältere Geräte vorbereiten. Konsolen bleiben eine
+Machbarkeitsprüfung über dokumentierte Herstellerwege. Ein eigener
+Bootloader ist nur für ausdrücklich vorgesehene Geräte mit geeigneter
+Bootkette eingeplant. [IDEA-0008](../ideas/IDEA-0008-tv-console-esp32.md)

@@ -14,7 +14,9 @@ Die Windows- und Ubuntu-WSL-Unit-Tests geben keine Hardwarefreigabe.
 | Weitere SBCs | Orange Pi, Banana Pi, ROCK Pi/Radxa, ODROID, Pine64, Jetson. ARMv7, ARMv8/v9 oder AArch64 nach Board | BSP, DTB, Firmware und passendes Disk-Image | Geplant. SoCs von Broadcom, Rockchip, Allwinner, Amlogic, Qualcomm, MediaTek, Samsung, NVIDIA und NXP einzeln bewerten. |
 | ARM-Notebooks und mobile Geräte | ARM64-Notebooks, Convertibles, Smartphones, Tablets, Handhelds | Zielabhängige Bootkette. Zulässige Entsperrung und Treiber sind Voraussetzung. | Geplant. GPU, Kamera, Audio, Touch, Mobilfunk und Suspend auf realer Hardware testen. |
 | RISC-V | RV64 zunächst als optionaler Kandidat | QEMU-Maschinenprofil und später BSP | Assembler-Quellen vorhanden, kein System-Boot belegt. |
-| Mikrocontroller | Raspberry Pi Pico und vergleichbare Geräte | Eigenes Firmware-Artefakt | Außerhalb des Linux-Images. Separat planen. |
+| Fernseher | Android TV / Google TV, ältere Smart-TVs und HDMI-Displays | App oder externer HDMI-GOD-Client | Geplant. Fernbedienung, Auflösung und Rendering am Ziel prüfen. |
+| Spielekonsolen | PlayStation und weitere Konsolen je Generation | Herstellerfreigegebene App-Entwicklung; nativer Boot nur bei belegter Bootkette | Machbarkeit offen. Keine Konsole freigegeben. |
+| Mikrocontroller | ESP32-Familie und Raspberry Pi Pico je Board | Eigenes Firmware-Artefakt. ESP32 zunächst mit ESP-IDF, externer Datenspeicher optional | Geplant. Flash, RAM, PSRAM und Wiederherstellung pro Board prüfen. |
 
 ## Beleg pro konkretem Gerät
 
