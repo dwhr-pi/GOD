@@ -39,7 +39,7 @@ abgelegt. Zielsystemfreigaben bleiben getrennt von Entwicklungsmeilensteinen.
 | Phase | Ergebnis und Abnahme | Stand |
 | --- | --- | --- |
 | 1 | Bestandsaufnahme, Machbarkeitsanalyse und Hardware-Kompatibilitätsmatrix | Dokumentiert |
-| 2 | Minimal Core und Feature-Planer mit Paket-, Quell- und Konfliktprüfung | Lesender Planer getestet, Paket-Staging offen |
+| 2 | Minimal Core und Feature-Planer mit Paket-, Quell- und Konfliktprüfung | Lesender Planer und signierte Indexsimulation getestet, Paketdateien und VM offen |
 | 3 | Sitzungsverwaltung, GODy und Headless-Wechsel mit Wiederanlauf | Offen |
 | 4 | Persönliche Konfiguration und portabler Systempass | Offen |
 | 5 | Hardwareprofile, BSP, Treiber und Firmware-Metadaten | Offen |
@@ -57,6 +57,6 @@ abgelegt. Zielsystemfreigaben bleiben getrennt von Entwicklungsmeilensteinen.
 | 17 | Hardware-, Sicherheits-, Upgrade- und Release-Abnahme | Offen |
 
 Phase 2 hat einen **lesenden Feature-Planer** für Minimal Core und
-Headless. Als Nächstes folgt die isolierte Paket- und Quellenprüfung. xRDP-Upgrade und ISO-Boot bleiben offene Abnahmeprüfungen des
+Headless. Die isolierte APT-Indexprüfung ist getestet. Paketdateien und Installations-Staging bleiben offen. xRDP-Upgrade und ISO-Boot bleiben offene Abnahmeprüfungen des
 Referenzsystems. [Architektur](../architecture/UNIVERSAL_SYSTEM.md) ·
 [Hardwarematrix](../testing/UNIVERSAL_HARDWARE_MATRIX.md)

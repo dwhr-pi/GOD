@@ -164,3 +164,7 @@ Bedienbarer Browser-Desktop mit Startmenü, Taskleiste und Demo-Fenster. Siehe [
 ### Zwei Taskleisten-Stile
 
 Schlicht bleibt Standard. Symbolleiste mit Suche, Rechner, Notizen und Infobereich als Alternative. Siehe [CHECKPOINT-0043](docs/checkpoints/CHECKPOINT-0043.md).
+
+### Isolierte APT-Quellenprüfung
+
+Signierter lokaler Paketindex und Abhängigkeitsauflösung in Ubuntu WSL geprüft. Paketdateien und VM-Staging offen. Siehe [CHECKPOINT-0044](docs/checkpoints/CHECKPOINT-0044.md).

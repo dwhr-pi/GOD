@@ -147,3 +147,36 @@ bereitgestellten Inventar. Paketversionen, Signaturen, ABI und die transitiven
 APT-Abhängigkeiten werden erst in einem späteren Staging-Schritt geprüft.
 Der Planer ruft keine Paketverwaltung auf und führt keine Installation,
 Dienstaktivierung oder Änderung an der Modulregistrierung aus.
+
+## Isolierte APT-Quellenprüfung
+
+Der Paketplan kann unter Linux oder Ubuntu WSL gegen einen **lokalen,
+signierten APT-Spiegel** geprüft werden. Der Spiegel benötigt die
+Indexstruktur für den gewählten Codename und die Zielarchitektur. Der
+Archivschlüssel muss aus einer separat verifizierten Quelle stammen.
+
+```sh
+python3 -B -m modules.feature_planner headless --distribution debian --architecture amd64 > god-plan.json
+python3 -B -m modules.apt_staging god-plan.json --mirror /pfad/zum/spiegel --keyring /pfad/zum/debian-archiv.gpg --codename bookworm
+```
+
+Der Adapter verwendet einen temporären Paketlisten- und Cache-Baum mit
+leerer dpkg-Statusdatei. Pro Aufruf ist genau eine lokale Quelle erlaubt.
+APT kontrolliert die Signatur und Prüfsummen der Paketindizes. Anschließend
+prüft der Adapter Herkunft, Codename, Komponente und Zielarchitektur.
+Bei DietPi wird in dieser Stufe ausschließlich die Debian-Basis betrachtet.
+Der Solver führt eine Installation im Simulationsmodus ohne Empfehlungen
+durch. Ausgabe sind aufgelöste Paketnamen, Versionen und Architekturen.
+Die Simulation liest keinen installierten Paketbestand des Hosts.
+
+`STAGED` bestätigt nur diesen Plan gegen den lokalen, mit dem angegebenen
+Schlüssel authentifizierten Index. Paketdateien, Maintainer-Skripte,
+Installierbarkeit auf einem Zielsystem und ABI-Kompatibilität werden hier
+noch nicht geprüft. Bei ungültiger Signatur, falscher Quelle, fehlenden
+Paketen oder fehlerhaftem Plan folgt `BLOCKED` und Exitcode 1.
+[APT-Archivsignaturen](https://manpages.debian.org/trixie/apt/apt-secure.8.en.html) ·
+[APT-Quellkonfiguration](https://manpages.debian.org/unstable/apt/sources.list.5.en.html)
+
+`python3 -m unittest tests.test_apt_staging -v` erzeugt einen temporären
+signierten Testspiegel. Die Tests verwenden echte APT- und GnuPG-Werkzeuge,
+synthetische Indexeinträge und keine externen Paketserver.

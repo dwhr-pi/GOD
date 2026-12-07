@@ -10,10 +10,10 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/desktop-taskbar
+  branch: codex/isolated-apt-staging
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: 1946c5e
-  last_checkpoint: CHECKPOINT-0043
+  last_commit: 1c5375b
+  last_checkpoint: CHECKPOINT-0044
 
 environment:
   host_os: Windows 10
@@ -401,7 +401,8 @@ xrdp_wsl_followup:
 
 universal_platform:
   phase: 2
-  status: READ_ONLY_PLANNER_TESTED
+  status: APT_INDEX_SIMULATION_TESTED
+  apt_signed_fixture_simulation: PASS
   feature_planner: {status: PASS, profiles: [minimal-core, headless]}
   feature_planner_windows_unittest: {status: PASS, passed: 189, skipped: 1}
   feature_planner_ubuntu_wsl_unittest: {status: PASS, passed: 190}
@@ -413,7 +414,7 @@ universal_platform:
   target_boot_and_migration: NOT TESTED
   open_reference_checks: [xrdp_upgrade_and_login, release_iso_boot]
 
-next_step: "Universelle Plattform Phase 2: Paket- und Quellenprüfung mit isoliertem APT-Staging vorbereiten."
+next_step: "Universelle Plattform Phase 2: Paketdateien und Hashes prüfen, danach Installations-Staging in isolierter VM testen."
 assembler_edition:
   status: FOUNDATION_IMPLEMENTED
   unit_tests: PASS

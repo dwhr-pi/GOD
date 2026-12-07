@@ -616,6 +616,16 @@ feature_planner:
   profiles: [minimal-core, headless]
   test: PASS
 
+apt_staging:
+  module_id: APT-Staging
+  version: 0.1.0
+  provenance: SOURCE BUILD
+  source: modules/apt_staging.py
+  dependencies: [apt, gpgv]
+  dependency_provenance: DISTRIBUTION PACKAGE
+  mode: signed_local_index_simulation
+  test: PASS
+
 universal_platform_design:
   status: PLANNED
   provenance: SOURCE BUILD

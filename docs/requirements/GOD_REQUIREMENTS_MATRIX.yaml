@@ -71,8 +71,8 @@ requirements:
   - id: REQ-0181
     origin: "Erweiterungsauftrag §§1, 4–10, 27–32"
     design: "docs/architecture/UNIVERSAL_SYSTEM.md"
-    implementation: "modules/feature_planner.py (read-only profiles)"
-    test: "tests.test_feature_planner PASS for planner"
+    implementation: "modules/feature_planner.py (read-only profiles), modules/apt_staging.py (signed local index simulation)"
+    test: "tests.test_feature_planner and tests.test_apt_staging PASS under Ubuntu WSL"
     decision: -
     status: IN_DEVELOPMENT
 
