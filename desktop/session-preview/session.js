@@ -4,11 +4,12 @@
 const byId = (id) => document.getElementById(id);
 const body = document.body;
 const screens = ["lock", "login", "accounts", "desktop", "saver"];
-const focusTarget = {lock: "open", login: "demo", accounts: "return-login", desktop: "relock", saver: "wake"};
+const focusTarget = {lock: "open", login: "demo", accounts: "return-login", desktop: "start", saver: "wake"};
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let mediaUrl = null;
 let startY = null;
-const remoteRendering = new URLSearchParams(location.search).get("render") === "rdp";
+const previewOptions = new URLSearchParams(location.search);
+const remoteRendering = previewOptions.get("render") === "rdp";
 const defaultQuality = remoteRendering ? "low" : "medium";
 const corners = ["bottom-left", "top-left", "top-right", "bottom-right"];
 let clockMode;
@@ -76,6 +77,8 @@ function tick() {
 }
 
 function show(name, focus = true) {
+  setStartMenu(false);
+  if (name === "desktop") byId("desktop-account").textContent = byId("account").textContent;
   body.dataset.screen = name;
   for (const screen of screens) byId(screen).hidden = screen !== name;
   byId("clock-block").hidden = !(name === "lock" || name === "login" ||
@@ -94,6 +97,8 @@ function clock() {
       timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23",
     }).format(now);
     byId("clock").dateTime = now.toISOString();
+    byId("task-clock").textContent = byId("clock").textContent;
+    byId("task-clock").dateTime = byId("clock").dateTime;
     byId("date").textContent = new Intl.DateTimeFormat(locale, {
       timeZone, weekday: "long", day: "numeric", month: "long",
     }).format(now);
@@ -271,6 +276,79 @@ function initWater() {
   draw();
 }
 
+const folders = {
+  home: ["Persönlich", ["Dokumente", "Bilder", "GOD-Projekte"]],
+  documents: ["Dokumente", ["Willkommen.txt", "GOD-Roadmap.md"]],
+  pictures: ["Bilder", ["Liquid Black Gold.jpg", "Apollo-Wallpaper.png"]],
+};
+let currentApp = "files";
+
+function setStartMenu(open) {
+  byId("start-menu").hidden = !open;
+  byId("start").setAttribute("aria-expanded", String(open));
+}
+
+function showFolder(folder) {
+  const [title, names] = folders[folder];
+  byId("folder-title").textContent = title;
+  const items = names.map((name) => {
+    const item = document.createElement("li");
+    item.textContent = name;
+    return item;
+  });
+  byId("file-list").replaceChildren(...items);
+  for (const button of byId("desktop").querySelectorAll("[data-folder]")) {
+    if (button.dataset.folder === folder) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  }
+}
+
+function updateDesktopWindow(visible) {
+  byId("desktop-window").hidden = !visible;
+  for (const button of byId("desktop").querySelectorAll(".task-apps [data-app]")) {
+    button.setAttribute("aria-pressed", String(visible && button.dataset.app === currentApp));
+  }
+}
+
+function openDesktopApp(app) {
+  currentApp = app;
+  byId("window-title").textContent = app === "files" ? "Dateien" : "System";
+  byId("files-content").hidden = app !== "files";
+  byId("system-content").hidden = app !== "system";
+  setStartMenu(false);
+  updateDesktopWindow(true);
+  byId("minimize-window").focus();
+}
+
+byId("start").addEventListener("click", () => {
+  const open = byId("start-menu").hidden;
+  setStartMenu(open);
+  if (open) byId("start-menu").querySelector("button").focus();
+});
+byId("desktop").addEventListener("click", (event) => {
+  const app = event.target.closest("[data-app]");
+  const folder = event.target.closest("[data-folder]");
+  if (app) openDesktopApp(app.dataset.app);
+  else if (folder) showFolder(folder.dataset.folder);
+  else if (!event.target.closest("#start, #start-menu")) setStartMenu(false);
+});
+byId("minimize-window").addEventListener("click", () => {
+  updateDesktopWindow(false);
+  byId("start").focus();
+});
+byId("close-window").addEventListener("click", () => {
+  if (currentApp === "files") showFolder("home");
+  updateDesktopWindow(false);
+  byId("start").focus();
+});
+for (const id of ["desktop-display", "system-display", "start-display"]) {
+  byId(id).addEventListener("click", () => {
+    setStartMenu(false);
+    byId("settings").open = true;
+    byId("settings").querySelector("summary").focus();
+  });
+}
+
 for (const [id, screen] of Object.entries({
   open: "login", switch: "accounts", "return-login": "login",
   "return-lock": "lock", demo: "desktop", relock: "lock",
@@ -324,6 +402,11 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     return;
   }
+  if (event.key === "Escape" && body.dataset.screen === "desktop" && !byId("start-menu").hidden) {
+    setStartMenu(false);
+    byId("start").focus();
+    return;
+  }
   if (event.repeat || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest("button, a, input, select, details") || event.key.length !== 1 && event.key !== "Enter") return;
   if (body.dataset.screen === "lock") show("login");
@@ -345,6 +428,6 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pagehide", clearMedia);
 byId("quality").value = defaultQuality;
-show("lock", false);
+show(previewOptions.get("screen") === "desktop" ? "desktop" : "lock", false);
 setInterval(tick, 1000);
 initWater();

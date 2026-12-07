@@ -36,10 +36,19 @@ nodes.video.hidden = true;
 const guest = element();
 guest.dataset.account = "Gastvorschau";
 const body = element();
+const filesApp = Object.assign(element(), {dataset: {app: "files"}});
+const systemApp = Object.assign(element(), {dataset: {app: "system"}});
+const documents = Object.assign(element(), {dataset: {folder: "documents"}});
+nodes.desktop.querySelectorAll = (selector) => selector === "[data-folder]"
+  ? [documents] : [filesApp, systemApp];
+nodes["start-menu"].querySelector = () => filesApp;
+nodes.settings.querySelector = () => nodes.settings;
+nodes["file-list"].replaceChildren = function (...items) { this.children = items; };
 const main = element();
 const document = Object.assign(element(), {
   body,
   getElementById: (id) => nodes[id],
+  createElement: element,
   querySelector: () => main,
   querySelectorAll: () => [guest],
 });
@@ -76,6 +85,29 @@ screen("login");
 assert.strictEqual(nodes.account.textContent, "Gastvorschau");
 nodes.demo.fire("click");
 screen("desktop");
+assert.strictEqual(nodes["desktop-account"].textContent, "Gastvorschau");
+assert.strictEqual(nodes["task-clock"].textContent, nodes.clock.textContent);
+nodes.start.fire("click");
+assert.strictEqual(nodes.start.getAttribute("aria-expanded"), "true");
+function clickDesktop(selector, target) {
+  nodes.desktop.fire("click", {target: {closest: (value) => value === selector ? target : null}});
+}
+clickDesktop("[data-app]", systemApp);
+assert.strictEqual(nodes["start-menu"].hidden, true);
+assert.strictEqual(nodes["window-title"].textContent, "System");
+assert.strictEqual(systemApp.getAttribute("aria-pressed"), "true");
+nodes["minimize-window"].fire("click");
+assert.strictEqual(nodes["desktop-window"].hidden, true);
+clickDesktop("[data-app]", filesApp);
+clickDesktop("[data-folder]", documents);
+assert.strictEqual(nodes["folder-title"].textContent, "Dokumente");
+assert.strictEqual(nodes["file-list"].children[0].textContent, "Willkommen.txt");
+nodes["close-window"].fire("click");
+assert.strictEqual(nodes["desktop-window"].hidden, true);
+assert.strictEqual(nodes["folder-title"].textContent, "Persönlich");
+nodes["desktop-display"].fire("click");
+assert.strictEqual(nodes.settings.open, true);
+nodes.settings.open = false;
 nodes.relock.fire("click");
 screen("lock");
 main.fire("touchstart", {changedTouches: [{clientY: 120}]});

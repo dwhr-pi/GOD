@@ -25,7 +25,7 @@
       <h1 id="account">GOD Demo</h1>
       <p>Vorschau der Systemanmeldung</p>
       <div class="credential" aria-hidden="true">Passwort oder PIN <span>••••••</span></div>
-      <button id="demo" class="primary">Anmeldeablauf ansehen</button>
+      <button id="demo" class="primary">Desktop öffnen</button>
       <button id="switch">Benutzer wechseln</button>
       <button id="return-lock">Zur Sperransicht</button>
     </section>
@@ -35,9 +35,67 @@
       <button data-account="Gastvorschau">Gastvorschau</button>
       <button id="return-login">Zur Anmeldung</button>
     </section>
-    <section id="desktop" class="panel" aria-labelledby="desktop-title" hidden>
-      <h1 id="desktop-title">Desktop-Vorschau</h1>
-      <button id="relock" class="primary">Sperransicht öffnen</button>
+    <section id="desktop" aria-label="GOD Desktop" hidden>
+      <div class="workspace">
+        <aside class="desktop-shortcuts" aria-labelledby="apps-title">
+          <h1 id="apps-title">Arbeitsfläche</h1>
+          <div class="shortcut-group">
+            <button type="button" data-app="files"><span class="app-icon folder" aria-hidden="true">▰</span>Dateien</button>
+            <button type="button" data-app="system"><span class="app-icon" aria-hidden="true">⚙</span>System</button>
+            <button type="button" id="desktop-display"><span class="app-icon" aria-hidden="true">◈</span>Anzeige</button>
+          </div>
+        </aside>
+
+        <section id="desktop-window" class="desktop-window" aria-labelledby="window-title">
+          <div class="window-titlebar">
+            <h2 id="window-title">Dateien</h2>
+            <div class="window-actions">
+              <button id="minimize-window" aria-label="Fenster minimieren">−</button>
+              <button id="close-window" aria-label="Fenster schließen">×</button>
+            </div>
+          </div>
+          <div id="files-content" class="file-view">
+            <nav aria-label="Beispielordner">
+              <button type="button" data-folder="home" aria-current="true">Persönlich</button>
+              <button type="button" data-folder="documents">Dokumente</button>
+              <button type="button" data-folder="pictures">Bilder</button>
+            </nav>
+            <div class="file-main">
+              <div class="file-heading"><h3 id="folder-title">Persönlich</h3><span>Beispieldaten</span></div>
+              <ul id="file-list">
+                <li><span aria-hidden="true">▰</span> Dokumente</li>
+                <li><span aria-hidden="true">▰</span> Bilder</li>
+                <li><span aria-hidden="true">◇</span> GOD-Projekte</li>
+              </ul>
+            </div>
+          </div>
+          <div id="system-content" class="system-view" hidden>
+            <dl>
+              <div><dt>Oberfläche</dt><dd>GOD Desktop</dd></div>
+              <div><dt>Design</dt><dd>Liquid Black Gold</dd></div>
+              <div><dt>Sitzung</dt><dd id="desktop-account">GOD Demo</dd></div>
+            </dl>
+            <button id="system-display">Anzeige einstellen</button>
+          </div>
+        </section>
+      </div>
+
+      <nav class="taskbar" aria-label="Taskleiste">
+        <button id="start" class="start-button" aria-expanded="false" aria-controls="start-menu"><span aria-hidden="true">◈</span> Start</button>
+        <div class="task-apps">
+          <button type="button" data-app="files" aria-pressed="true">Dateien</button>
+          <button type="button" data-app="system" aria-pressed="false">System</button>
+        </div>
+        <div class="task-status">
+          <time id="task-clock" aria-label="Uhrzeit"></time>
+          <button id="relock" aria-label="Desktop sperren">Sperren</button>
+        </div>
+      </nav>
+      <nav id="start-menu" class="start-menu" aria-label="Startmenü" hidden>
+        <button type="button" data-app="files">Dateien öffnen</button>
+        <button type="button" data-app="system">System öffnen</button>
+        <button id="start-display">Anzeige einstellen</button>
+      </nav>
     </section>
     <section id="saver" aria-label="Bildschirmschoner" hidden>
       <button id="wake">Bildschirmschoner beenden</button>

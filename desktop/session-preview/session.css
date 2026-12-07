@@ -78,3 +78,76 @@ summary { justify-self: end; padding: .45rem .85rem; border: 1px solid #ffe2a04b
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Desktop workspace */
+body[data-screen="desktop"] main { display: block; padding: 0; }
+body[data-screen="desktop"] header { z-index: 1; pointer-events: none; }
+body[data-screen="desktop"] footer { bottom: 5.3rem; z-index: 3; }
+body[data-screen="desktop"] .shade { opacity: .48; }
+#desktop { min-height: 100dvh; padding: 6rem clamp(1rem, 5vw, 4rem) 7rem; }
+.workspace { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 41rem); gap: clamp(1rem, 5vw, 5rem); align-items: start; }
+.desktop-shortcuts h1 { font-size: .82rem; letter-spacing: .08em; color: #e4d8c5; margin: 0 0 .65rem; }
+.shortcut-group {
+  display: grid; gap: .35rem; padding: .5rem;
+  background: #121319b8; border: 1px solid #ffe2a035; border-radius: .9rem;
+  backdrop-filter: blur(12px);
+}
+.shortcut-group button { display: flex; align-items: center; gap: .65rem; text-align: left; background: transparent; border-color: transparent; }
+.shortcut-group button:hover { border-color: #ffe2a060; background: #ffe2a012; }
+.app-icon { color: #ffce75; width: 1.5rem; text-align: center; font-size: 1.2rem; }
+.desktop-window {
+  background: #121319ee; border: 1px solid #ffe2a050; border-radius: 1rem;
+  box-shadow: 0 1.5rem 5rem #0008; overflow: hidden; min-height: 19rem;
+  backdrop-filter: blur(18px);
+}
+.window-titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .55rem .65rem .55rem 1rem; border-bottom: 1px solid #ffe2a02b;
+  background: #242630b0;
+}
+.window-titlebar h2 { font-size: .9rem; margin: 0; }
+.window-actions { display: flex; gap: .35rem; }
+.window-actions button { min-width: 2rem; padding: .12rem .45rem; }
+.file-view { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; }
+.file-view nav { display: grid; align-content: start; gap: .3rem; padding: .8rem .55rem; background: #08090c66; }
+.file-view nav button { text-align: start; border-color: transparent; background: transparent; }
+.file-view nav button[aria-current="true"] { border-color: #ffe2a048; color: #ffe2a0; background: #ffe2a014; }
+.file-main, .system-view { padding: clamp(.85rem, 3vw, 1.65rem); }
+.file-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem; }
+.file-heading h3 { margin: 0; font-size: 1.15rem; }
+.file-heading span { font-size: .75rem; color: #cbbba3; }
+#file-list { list-style: none; margin: .65rem 0 0; padding: 0; }
+#file-list li { padding: .65rem 0; border-bottom: 1px solid #ffe2a01f; }
+#file-list li span { color: #ffbe45; margin-right: .55rem; }
+.system-view dl { margin: 0 0 1rem; }
+.system-view dl div { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid #ffe2a01f; }
+.system-view dt { color: #d7ccbc; }
+.system-view dd { margin: 0; }
+.taskbar {
+  position: fixed; z-index: 2; inset: auto clamp(.6rem, 3vw, 2rem) .8rem;
+  display: flex; align-items: center; gap: .45rem; padding: .45rem;
+  border: 1px solid #ffe2a04b; border-radius: .9rem; background: #121319ee;
+  box-shadow: 0 .5rem 2rem #0007; backdrop-filter: blur(18px);
+}
+.taskbar button { padding: .4rem .65rem; white-space: nowrap; }
+.start-button { font-weight: 650; color: #ffe2a0; }
+.task-apps, .task-status { display: flex; align-items: center; gap: .35rem; }
+.task-apps button[aria-pressed="true"] { border-bottom-color: #ffbe45; color: #ffe2a0; }
+.task-status { margin-left: auto; }
+#task-clock { padding-inline: .5rem; font-variant-numeric: tabular-nums; }
+.start-menu {
+  display: grid; gap: .4rem; position: fixed; z-index: 3;
+  left: clamp(.6rem, 3vw, 2rem); bottom: 4.65rem; width: min(16rem, calc(100vw - 1.2rem));
+  padding: .7rem; border: 1px solid #ffe2a04b; border-radius: .85rem;
+  background: #121319f5; box-shadow: 0 1rem 2rem #0008;
+}
+.start-menu button { text-align: start; }
+@media (max-width: 620px) {
+  .workspace { grid-template-columns: 1fr; gap: 1rem; }
+  .shortcut-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shortcut-group button { justify-content: center; gap: .2rem; padding-inline: .25rem; }
+  .file-view { grid-template-columns: 1fr; }
+  .file-view nav { display: flex; flex-wrap: wrap; }
+  .taskbar { gap: .25rem; }
+  .taskbar button, #task-clock { padding-inline: .38rem; font-size: .82rem; }
+}

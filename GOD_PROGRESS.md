@@ -156,3 +156,7 @@ Signatur- und ABI-Prüfung folgen. Siehe [CHECKPOINT-0040](docs/checkpoints/CHEC
 ### Wasser mit Uhr
 
 Vierter Schoner in Liquid Black Gold. JavaScript-Test PASS. [CHECKPOINT-0041](docs/checkpoints/CHECKPOINT-0041.md).
+
+### GOD-Arbeitsfläche
+
+Bedienbarer Browser-Desktop mit Startmenü, Taskleiste und Demo-Fenster. Siehe [CHECKPOINT-0042](docs/checkpoints/CHECKPOINT-0042.md).

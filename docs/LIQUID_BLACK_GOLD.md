@@ -120,3 +120,14 @@ sofort. Solange die Anzeigeoptionen geöffnet sind, startet sie nicht
 automatisch. Eine Taste, ein Klick oder eine deutliche Zeigerbewegung
 führt zurück zur Sperransicht der Vorschau. Die Optionen gelten bis zum
 Neuladen der Seite. Das Verhalten ist von der System-Sperre getrennt.
+
+## Arbeitsfläche nach der Demo-Anmeldung
+
+Wähle in der Anmeldeansicht **Desktop öffnen** oder öffne die
+[Arbeitsfläche direkt](http://127.0.0.1:8765/?screen=desktop).
+Das Startmenü und die Taskleiste öffnen **Dateien** oder **System**
+in einem Glasfenster. In Dateien lassen sich Beispielordner auswählen.
+Das Systemfenster zeigt Theme und aktuelles Demo-Profil. **Anzeige**
+öffnet die gemeinsame Konfiguration für Hintergrund, Uhr und Schoner.
+Die Taskleiste zeigt die Uhr und führt über **Sperren** zurück zur
+Sperransicht. Dateinamen und Profile in den Fenstern sind Beispieldaten.

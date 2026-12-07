@@ -10,10 +10,10 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/water-clock-saver
+  branch: codex/desktop-workspace-preview
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: 1f106b2
-  last_checkpoint: CHECKPOINT-0041
+  last_commit: d02498a
+  last_checkpoint: CHECKPOINT-0042
 
 environment:
   host_os: Windows 10
@@ -379,6 +379,7 @@ liquid_black_gold:
   test_preview: PASS
   configurable_clock_and_saver: PASS
   water_clock_saver: PASS
+  interactive_desktop_workspace: PASS
   test_theme_package: PASS
   native_authentication: NOT TESTED
   secure_multiple_monitors: NOT TESTED
