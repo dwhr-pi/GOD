@@ -31,3 +31,18 @@ Deinstallation · Wiederinstallation · Offline · Persistenz · Dokumentation.
 - Ausbau Hardware Detection: CPU/GPU/RAM/Datenträger/Firmware/Netzwerk (REQ-0030).
 - POSIX-Testmatrix + Portabilitätstests (REQ-0002).
 - Configurator → Build-Manifest-Generator.
+## Abnahme der universellen Plattform
+
+| Prüfblock | Test und Freigabekriterium |
+| --- | --- |
+| Features | Abhängigkeiten und Konflikte, unbekannte/gesperrte Hardware, Reproduzierbarkeit, Offline-Paketquellen, partielle Fehler und idempotente Wiederholung. Trockener Plan schreibt nichts. |
+| Backup | Ungenügender Platz, Teilabbruch, getrenntes Ziel, SHA-256, fehlende Teilmedien, manipuliertes Manifest und fehlender Schlüssel. Integritätsprüfung und tatsächlicher Restore werden einzeln protokolliert. |
+| Migration | Gleiche ABI und Architekturwechsel mit Fixtures, Pfad-/Symlinkgrenzen und sichere Behandlung von Lizenzstatus. Snapshot allein darf eine Migration mit Schreibzugriff nicht freigeben. |
+| Recovery | In isolierter VM von zweitem Medium booten, Quellabbild schreibgeschützt prüfen, Wiederherstellung auf separatem virtuellen Medium und Boot des Ergebnisses. |
+| Image, Boot und Upgrade | Reproduzierbarkeit, Quell-/Pfadbereinigung, Boot je Maschine, Offline-/RAM-Grenzen, xRDP nach Upgrade ohne lokale Anmeldung. |
+| Desktop, Headless und Mobile | Sitzung ohne lokalen Login, echte Sperre/Mehrmonitor, Touch/Rotation, geringe Ressourcen und Energiezustände. Bordhardware wie Kamera, Mobilfunk und Suspend nur auf geeignetem realem Ziel bewerten. |
+| Sicherheitsgrenzen | Kein Klartext im Bericht, legitime Deaktivierung und Reaktivierung nur mit Bestätigung, TPM-gebundene Schlüssel bleiben am Gerät. Testfälle verwenden synthetische Geheimnisse. |
+
+Für jeden Lauf Umgebung, Version, Prüfmaterial und Ergebnis erfassen. Zustände
+nach AGENTS.md verwenden. Ein Unit-Test ist kein Ersatz für einen VM- oder
+Gerätenachweis.

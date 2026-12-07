@@ -57,3 +57,10 @@ gesicherten Checkpoint fortzusetzen (siehe `AGENTS.md` / `QWEN.md`).
 
 Die Lizenzentscheidung wird in `docs/decisions/ADR-0001-license.md` vorbereitet.
 Siehe `LICENSE`.
+## Universelle Erweiterung
+
+Die [Systemarchitektur](docs/architecture/UNIVERSAL_SYSTEM.md) beschreibt
+Minimal Core, Funktionsprofile, Hardwaremigration, Backup, Lizenzinventar,
+Recovery und Live-Images. Die [Hardwarematrix](docs/testing/UNIVERSAL_HARDWARE_MATRIX.md)
+zeigt die Zielklassen und den Belegstatus. Die Reihenfolge der Umsetzung steht
+in der [Roadmap](docs/development/ROADMAP.md).

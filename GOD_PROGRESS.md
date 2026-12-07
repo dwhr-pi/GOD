@@ -139,3 +139,10 @@ Siehe [CHECKPOINT-0037](docs/checkpoints/CHECKPOINT-0037.md).
 Die Vorschau unterstützt vier Ecken, wandernde und zufällige Uhrpositionen
 sowie drei auswählbare Bildschirmschoner. JavaScript-Test, Browser-Prüfung
 und Windows-Tests bestanden. Siehe [CHECKPOINT-0038](docs/checkpoints/CHECKPOINT-0038.md).
+
+### Universelle Plattform – Bestandsaufnahme (2026-12-07)
+
+Die Aufträge §§1–58 sind in Ideen, Architektur, Hardware- und
+Anforderungsmatrix, Testplan und Roadmap erfasst. Windows 184 PASS,
+ein Linux-spezifischer Test übersprungen. Browser-Vorschau-JavaScript PASS.
+Zielgeräte und Migration NOT TESTED. Siehe [CHECKPOINT-0039](docs/checkpoints/CHECKPOINT-0039.md).

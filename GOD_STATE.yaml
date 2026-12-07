@@ -10,10 +10,10 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/session-clock-saver
+  branch: codex/universal-system-architecture
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: 7b60ecd
-  last_checkpoint: CHECKPOINT-0038
+  last_commit: dc7baab
+  last_checkpoint: CHECKPOINT-0039
 
 environment:
   host_os: Windows 10
@@ -396,7 +396,17 @@ xrdp_wsl_followup:
   xrdp_upgrade_and_login: NOT TESTED
   liquid_rdp_browser_preview: PASS
 
-next_step: "xRDP-Upgrade, Boot und Anmeldung vor lokaler Anmeldung in einer isolierten Linux-VM prüfen, danach Release-ISO verifizieren."
+universal_platform:
+  phase: 1
+  status: ASSESSMENT_DOCUMENTED
+  requirements: [REQ-0180, REQ-0181, REQ-0182, REQ-0183, REQ-0184, REQ-0185, REQ-0186, REQ-0187]
+  hardware_matrix: docs/testing/UNIVERSAL_HARDWARE_MATRIX.md
+  windows_unittest: {status: PASS, passed: 184, skipped: 1}
+  desktop_preview_javascript: PASS
+  target_boot_and_migration: NOT TESTED
+  open_reference_checks: [xrdp_upgrade_and_login, release_iso_boot]
+
+next_step: "Universelle Plattform Phase 2: lesenden Feature-Planer für Minimal Core und Headless implementieren."
 assembler_edition:
   status: FOUNDATION_IMPLEMENTED
   unit_tests: PASS

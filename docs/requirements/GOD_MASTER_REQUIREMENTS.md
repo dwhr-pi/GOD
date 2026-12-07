@@ -120,3 +120,13 @@ Status: `IDEA` · `PROPOSED` · `ANALYZING` · `PLANNED` · `IN DEVELOPMENT` ·
 
 - **REQ-0170** GOD Pure Assembler Edition: Nach Stabilisierung des Referenzsystems Aufbau einer funktional identischen, POSIX-konformen Assembler-Version (x86_64, ARM64, RISC-V) ohne Linux/C-Abhängigkeit (siehe IDEA-0002). — PLANNED
 - **REQ-0171** Codenamen- und Nomenklaturschema: Interne Versionierung nach griechischen Buchstaben (Alpha bis Zeta) kombiniert mit antiken Götternamen (Alpha – Apollo bis Zeta – Zeus) für GOD und GODy (siehe GOD_CODENAME_SCHEME.md). — IN DEVELOPMENT
+## S. Universelle Plattform und Migration
+
+- **REQ-0180** Hardwareprofile, BSP und nachweisbare Gerätekompatibilität (§§2–3, 5, 11–12, 14, 26, 34–36). — IN DEVELOPMENT
+- **REQ-0181** Minimal Core, Module, Paketpolitik, Installationsprofile, Sitzungswechsel, adaptive Oberfläche und Offline-First (§§1, 4–10, 27–32). — PROPOSED
+- **REQ-0182** Hardwaremigration, Selbstheilung, Recovery, Last Known Good und Datenrettung (§§13–17, 23–26). — PROPOSED
+- **REQ-0183** Live-, RAM- und ISO-Image-Studio einschließlich Staging und optischer Ziele (§§18–22). — PROPOSED
+- **REQ-0184** UBMM, Backup-Arten und unabhängige Sicherung vor Migration, Integrität und getestete Wiederherstellung (§§40–43, 54–56). — PROPOSED
+- **REQ-0185** ULAM, verschlüsseltes Inventar, offizielle Aktivierung und Behandlung hardwaregebundener Schlüssel (§§44–49). — PROPOSED
+- **REQ-0186** Versioniertes UMP und optionaler UPSP über Architekturen und Geräteklassen hinweg (§§50–53, 56, 58). — PROPOSED
+- **REQ-0187** Referenzprojekte, bestehendes KI-Setup, Roadmap und verifizierbare Abnahmestufen (§§33–39, 57–58). — IN DEVELOPMENT

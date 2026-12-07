@@ -30,3 +30,33 @@ Status: Phase 0 in Arbeit, Phase 1+ warten auf Freigabe.
 - **GOD Assembler Edition (Zukunft / Langzeitziel, REQ-0170 & IDEA-0002)**: Vollständig in reinem Assembler (x86_64, ARM64, RISC-V) umgesetztes, POSIX-konformes Betriebssystem ohne Linux/C-Abhängigkeit.
 
 > Die Versionsnummer allein ist **kein** Nachweis der Produktreife.
+## Universelle Plattform und Migration
+
+Diese Phasenfolge ergänzt die frühere Alpha-Roadmap. Die Nummern entsprechen
+§37 des Erweiterungsauftrags. Pro Phase werden Nachweise und ein Checkpoint
+abgelegt. Zielsystemfreigaben bleiben getrennt von Entwicklungsmeilensteinen.
+
+| Phase | Ergebnis und Abnahme | Stand |
+| --- | --- | --- |
+| 1 | Bestandsaufnahme, Machbarkeitsanalyse und Hardware-Kompatibilitätsmatrix | Dokumentiert |
+| 2 | Minimal Core und Feature-Planer mit Paket-, Quell- und Konfliktprüfung | Offen |
+| 3 | Sitzungsverwaltung, GODy und Headless-Wechsel mit Wiederanlauf | Offen |
+| 4 | Persönliche Konfiguration und portabler Systempass | Offen |
+| 5 | Hardwareprofile, BSP, Treiber und Firmware-Metadaten | Offen |
+| 6 | Checkpoint, unabhängiges Backup, Lizenzinventar und Rollback | Offen |
+| 7 | Offline-Recovery, Diagnose und freigabepflichtige Selbstheilung | Offen |
+| 8 | Migration innerhalb der Architektur und Neuprüfung der Aktivierungen | Offen |
+| 9 | Architekturwechsel über UMP und Neuinstallation der Zielpakete | Offen |
+| 10 | Stateless, persistente und verschlüsselte Live-Profile | Offen |
+| 11 | Vollständiger und teilweiser RAM-Modus mit Speichergate | Offen |
+| 12 | Image Studio mit Staging, Testboot und bootfähigen Ausgaben | Offen |
+| 13 | Rettungsmedium, Schreibschutz, Datenrettung und Sicherheitsdiagnose | Offen |
+| 14 | Raspberry Pi und Orange Pi je Board und Revision | Offen |
+| 15 | Mobile Edition mit adaptiver Oberfläche und realen Gerätetests | Offen |
+| 16 | Optionale KI-Integration mit Berechtigungs- und Offline-Prüfungen | Offen |
+| 17 | Hardware-, Sicherheits-, Upgrade- und Release-Abnahme | Offen |
+
+Phase 2 beginnt mit einem **lesenden Feature-Planer** für Minimal Core
+und Headless. xRDP-Upgrade und ISO-Boot bleiben offene Abnahmeprüfungen des
+Referenzsystems. [Architektur](../architecture/UNIVERSAL_SYSTEM.md) ·
+[Hardwarematrix](../testing/UNIVERSAL_HARDWARE_MATRIX.md)

@@ -60,4 +60,68 @@ requirements:
     decision: -
     status: IN_DEVELOPMENT
 
+  - id: REQ-0180
+    origin: "Erweiterungsauftrag §§2–3, 5, 11–12, 14, 26, 34–36"
+    design: "docs/testing/UNIVERSAL_HARDWARE_MATRIX.md"
+    implementation: null
+    test: NOT_TESTED
+    decision: -
+    status: IN_DEVELOPMENT
+
+  - id: REQ-0181
+    origin: "Erweiterungsauftrag §§1, 4–10, 27–32"
+    design: "docs/architecture/UNIVERSAL_SYSTEM.md"
+    implementation: null
+    test: NOT_TESTED
+    decision: -
+    status: PROPOSED
+
+  - id: REQ-0182
+    origin: "Erweiterungsauftrag §§13–17, 23–26"
+    design: "docs/architecture/UNIVERSAL_SYSTEM.md"
+    implementation: null
+    test: NOT_TESTED
+    decision: -
+    status: PROPOSED
+
+  - id: REQ-0183
+    origin: "Erweiterungsauftrag §§18–22"
+    design: "docs/architecture/UNIVERSAL_SYSTEM.md"
+    implementation: null
+    test: NOT_TESTED
+    decision: -
+    status: PROPOSED
+
+  - id: REQ-0184
+    origin: "Erweiterungsauftrag §§40–43, 54–56"
+    design: "docs/architecture/UNIVERSAL_SYSTEM.md"
+    implementation: null
+    test: NOT_TESTED
+    decision: -
+    status: PROPOSED
+
+  - id: REQ-0185
+    origin: "Erweiterungsauftrag §§44–49"
+    design: "docs/architecture/UNIVERSAL_SYSTEM.md"
+    implementation: null
+    test: NOT_TESTED
+    decision: -
+    status: PROPOSED
+
+  - id: REQ-0186
+    origin: "Erweiterungsauftrag §§50–53, 56, 58"
+    design: "docs/architecture/UNIVERSAL_SYSTEM.md"
+    implementation: null
+    test: NOT_TESTED
+    decision: -
+    status: PROPOSED
+
+  - id: REQ-0187
+    origin: "Erweiterungsauftrag §§33–39, 57–58"
+    design: "docs/development/ROADMAP.md"
+    implementation: null
+    test: NOT_TESTED
+    decision: -
+    status: IN_DEVELOPMENT
+
 # Hinweis: IDs REQ-0020..REQ-0163 sind im Katalog vollständig, hier nur Phase-0-Auszug.

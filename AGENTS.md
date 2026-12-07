@@ -82,3 +82,13 @@ Begründung löschen.
 
 Nach jedem bedeutenden Checkpoint anhalten und den Benutzer prüfen lassen.
 Die nächste Phase erst nach Freigabe oder `GOD CONTINUE` beginnen.
+## 11. Universelle Plattform, Backup und Migration
+
+- Board-, Architektur- und Gerätefreigaben nur anhand der Hardwarematrix erteilen.
+- Daten, Funktionswünsche und Architekturpakete in getrennten Manifesten führen.
+- Vor einer Migration mit Schreibzugriff ein unabhängiges Backup vorsehen.
+  Architekturwechsel setzt geprüfte Integrität und Testwiederherstellung voraus.
+- Unbekannte Lizenzbedingungen dokumentieren. Lizenz- und Zugangsdaten nur
+  über getrennte, verschlüsselte Speicher und autorisierte Herstellerverfahren
+  verwalten. Boot und Recovery hängen nicht von einer Aktivierung ab.
+- Die Erweiterungsphasen und Abnahmen stehen in der [Roadmap](docs/development/ROADMAP.md).
