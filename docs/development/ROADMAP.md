@@ -76,3 +76,10 @@ HDMI-Box für ältere Geräte vorbereiten. Konsolen bleiben eine
 Machbarkeitsprüfung über dokumentierte Herstellerwege. Ein eigener
 Bootloader ist nur für ausdrücklich vorgesehene Geräte mit geeigneter
 Bootkette eingeplant. [IDEA-0008](../ideas/IDEA-0008-tv-console-esp32.md)
+
+### Smartwatches
+
+In Phase 15 Wear OS und watchOS als Begleit-App-Ziele prüfen. Offene
+Uhren-Firmware folgt dem Embedded-Fundament. Abnahme je Modell mit
+Lesbarkeit, Offline-Anzeige, Kopplung und Akkutest.
+[IDEA-0009](../ideas/IDEA-0009-smartwatches.md)

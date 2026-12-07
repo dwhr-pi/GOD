@@ -16,6 +16,7 @@ Die Windows- und Ubuntu-WSL-Unit-Tests geben keine Hardwarefreigabe.
 | RISC-V | RV64 zunächst als optionaler Kandidat | QEMU-Maschinenprofil und später BSP | Assembler-Quellen vorhanden, kein System-Boot belegt. |
 | Fernseher | Android TV / Google TV, ältere Smart-TVs und HDMI-Displays | App oder externer HDMI-GOD-Client | Geplant. Fernbedienung, Auflösung und Rendering am Ziel prüfen. |
 | Spielekonsolen | PlayStation und weitere Konsolen je Generation | Herstellerfreigegebene App-Entwicklung; nativer Boot nur bei belegter Bootkette | Machbarkeit offen. Keine Konsole freigegeben. |
+| Smartwatches | Wear OS, watchOS und offene Uhren wie PineTime | Begleit-App; offene Firmware separat prüfen | Geplant. Kopplung, Offline-Anzeige, Lesbarkeit und Akku pro Modell verifizieren. |
 | Mikrocontroller | ESP32-Familie und Raspberry Pi Pico je Board | Eigenes Firmware-Artefakt. ESP32 zunächst mit ESP-IDF, externer Datenspeicher optional | Geplant. Flash, RAM, PSRAM und Wiederherstellung pro Board prüfen. |
 
 ## Beleg pro konkretem Gerät
