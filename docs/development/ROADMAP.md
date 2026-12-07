@@ -83,3 +83,11 @@ In Phase 15 Wear OS und watchOS als Begleit-App-Ziele prüfen. Offene
 Uhren-Firmware folgt dem Embedded-Fundament. Abnahme je Modell mit
 Lesbarkeit, Offline-Anzeige, Kopplung und Akkutest.
 [IDEA-0009](../ideas/IDEA-0009-smartwatches.md)
+
+### Netzwerkboot ohne USB
+
+In Phase 12 ein signiertes GOD-Live-/Recovery-Abbild über UEFI-Netzwerkboot
+oder iPXE in einer isolierten VM starten. Heimserver, NAS und HTTPS-Quelle
+auf einem VPS als getrennte Bereitstellungsvarianten prüfen. Für Geräte
+ohne autorisierten Netzwerkstart die Client-Anbindung untersuchen.
+[IDEA-0010](../ideas/IDEA-0010-network-boot.md)
