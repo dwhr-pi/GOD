@@ -12,7 +12,7 @@ project:
 git:
   branch: codex/migration-preflight
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: ddf9200
+  last_commit: 8c58078
   last_checkpoint: CHECKPOINT-0045
 
 environment:
