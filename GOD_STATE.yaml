@@ -10,9 +10,9 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/isolated-apt-staging
+  branch: codex/migration-preflight
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: 595d8f3
+  last_commit: b3a01c4
   last_checkpoint: CHECKPOINT-0044
 
 environment:
