@@ -10,9 +10,9 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/migration-preflight
+  branch: codex/god-xfce-session
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: d8b8ad5
+  last_commit: 4eee98f
   last_checkpoint: CHECKPOINT-0045
 
 environment:
