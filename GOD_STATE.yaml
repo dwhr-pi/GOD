@@ -12,7 +12,7 @@ project:
 git:
   branch: codex/god-xfce-session
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: 33f0940
+  last_commit: a196f65
   last_checkpoint: CHECKPOINT-0046
 
 environment:
