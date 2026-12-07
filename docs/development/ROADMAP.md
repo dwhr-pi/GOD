@@ -118,3 +118,19 @@ Bootprotokoll gehören zur Boot- und Recovery-Planung.
 
 Ein Sitzungsadapter startet im vorhandenen Displaymanager eine wählbare
 GOD-Arbeitsfläche auf Xfce. [Installation und VM-Abnahme](../GOD_DESKTOP_SESSION.md).
+
+### DietPi als Referenz für ein eigenes GOD-Image
+
+Der DietPi-Installer wandelt ein laufendes Debian-basiertes System um.
+Die DietPi-Dokumentation weist darauf hin, dass installierte APT-Software
+und Benutzerdaten entfernt werden. Für GOD kommt dieser Ansatz nur auf
+einer frischen, entbehrlichen Testbasis infrage. Die bestehende VM GOD Test
+bleibt das Debian-Referenzsystem für die Desktop- und xRDP-Abnahme.
+
+Für einen späteren Image-Prototyp die Debian-Basis und den Installer-Stand
+festhalten. Erst das DietPi-Basisimage booten und prüfen, dann den
+GOD-Sitzungsadapter hinzufügen und den Start in einer separaten VM abnehmen.
+SBC-Images benötigen zusätzlich gerätespezifische Boot-, Treiber- und
+Grafiktests. Status: geplant.
+
+[DietPi – Make your own distribution](https://dietpi.com/docs/hardware/#make-your-own-distribution)
