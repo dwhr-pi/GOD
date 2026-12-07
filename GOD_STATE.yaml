@@ -10,10 +10,10 @@ project:
   current_milestone: "GOD 0.1 Alpha – Apollo (Phases 0-12 completed)"
 
 git:
-  branch: codex/universal-system-architecture
+  branch: codex/feature-planner
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: dc7baab
-  last_checkpoint: CHECKPOINT-0039
+  last_commit: 65a7c4a
+  last_checkpoint: CHECKPOINT-0040
 
 environment:
   host_os: Windows 10
@@ -397,8 +397,12 @@ xrdp_wsl_followup:
   liquid_rdp_browser_preview: PASS
 
 universal_platform:
-  phase: 1
-  status: ASSESSMENT_DOCUMENTED
+  phase: 2
+  status: READ_ONLY_PLANNER_TESTED
+  feature_planner: {status: PASS, profiles: [minimal-core, headless]}
+  feature_planner_windows_unittest: {status: PASS, passed: 189, skipped: 1}
+  feature_planner_ubuntu_wsl_unittest: {status: PASS, passed: 190}
+  real_package_staging: NOT TESTED
   requirements: [REQ-0180, REQ-0181, REQ-0182, REQ-0183, REQ-0184, REQ-0185, REQ-0186, REQ-0187]
   hardware_matrix: docs/testing/UNIVERSAL_HARDWARE_MATRIX.md
   windows_unittest: {status: PASS, passed: 184, skipped: 1}
@@ -406,7 +410,7 @@ universal_platform:
   target_boot_and_migration: NOT TESTED
   open_reference_checks: [xrdp_upgrade_and_login, release_iso_boot]
 
-next_step: "Universelle Plattform Phase 2: lesenden Feature-Planer für Minimal Core und Headless implementieren."
+next_step: "Universelle Plattform Phase 2: Paket- und Quellenprüfung mit isoliertem APT-Staging vorbereiten."
 assembler_edition:
   status: FOUNDATION_IMPLEMENTED
   unit_tests: PASS

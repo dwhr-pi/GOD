@@ -78,6 +78,36 @@ def parse_module_metadata(meta_text_or_dict):
     return raw
 
 
+def resolve_module_dependencies(registry, module_id, visited=None, stack=None):
+    """Topological sort resolving dependencies, detects circular references."""
+    if visited is None:
+        visited = set()
+    if stack is None:
+        stack = set()
+
+    if module_id not in registry:
+        raise DependencyError(f"Module '{module_id}' not found in registry.")
+
+    if module_id in stack:
+        raise DependencyError(f"Circular dependency detected involving module '{module_id}'.")
+
+    if module_id in visited:
+        return []
+
+    stack.add(module_id)
+    order = []
+
+    deps = registry[module_id]["metadata"].get("DEPENDENCIES", [])
+    for dep in deps:
+        order.extend(resolve_module_dependencies(registry, dep, visited, stack))
+
+    stack.remove(module_id)
+    visited.add(module_id)
+    order.append(module_id)
+    return order
+
+
+
 class ModuleManager:
     def __init__(self, registry_file=None, install_root=None):
         self.install_root = Path(install_root) if install_root else (REPO_ROOT / "dist" / "god-modules")
@@ -116,32 +146,8 @@ class ModuleManager:
         return self.registry[mod_id]
 
     def resolve_dependencies(self, module_id, visited=None, stack=None):
-        """Topological sort resolving dependencies, detects circular references."""
-        if visited is None:
-            visited = set()
-        if stack is None:
-            stack = set()
-
-        if module_id not in self.registry:
-            raise DependencyError(f"Module '{module_id}' not found in registry.")
-
-        if module_id in stack:
-            raise DependencyError(f"Circular dependency detected involving module '{module_id}'.")
-
-        if module_id in visited:
-            return []
-
-        stack.add(module_id)
-        order = []
-
-        deps = self.registry[module_id]["metadata"].get("DEPENDENCIES", [])
-        for dep in deps:
-            order.extend(self.resolve_dependencies(dep, visited, stack))
-
-        stack.remove(module_id)
-        visited.add(module_id)
-        order.append(module_id)
-        return order
+        """Return dependency-first order for an entry in the local registry."""
+        return resolve_module_dependencies(self.registry, module_id, visited, stack)
 
     def install_module(self, module_id):
         """Install module and all required dependencies in topological order."""

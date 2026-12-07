@@ -146,3 +146,9 @@ Die Aufträge §§1–58 sind in Ideen, Architektur, Hardware- und
 Anforderungsmatrix, Testplan und Roadmap erfasst. Windows 184 PASS,
 ein Linux-spezifischer Test übersprungen. Browser-Vorschau-JavaScript PASS.
 Zielgeräte und Migration NOT TESTED. Siehe [CHECKPOINT-0039](docs/checkpoints/CHECKPOINT-0039.md).
+
+### Universelle Plattform – Feature-Planer (2026-12-07)
+
+Minimal Core und Headless sind als lesende Pläne verfügbar. Windows 189 PASS,
+ein systemd-Test übersprungen. Ubuntu WSL 190 PASS. Echtes APT-Staging,
+Signatur- und ABI-Prüfung folgen. Siehe [CHECKPOINT-0040](docs/checkpoints/CHECKPOINT-0040.md).

@@ -119,3 +119,31 @@ Ein reproduzierbares Tar-Archiv ist ein anderer Nachweis als ein bootfähiges IS
 Für die nächste Implementierungsphase wird genau ein read-only Feature-Planer
 für Minimal Core und Headless vorgesehen. Die bestehende VM-Abnahme von xRDP
 und Release-ISO bleibt ein eigener offener Prüfstrang. Siehe [Roadmap](../development/ROADMAP.md).
+
+## Feature-Planer für Minimal Core und Headless
+
+Die Vorschau aus dem Repository-Stamm ausführen. Die Zielparameter
+beschreiben die geplante Installation und können von der Host-Plattform
+abweichen.
+
+```sh
+python -B -m modules.feature_planner minimal-core --distribution dietpi --architecture arm64
+python -B -m modules.feature_planner headless --distribution debian --architecture amd64 --feature SSH-Server
+```
+
+Der [Katalog](../../modules/feature_catalog.json) enthält die verfügbaren
+Schritte, Herkunft und direkten Paketnamen. Headless plant den Server
+Manager ein. SSH ist separat auswählbar. Das JSON-Ergebnis listet
+Abhängigkeiten vor den abhängigen Funktionen. Unbekannte Funktionen
+oder Zielplattformen, Zyklen und deklarierte Konflikte führen zu
+`BLOCKED` und Exitcode 1. `PLANNED` (Exitcode 0) bedeutet, dass die
+geprüften Deklarationen für einen Plan ausreichen. Fehler beim Einlesen
+eines Inventars ergeben Exitcode 2.
+
+Mit `--offline-inventory <datei>` kann eine JSON-Liste lokal verfügbarer
+Paketnamen geprüft werden, etwa `["python3"]`. Der Headless-Plan mit SSH
+meldet dann das fehlende `openssh-server`. Die Prüfung erfasst Namen aus dem
+bereitgestellten Inventar. Paketversionen, Signaturen, ABI und die transitiven
+APT-Abhängigkeiten werden erst in einem späteren Staging-Schritt geprüft.
+Der Planer ruft keine Paketverwaltung auf und führt keine Installation,
+Dienstaktivierung oder Änderung an der Modulregistrierung aus.

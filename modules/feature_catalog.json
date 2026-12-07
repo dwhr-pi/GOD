@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "minimal-core": ["Module-Manager", "Recovery-Engine", "OS-detect"],
+    "headless": ["Module-Manager", "Recovery-Engine", "OS-detect", "Server-Manager"]
+  },
+  "features": {
+    "Module-Manager": {
+      "dependencies": [],
+      "source": "modules/module_manager.py",
+      "provenance": "SOURCE BUILD",
+      "packages": ["python3"]
+    },
+    "OS-detect": {
+      "dependencies": [],
+      "source": "mini-god/source/os-detect/os_detect.py",
+      "provenance": "SOURCE BUILD",
+      "packages": ["python3"]
+    },
+    "Recovery-Engine": {
+      "dependencies": [],
+      "source": "recovery/recovery_engine.py",
+      "provenance": "SOURCE BUILD",
+      "packages": ["python3"]
+    },
+    "Server-Manager": {
+      "dependencies": [],
+      "source": "server/server_manager.py",
+      "provenance": "SOURCE BUILD",
+      "packages": ["python3"]
+    },
+    "SSH-Server": {
+      "dependencies": ["Server-Manager"],
+      "source": "Ziel-Distribution",
+      "provenance": "DISTRIBUTION PACKAGE",
+      "packages": ["openssh-server"]
+    }
+  }
+}

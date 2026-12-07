@@ -71,10 +71,10 @@ requirements:
   - id: REQ-0181
     origin: "Erweiterungsauftrag §§1, 4–10, 27–32"
     design: "docs/architecture/UNIVERSAL_SYSTEM.md"
-    implementation: null
-    test: NOT_TESTED
+    implementation: "modules/feature_planner.py (read-only profiles)"
+    test: "tests.test_feature_planner PASS for planner"
     decision: -
-    status: PROPOSED
+    status: IN_DEVELOPMENT
 
   - id: REQ-0182
     origin: "Erweiterungsauftrag §§13–17, 23–26"

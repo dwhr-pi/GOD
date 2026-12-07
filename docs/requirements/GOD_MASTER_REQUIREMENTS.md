@@ -123,7 +123,7 @@ Status: `IDEA` · `PROPOSED` · `ANALYZING` · `PLANNED` · `IN DEVELOPMENT` ·
 ## S. Universelle Plattform und Migration
 
 - **REQ-0180** Hardwareprofile, BSP und nachweisbare Gerätekompatibilität (§§2–3, 5, 11–12, 14, 26, 34–36). — IN DEVELOPMENT
-- **REQ-0181** Minimal Core, Module, Paketpolitik, Installationsprofile, Sitzungswechsel, adaptive Oberfläche und Offline-First (§§1, 4–10, 27–32). — PROPOSED
+- **REQ-0181** Minimal Core, Module, Paketpolitik, Installationsprofile, Sitzungswechsel, adaptive Oberfläche und Offline-First (§§1, 4–10, 27–32). — IN DEVELOPMENT
 - **REQ-0182** Hardwaremigration, Selbstheilung, Recovery, Last Known Good und Datenrettung (§§13–17, 23–26). — PROPOSED
 - **REQ-0183** Live-, RAM- und ISO-Image-Studio einschließlich Staging und optischer Ziele (§§18–22). — PROPOSED
 - **REQ-0184** UBMM, Backup-Arten und unabhängige Sicherung vor Migration, Integrität und getestete Wiederherstellung (§§40–43, 54–56). — PROPOSED

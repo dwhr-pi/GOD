@@ -606,6 +606,16 @@ components:
   INSTALL_LOGIC: Stage using server/systemd/enable-xrdp-boot.sh.
   TESTS: "Offline target enablement and vendor unit replacement PASS. Live upgrade and login NOT TESTED."
 
+feature_planner:
+  module_id: Feature-Planner
+  version: 0.1.0
+  provenance: SOURCE BUILD
+  source: modules/feature_planner.py
+  catalog: modules/feature_catalog.json
+  dependencies: [Module-Manager]
+  profiles: [minimal-core, headless]
+  test: PASS
+
 universal_platform_design:
   status: PLANNED
   provenance: SOURCE BUILD
