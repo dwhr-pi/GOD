@@ -125,7 +125,7 @@ requirements:
     status: IN_DEVELOPMENT
 
 # Hinweis: IDs REQ-0020..REQ-0163 sind im Katalog vollständig, hier nur Phase-0-Auszug.
-  - id: REQ-0187
+  - id: REQ-0188
     origin: "Erweiterungsauftrag §§59–67"
     design: "docs/requirements/BACKUP_MIGRATION_SPEC.md"
     implementation: "migration/preflight.py"
