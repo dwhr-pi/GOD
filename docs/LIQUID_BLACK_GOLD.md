@@ -113,8 +113,8 @@ zur Wahl. **Wandernd** wechselt der Reihe nach zwischen den Ecken,
 ist 5, 15 oder 60 Sekunden. Bei reduzierter Bewegung bleibt die Uhr
 in ihrer aktuellen Ecke stehen.
 
-Wähle unter **Bildschirmschoner** Wasser, Uhr auf Schwarz oder schwarzen
-Bildschirm. Die Vorschau wechselt bei Inaktivität nach 15 Sekunden,
+Wähle unter **Bildschirmschoner** Wasser, Wasser mit Uhr, Uhr auf Schwarz oder
+schwarzen Bildschirm. Die Vorschau wechselt bei Inaktivität nach 15 Sekunden,
 1 Minute oder 5 Minuten. Mit **Bildschirmschoner testen** startet sie
 sofort. Solange die Anzeigeoptionen geöffnet sind, startet sie nicht
 automatisch. Eine Taste, ein Klick oder eine deutliche Zeigerbewegung

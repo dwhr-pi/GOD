@@ -49,9 +49,9 @@ body[data-screen="login"] main { padding-block: 11rem 9rem; }
 body[data-screen="login"] #clock { font-size: calc(clamp(1.6rem, 4vw, 3.2rem) * var(--clock-scale)); }
 body[data-screen="login"] #date { margin-top: .3rem; font-size: .9rem; }
 body[data-screen="saver"] header, body[data-screen="saver"] footer,
-body[data-screen="saver"]:not([data-saver="water"]) .backdrop,
-body[data-screen="saver"]:not([data-saver="water"]) .shade { visibility: hidden; }
-body[data-screen="saver"]:not([data-saver="water"]) { background: #000; }
+body[data-screen="saver"]:not([data-saver="water"]):not([data-saver="water-clock"]) .backdrop,
+body[data-screen="saver"]:not([data-saver="water"]):not([data-saver="water-clock"]) .shade { visibility: hidden; }
+body[data-screen="saver"]:not([data-saver="water"]):not([data-saver="water-clock"]) { background: #000; }
 #saver { position: fixed; inset: 0; z-index: 2; animation: none; }
 #wake { position: absolute; inset: auto 1rem 1rem auto; opacity: 0; }
 #wake:focus-visible, #wake:hover { opacity: 1; }

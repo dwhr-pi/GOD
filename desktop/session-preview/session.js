@@ -44,7 +44,7 @@ function saverActive() {
 }
 
 function backgroundVisible() {
-  return !saverActive() || body.dataset.saver === "water";
+  return !saverActive() || ["water", "water-clock"].includes(body.dataset.saver);
 }
 
 function startSaver() {
@@ -79,7 +79,7 @@ function show(name, focus = true) {
   body.dataset.screen = name;
   for (const screen of screens) byId(screen).hidden = screen !== name;
   byId("clock-block").hidden = !(name === "lock" || name === "login" ||
-    name === "saver" && body.dataset.saver === "clock");
+    name === "saver" && ["clock", "water-clock"].includes(body.dataset.saver));
   applyOptions();
   refreshWater();
   if (focus) byId(focusTarget[name]).focus();
