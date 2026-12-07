@@ -12,7 +12,7 @@ project:
 git:
   branch: codex/isolated-apt-staging
   # Geprüfter Ausgangscommit des Checkpoints.
-  last_commit: 0895335
+  last_commit: 3149d0b
   last_checkpoint: CHECKPOINT-0044
 
 environment:
