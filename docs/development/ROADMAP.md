@@ -60,3 +60,10 @@ Phase 2 hat einen **lesenden Feature-Planer** für Minimal Core und
 Headless. Die isolierte APT-Indexprüfung ist getestet. Paketdateien und Installations-Staging bleiben offen. xRDP-Upgrade und ISO-Boot bleiben offene Abnahmeprüfungen des
 Referenzsystems. [Architektur](../architecture/UNIVERSAL_SYSTEM.md) ·
 [Hardwarematrix](../testing/UNIVERSAL_HARDWARE_MATRIX.md)
+
+### Optionale VPN-Paketbeschaffung
+
+Für Phase 17 ist ein opt-in VPN-Test für Online-Paketabrufe vorgesehen.
+Prüfungen umfassen DNS, IPv4, IPv6 und Abrufstopp bei Tunnelausfall.
+HTTPS, APT-Signaturen und der lokale Offline-Spiegel bleiben Teil des
+Beschaffungswegs. [IDEA-0007](../ideas/IDEA-0007-vpn-package-transport.md)
