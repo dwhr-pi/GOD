@@ -3,3 +3,6 @@
 
 # systemd units and their Linux staging scripts must remain LF on Windows.
 server/systemd/* text eol=lf
+
+# Linux Xfce session launchers must remain LF on Windows.
+desktop/xfce-session/* text eol=lf

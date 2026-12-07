@@ -664,3 +664,10 @@ migration_preflight:
   source: migration/preflight.py
   tests: tests/test_migration_preflight.py
   runtime_integration: NOT_TESTED
+
+god_xfce_session:
+  status: PROTOTYPE
+  provenance: SOURCE BUILD
+  source: desktop/xfce-session/install.sh
+  documentation: docs/GOD_DESKTOP_SESSION.md
+  guest_login: NOT_TESTED

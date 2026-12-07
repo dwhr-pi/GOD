@@ -113,3 +113,8 @@ ohne autorisierten Netzwerkstart die Client-Anbindung untersuchen.
 Stiller Start, einmaliger Diagnosestart und separat wählbares flüchtiges
 Bootprotokoll gehören zur Boot- und Recovery-Planung.
 [IDEA-0011](../ideas/IDEA-0011-quiet-boot.md)
+
+### GOD-Sitzung auf Xfce
+
+Ein Sitzungsadapter startet im vorhandenen Displaymanager eine wählbare
+GOD-Arbeitsfläche auf Xfce. [Installation und VM-Abnahme](../GOD_DESKTOP_SESSION.md).

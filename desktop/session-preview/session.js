@@ -9,6 +9,7 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let mediaUrl = null;
 let startY = null;
 const previewOptions = new URLSearchParams(location.search);
+const installedSession = previewOptions.get("session") === "xfce";
 const remoteRendering = previewOptions.get("render") === "rdp";
 const defaultQuality = remoteRendering ? "low" : "medium";
 const corners = ["bottom-left", "top-left", "top-right", "bottom-right"];
@@ -60,7 +61,7 @@ function startSaver() {
 function registerActivity() {
   lastActivity = Date.now();
   if (saverActive()) {
-    show("lock");
+    show(installedSession ? "desktop" : "lock");
     return true;
   }
   return false;
@@ -79,7 +80,7 @@ function tick() {
 function show(name, focus = true) {
   setStartMenu(false);
   setNotifications(false);
-  if (name === "desktop") byId("desktop-account").textContent = byId("account").textContent;
+  if (name === "desktop") byId("desktop-account").textContent = installedSession ? "GOD Desktop (Xfce)" : byId("account").textContent;
   body.dataset.screen = name;
   for (const screen of screens) byId(screen).hidden = screen !== name;
   byId("clock-block").hidden = !(name === "lock" || name === "login" ||
@@ -500,6 +501,7 @@ window.addEventListener("pagehide", clearMedia);
 byId("quality").value = defaultQuality;
 const selectedTaskbar = previewOptions.get("taskbar") || taskbarPreference();
 byId("taskbar-style").value = selectedTaskbar === "expanded" ? "expanded" : "simple";
-show(previewOptions.get("screen") === "desktop" ? "desktop" : "lock", false);
+byId("relock").hidden = installedSession;
+show(installedSession || previewOptions.get("screen") === "desktop" ? "desktop" : "lock", false);
 setInterval(tick, 1000);
 initWater();

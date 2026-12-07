@@ -66,7 +66,7 @@ class PreviewDate extends Date {
 const sandbox = {
   document, window: element(), matchMedia: () => reducedMotion,
   setInterval(callback) { tick = callback; },
-  Date: PreviewDate, URLSearchParams, location: {search: "?render=rdp"},
+  Date: PreviewDate, URLSearchParams, location: {search: process.argv.includes("--xfce") ? "?session=xfce" : "?render=rdp"},
   localStorage: {
     getItem() { return this.value; },
     setItem(key, value) { this.value = value; },
@@ -79,6 +79,19 @@ function screen(name) {
   for (const id of ["lock", "login", "accounts", "desktop", "saver"]) {
     assert.strictEqual(nodes[id].hidden, id !== name);
   }
+}
+if (process.argv.includes("--xfce")) {
+  screen("desktop");
+  assert.strictEqual(nodes.relock.hidden, true);
+  assert.strictEqual(nodes["desktop-account"].textContent, "GOD Desktop (Xfce)");
+  nodes["saver-mode"].value = "clock";
+  nodes.settings.fire("input");
+  nodes["preview-saver"].fire("click");
+  screen("saver");
+  document.fire("keydown", {key: "Enter", preventDefault() {}});
+  screen("desktop");
+  console.log("PASS: installed session opens the workspace and returns there from the saver");
+  process.exit(0);
 }
 screen("lock");
 assert.strictEqual(nodes.quality.value, "low");

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=GOD Workspace
+Type=Application
+Exec=/usr/local/lib/god/xfce-session/open-workspace
+OnlyShowIn=XFCE;
+Terminal=false

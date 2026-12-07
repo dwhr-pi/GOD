@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export XDG_CONFIG_DIRS="/usr/local/lib/god/xfce-session/config:${XDG_CONFIG_DIRS:-/etc/xdg}"
+exec /usr/bin/startxfce4

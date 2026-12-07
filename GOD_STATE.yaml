@@ -13,7 +13,7 @@ git:
   branch: codex/god-xfce-session
   # Geprüfter Ausgangscommit des Checkpoints.
   last_commit: 169d534
-  last_checkpoint: CHECKPOINT-0045
+  last_checkpoint: CHECKPOINT-0046
 
 environment:
   host_os: Windows 10

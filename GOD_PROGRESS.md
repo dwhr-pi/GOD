@@ -174,3 +174,9 @@ Signierter lokaler Paketindex und Abhängigkeitsauflösung in Ubuntu WSL geprüf
 Spezifikation §§40–67, aktualisierte Architektur und lesender Vorprüfungsprototyp.
 Fünf gezielte Tests mit synthetischen Nachweisen PASS.
 Siehe [CHECKPOINT-0045](docs/checkpoints/CHECKPOINT-0045.md).
+
+### GOD Desktop (Xfce)
+
+Wählbarer Sitzungsadapter und lokaler Arbeitsflächenstart. Staging und
+JavaScript-Tests PASS. ISO in GOD Test eingelegt. Gastanmeldung NOT TESTED.
+Siehe [CHECKPOINT-0046](docs/checkpoints/CHECKPOINT-0046.md).

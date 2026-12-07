@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec /usr/bin/firefox-esr --new-window 'file:///usr/local/lib/god/xfce-session/workspace/index.html?screen=desktop&session=xfce'

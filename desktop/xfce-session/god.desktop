@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=GOD Desktop (Xfce)
+Comment=Start Xfce with the GOD workspace
+Exec=/usr/local/lib/god/xfce-session/start
+TryExec=/usr/bin/startxfce4
+Type=Application
+DesktopNames=XFCE
